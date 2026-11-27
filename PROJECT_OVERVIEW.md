@@ -62,10 +62,12 @@ Further optimization 추가 설명
 |---|---|
 | **A. vLLM + Quest + HiSparse 기반 offload + Beam Search** | 기본 prefix caching과 기존 hot buffer를 사용하는 베이스라인 |
 | **B. A + Shared buffer** | 요청·레이어·KV head별 입력 prefix hot buffer를 한 벌 둔다. 각 스텝에서 여러 beam이 선택한 동일 prefix KV를 한 번 로드해 재사용한다. 현재 구현은 최대 512 prefix 페이지를 지원한다. |
-| **C. B + Further optimization** | 가지치기 뒤 모든 활성 beam이 공유하는 생성 경로에서 완성된 KV 페이지까지 공유. GPU에서 빠진 공유 페이지는 CPU에 한 벌로 두고, 동시 미스가 나면 한 번 가져와 함께 사용 |
+| **C. B + 생성 KV 공유** | 가지치기 뒤 모든 활성 beam의 공통 경로에서 완성된 생성 KV 페이지를 GPU에 한 벌 유지. 현재 생성 중인 페이지와 공통 경로 밖의 페이지는 beam별로 유지 |
 
 - **BIRD-SQL·REPOCOD A/B 실측** — Beam 5에서 30문항의 최종 후보·EOS와 채점에 제출한 출력이 전부 일치했다. BIRD-SQL·REPOCOD의 GPU KV 할당 피크 중앙값이 각각 58.4%·57.5%, CPU→GPU 전체 전송량은 80.7%·88.0% 줄었다. [Shared prefix A/B 결과](reports/08-shared-prefix-ab.md)
+- **BIRD-SQL·REPOCOD A/B/C 실측** — Beam 5에서 기존 30문항의 최종 후보·EOS, 채점 출력, 활성 경로가 모두 일치했다. B→C의 문항별 GPU KV 피크 절감량 중앙값은 BIRD-SQL 6.33 MiB, REPOCOD 4.22 MiB였다. 두 구성의 CPU→GPU KV 전송량은 모든 스텝에서 같았다. [생성 KV 공유 결과](reports/09-shared-generated-abc.md)
 - **공유 버퍼 효과(A→B)** — 품질 이득이 확인된 beam 폭에서 동일 평가 입력과 출력 선택 규칙을 사용한다. 동일 top-K, CPU KV 예산, prefix caching 설정에서 hot buffer 예산을 바꿔 가며 **같은 품질과 비슷한 CPU→GPU 전송량을 유지하는 최소 예약량**을 비교한다. 고정 길이 성능 비교에는 LongBench v2 **8K·16K / 256스텝**을 사용하고 GPU hot buffer 예산을 맞춘다. **GPU DRAM 읽기 바이트/스텝, CPU→GPU 바이트/스텝, 전체 decode 스텝 지연 p50·p95, 출력 tokens/s**를 측정한다. 공유 후보를 찾고 hot slot을 갱신하는 시간도 전체 지연에 포함한다.
-- **추가 최적화(A/B/C):** [LongBench-Write](https://github.com/THUDM/LongWriter/blob/main/evaluation/longbench_write.jsonl)에서 **2,000~4,000단어를 요구하는 영어 프롬프트 12건**을 seed 42로 고정한다. Width **5**, 최대 **4,096 출력 토큰**, EOS 허용으로 실제 긴 생성을 실행한다. **256·1,024·4,096 생성 토큰**에서 KV 점유량과 전송량을 비교하고, 각 지점에 도달한 프롬프트 수도 함께 적는다. 새로 공유한 완성 페이지 수와 **공통 prefix 탐색·참조 갱신·페이지 이동 시간**을 따로 잰다.
+- **긴 생성 후속 실험(A/B/C)** — [LongBench-Write](https://github.com/THUDM/LongWriter/blob/main/evaluation/longbench_write.jsonl)에서 **2,000~4,000단어를 요구하는 영어 프롬프트 12건**을 seed 42로 고정한다. Width **5**, 최대 **4,096 출력 토큰**, EOS 허용으로 실제 긴 생성을 실행한다. **256·1,024·4,096 생성 토큰**에서 KV 점유량과 전송량을 비교하고, 각 지점에 도달한 프롬프트 수도 함께 적는다. 새로 공유한 완성 페이지 수와 **공통 prefix 탐색·참조 갱신·페이지 이동 시간**을 따로 잰다.
+- **생성 KV의 CPU offload 후속 설계** — GPU에서 빠진 공유 생성 페이지를 CPU에 한 벌 두고, 같은 스텝에 여러 beam에서 미스가 나면 한 번 가져와 함께 사용하는 경로를 검토한다.
 - **정확성 통과 기준:** A에서 수집한 query와 top-K를 고정해 B·C에 재생한다. **beam별 KV ID와 토큰 마스크의 완전 일치**를 요구하고, attention 출력과 다음 토큰 log-prob를 비교한다. 수치 비교는 FP32로 변환해 우선 `atol=1e-3, rtol=1e-2`를 적용한다. A를 3회 반복해 이 기준이 베이스라인 변동을 설명하는지 먼저 확인하고, B·C 결과를 보기 전에 기준을 고정한다. 이후 EOS를 허용한 실제 생성에서 **최종 1위 beam의 토큰열과 EOS 위치**를 A/B/C로 비교하고, LongBench v2의 **객관식 정답률**도 함께 기록한다. 두 최적화의 최종 출력이 같다고 보고하려면 평가 입력의 **최종 토큰열과 EOS가 100% 일치**해야 한다. 차이가 나면 일치율과 첫 불일치 스텝 및 후보 점수차를 기록한다.
 - **비교표:** A/B/C마다 동일 입력으로 **워밍업 1회, 측정 3회**를 수행한다. 결과표에 **출력 일치율, CPU·GPU 피크 KV, GPU DRAM 읽기, CPU→GPU 전송, decode p50·p95, 처리량, 추가 관리 시간**을 나란히 놓는다. Nsight 프로파일링은 지연 측정과 별도 실행으로 수집한다.

@@ -41,6 +41,10 @@ class BeamAttention:
         self.budget = config["quest_page_budget_per_query_head"]
         self.offload = sparse_offload
         self.shared_prefix = config.get("shared_prefix", False)
+        self.share_generated = config.get("share_generated", False)
+        if self.share_generated and not self.shared_prefix:
+            raise ValueError("Generated-page sharing requires a shared input prefix")
+        self.shared_generated_tokens = 0
         self.audit_values = config.get("audit_values", False)
         self.audit_selection = config.get("audit_selection", False)
         if self.shared_prefix and (not sparse_offload or prefix % self.page or prefix // self.page > 512):
@@ -52,6 +56,7 @@ class BeamAttention:
         self.transfer_metrics = []
         self.history = []
         self.suffixes = [None] * len(qwen_layers)
+        self.shared_suffixes = [None] * len(qwen_layers)
         self.ops = QuestOffload(self.history, self.page, self.budget,
                                 record_pages=not self.measure_memory or self.audit_selection)
         self.modules = [layer.self_attn.attn for layer in qwen_layers]
@@ -64,6 +69,29 @@ class BeamAttention:
     def restore(self):
         for module, original in zip(self.modules, self.forwards):
             module.forward = original
+
+    def prepare_generated_sharing(self, paths, parents):
+        # The currently decoded page remains private even if its tokens match.
+        # Promotion uses already computed KV from a surviving parent's path.
+        first_split = next((i for i, step in enumerate(zip(*paths)) if len(set(step)) > 1),
+                           len(paths[0]))
+        shareable = min(first_split, len(paths[0]) - 1) // self.page * self.page
+        assert shareable >= self.shared_generated_tokens
+        self.promote_tokens = shareable - self.shared_generated_tokens
+        self.shared_generated_tokens = shareable
+        self.anchor = parents[0]
+
+    def promote(self, index, previous):
+        count = self.promote_tokens
+        assert previous is not None and count <= previous[0].shape[-2]
+        chosen = tuple(t[self.anchor:self.anchor + 1, :, :count, :] for t in previous)
+        shared = self.shared_suffixes[index]
+        if shared is None:
+            shared = tuple(t.clone(memory_format=torch.contiguous_format) for t in chosen)
+        else:
+            shared = tuple(torch.cat((left, right), dim=-2) for left, right in zip(shared, chosen))
+        self.shared_suffixes[index] = shared
+        return tuple(t[..., count:, :] for t in previous)
 
     def forward_for(self, index, module):
         def forward(q, k, v):
@@ -89,11 +117,14 @@ class BeamAttention:
                 return result.transpose(1, 2).reshape(q.shape[2], -1)
             q, k, v = (tensor.transpose(0, 2) for tensor in (q, k, v))
             previous = self.suffixes[index]
+            if self.share_generated and self.promote_tokens:
+                previous = self.promote(index, previous)
             if previous is not None:
                 old_k, old_v = (tensor.index_select(0, self.parents) for tensor in previous)
                 k, v = torch.cat((old_k, k), dim=-2), torch.cat((old_v, v), dim=-2)
             self.suffixes[index] = k, v
-            result, _ = self.ops.attend(index, q, k, v, q_per_kv, module.impl.scale)
+            result, _ = self.ops.attend(index, q, k, v, q_per_kv, module.impl.scale,
+                                        shared_suffix=self.shared_suffixes[index])
             if self.audit_values:
                 self.attention_outputs.append(result)
             return result.reshape(q.shape[0], -1)
@@ -151,6 +182,8 @@ def run_worker(worker, ids, config, offload):
                     break
             scores, paths, parents, tokens = zip(*active)
             attention.parents = torch.tensor(parents, device="cuda")
+            if attention.share_generated:
+                attention.prepare_generated_sharing(paths, parents)
             if record_overlap:
                 attention.ops.prepare_overlap(paths, len(ids) // attention.page, attention.page)
             attention.ops.steps.clear()
@@ -171,13 +204,21 @@ def run_worker(worker, ids, config, offload):
                     layer_transfer_trace.append(layer_transfers.cpu().tolist())
                 suffix = sum(t.numel() * t.element_size()
                              for layer in attention.suffixes for t in layer)
+                shared_suffix = sum(
+                    t.numel() * t.element_size() for layer in attention.shared_suffixes
+                    if layer is not None for t in layer
+                ) if attention.share_generated else 0
                 row = {
                     "step": step,
                     "host_to_gpu_bytes": transferred,
                     "duplicate_host_to_gpu_bytes": transferred - distinct,
                     "gpu_hot_occupied_bytes": occupied,
-                    "gpu_suffix_bytes": suffix,
+                    "gpu_suffix_bytes": suffix + shared_suffix,
                 }
+                if attention.share_generated:
+                    row["gpu_shared_suffix_bytes"] = shared_suffix
+                    row["shared_generated_pages"] = attention.shared_generated_tokens // attention.page
+                    row["promoted_generated_pages"] = attention.promote_tokens // attention.page
                 if attention.measure_residency:
                     row["gpu_hot_duplicate_bytes"] = duplicate_resident
                     assert 0 <= duplicate_resident <= occupied
@@ -248,7 +289,8 @@ def run_worker(worker, ids, config, offload):
                     for layer in attention.history)
             report["vllm_scheduler_events"] = {"preemptions": 0, "recomputations": 0}
             for row in trace:
-                row["logical_kv_bytes"] = width * report["cpu_kv_bytes"] + row["gpu_suffix_bytes"]
+                row["logical_kv_bytes"] = (width * report["cpu_kv_bytes"] + row["gpu_suffix_bytes"]
+                                           + (width - 1) * row.get("gpu_shared_suffix_bytes", 0))
                 row["gpu_kv_bytes"] = row["gpu_hot_occupied_bytes"] + row["gpu_suffix_bytes"]
         elif offload:
             pages_path = RUN / "vllm-quest-page-ids.npz"

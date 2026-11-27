@@ -1,4 +1,4 @@
-"""Run paired private-vs-shared prefix hot-cache experiments."""
+"""Compare private KV, shared input KV, and shared input plus generated KV."""
 import argparse
 import hashlib
 import importlib
@@ -17,6 +17,7 @@ from context_memory import BASE, write_json
 
 RUN = Path("runs/shared-prefix-ab")
 CONF = Path("configs/shared-prefix-ab.json")
+GENERATED_CONF = Path("configs/shared-generated-abc.json")
 BACKGROUND = Path("configs/background-benchmarks.json")
 
 
@@ -62,11 +63,11 @@ def inputs(plan):
     return rows
 
 
-def score(plan, rows):
+def score(plan, rows, run_root=RUN, variants=("a", "b")):
     graders = {name: importlib.import_module(f"background_{name}") for name in plan["benchmarks"]}
     for name, i, task, _ in rows:
-        for variant in ("a", "b"):
-            path = RUN / "cases" / name / f"{i:02d}-{variant}.json"
+        for variant in variants:
+            path = run_root / "cases" / name / f"{i:02d}-{variant}.json"
             case = json.loads(path.read_text())
             if "evaluation" not in case:
                 case["evaluation"] = graders[name].grade(task, case["candidates"])
@@ -77,26 +78,34 @@ def score(plan, rows):
 def run():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("smoke", "full", "score"))
-    stage = parser.parse_args().stage
-    plan = json.loads(CONF.read_text())
+    parser.add_argument("--generated", action="store_true",
+                        help="Compare C with the original A/B; rerun A/B/C in smoke mode")
+    args = parser.parse_args()
+    stage = args.stage
+    plan = json.loads((GENERATED_CONF if args.generated else CONF).read_text())
+    run_root = Path("runs/shared-generated-abc") if args.generated else RUN
     benchmark = json.loads(BACKGROUND.read_text())
     rows = inputs(plan)
     if stage == "score":
-        score(plan, rows)
+        score(plan, rows, run_root, ("c",) if args.generated else ("a", "b"))
         return
 
-    output = RUN / ("smoke" if stage == "smoke" else "cases")
+    output = run_root / ("smoke" if stage == "smoke" else "cases")
     output.mkdir(parents=True, exist_ok=True)
     if stage == "smoke":
-        rows = [row for row in rows if row[1] == 0]
+        rows = [row for row in rows if row[1] == (
+            plan["smoke_cases"][row[0]]["index"] if args.generated else 0
+        )]
     base = json.loads(Path("configs/baseline.json").read_text())
     model = (BASE / "model.path").read_text().strip()
     tokenizer = AutoTokenizer.from_pretrained(model, local_files_only=True)
     eos = sorted({tokenizer.eos_token_id, tokenizer.convert_tokens_to_ids("<|endoftext|>")})
     assert all(t in tokenizer.all_special_ids for t in eos)
     width = plan["beam_width"]
-    lengths = {name: plan["smoke_steps"] if stage == "smoke" else benchmark[name]["max_output_tokens"]
-               for name in plan["benchmarks"]}
+    lengths = {name: benchmark[name]["max_output_tokens"] for name in plan["benchmarks"]}
+    if stage == "smoke":
+        lengths = {name: plan["smoke_cases"][name]["steps"] if args.generated else plan["smoke_steps"]
+                   for name in plan["benchmarks"]}
     max_len = max(len(ids) + lengths[name] for name, i, task, ids in rows)
     stock = 2 * 2**30
     setup = {
@@ -129,14 +138,21 @@ def run():
         for name, i, task, ids in rows:
             folder = output / name
             folder.mkdir(exist_ok=True)
-            tags = ("a", "a2", "a3", "b") if stage == "smoke" else (("a", "b") if i % 2 == 0 else ("b", "a"))
+            if args.generated:
+                tags = ("a", "b", "c") if stage == "smoke" else ("c",)
+            elif stage == "smoke":
+                tags = ("a", "a2", "a3", "b")
+            else:
+                tags = ("a", "b") if i % 2 == 0 else ("b", "a")
             observed = {}
             for variant in tags:
                 path = folder / f"{i:02d}-{variant}.json"
                 config = dict(base, beam_width=width, n_best=width, decode_steps=lengths[name],
                               prefix_tokens=len(ids), eos_token_ids=eos,
                               measure_memory=True, measure_residency=True, audit_selection=True,
-                              audit_values=stage == "smoke", shared_prefix=variant == "b")
+                              audit_values=stage == "smoke", shared_prefix=variant in {"b", "c"})
+                if args.generated:
+                    config["share_generated"] = variant == "c"
                 if path.exists():
                     case = json.loads(path.read_text())
                     assert case["task"] == task and case["config"] == config
@@ -152,11 +168,24 @@ def run():
                 write_json(path, case)
                 observed[variant] = case
                 print(f"Finished {name} {path.stem} in {elapsed:.1f}s", flush=True)
-            for other in tags:
-                if other == "a":
-                    continue
-                same = parity(observed["a"], observed[other], numerical=stage == "smoke")
-                write_json(folder / f"{i:02d}-a-vs-{other}.json", same)
+            comparisons = [("a", tag) for tag in tags if tag != "a"]
+            if args.generated:
+                if stage == "full":
+                    for variant in ("a", "b"):
+                        baseline_path = Path(plan["reference_run"]) / name / f"{i:02d}-{variant}.json"
+                        reference = json.loads(baseline_path.read_text())
+                        cfg = dict(observed["c"]["config"], shared_prefix=variant == "b")
+                        del cfg["share_generated"]
+                        assert reference["task"] == task and reference["config"] == cfg
+                        observed[variant] = reference
+                    comparisons = [("a", "c"), ("b", "c")]
+                else:
+                    comparisons.append(("b", "c"))
+                    promotions = sum(row["promoted_generated_pages"] for row in observed["c"]["trace"])
+                    assert promotions >= plan["smoke_cases"][name]["min_promoted_pages"], promotions
+            for reference, other in comparisons:
+                same = parity(observed[reference], observed[other], numerical=stage == "smoke")
+                write_json(folder / f"{i:02d}-{reference}-vs-{other}.json", same)
                 if stage == "smoke":
                     assert same == {"same_winner": True, "same_candidates": True,
                                     "max_candidate_score_error": 0, "same_prefill_logits": True,

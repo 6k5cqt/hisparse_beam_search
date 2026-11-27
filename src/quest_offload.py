@@ -152,17 +152,27 @@ class QuestOffload:
         return self.attend(layer.layer_idx, query, key, value, layer.num_key_value_groups,
                            kwargs.get("scaling"))
 
-    def attend(self, layer_index, query, key, value, query_per_kv, scale):
+    def attend(self, layer_index, query, key, value, query_per_kv, scale, shared_suffix=None):
         prefix = self.layers[layer_index]
         beams, q_heads = query.shape[:2]
         device = query.device
         kv_heads = torch.arange(q_heads, device=device) // query_per_kv
         low, high = prefix.low, prefix.high
-        past_full = (key.shape[-2] - 1) // self.block
+        private_full = (key.shape[-2] - 1) // self.block
+        shared_tokens = shared_suffix[0].shape[-2] if shared_suffix is not None else 0
+        past_full = shared_tokens // self.block + private_full
         if past_full:
-            tail_low, tail_high = page_bounds(key[..., :past_full*self.block, :], self.block)
-            low = torch.cat((low.expand(beams, -1, -1, -1), tail_low), dim=-2)
-            high = torch.cat((high.expand(beams, -1, -1, -1), tail_high), dim=-2)
+            lows = [low.expand(beams, -1, -1, -1)]
+            highs = [high.expand(beams, -1, -1, -1)]
+            if shared_suffix is not None:
+                shared_low, shared_high = page_bounds(shared_suffix[0], self.block)
+                lows.append(shared_low.expand(beams, -1, -1, -1))
+                highs.append(shared_high.expand(beams, -1, -1, -1))
+            if private_full:
+                private_low, private_high = page_bounds(key[..., :private_full * self.block, :], self.block)
+                lows.append(private_low)
+                highs.append(private_high)
+            low, high = torch.cat(lows, dim=-2), torch.cat(highs, dim=-2)
         selected = estimate(query, low, high, kv_heads).argsort(descending=True, stable=True)[..., :self.budget - 1]
         if self.overlap is not None:
             self.record_overlap(selected, query_per_kv)
@@ -170,13 +180,21 @@ class QuestOffload:
             tail = torch.full_like(selected[..., :1], prefix.prefix // self.block + past_full)
             self.page_ids.append(torch.cat((selected, tail), dim=-1))
         tokens, selected_k, selected_v, copies, prefix_pages = prefix.fetch(selected, self.block, kv_heads)
-        from_host = tokens < prefix.prefix
-        rows = torch.arange(beams, device=device)[:, None, None]
-        suffix = (tokens - prefix.prefix).clamp_min(0)
-        if past_full:
-            selected_k = torch.where(from_host[..., None], selected_k, key[rows, kv_heads[None, :, None], suffix])
-            selected_v = torch.where(from_host[..., None], selected_v, value[rows, kv_heads[None, :, None], suffix])
-        tail_start = past_full * self.block
+        private_start = prefix.prefix + shared_tokens
+        heads = kv_heads[None, :, None]
+        if shared_suffix is not None:
+            in_shared = ((tokens >= prefix.prefix) & (tokens < private_start))[..., None]
+            offset = (tokens - prefix.prefix).clamp(0, shared_tokens - 1)
+            shared_k, shared_v = shared_suffix
+            selected_k = torch.where(in_shared, shared_k[0, heads, offset], selected_k)
+            selected_v = torch.where(in_shared, shared_v[0, heads, offset], selected_v)
+        if private_full:
+            from_private = (tokens >= private_start)[..., None]
+            rows = torch.arange(beams, device=device)[:, None, None]
+            offset = (tokens - private_start).clamp_min(0)
+            selected_k = torch.where(from_private, key[rows, heads, offset], selected_k)
+            selected_v = torch.where(from_private, value[rows, heads, offset], selected_v)
+        tail_start = private_full * self.block
         selected_k = torch.cat((selected_k, key[:, kv_heads, tail_start:]), dim=-2)
         selected_v = torch.cat((selected_v, value[:, kv_heads, tail_start:]), dim=-2)
         output = F.scaled_dot_product_attention(query, selected_k, selected_v, scale=scale)
