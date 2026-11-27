@@ -3,8 +3,9 @@
 Qwen3-4B BF16의 Quest + HiSparse 환경에서 beam 폭별 품질, GPU KV 메모리, 선택 페이지 중복을 측정한 연구 코드와 실험 결과입니다.
 
 - [프로젝트 개요](PROJECT_OVERVIEW.md) — 연구 질문, 베이스라인, 평가 계획
-- [보고서 색인](reports/README.md) — 파일럿부터 BIRD-SQL·REPOCOD까지 일곱 건
+- [보고서 색인](reports/README.md) — 파일럿부터 BIRD-SQL·REPOCOD까지 여덟 건
 - [BIRD-SQL](reports/06-background-bird.md) · [REPOCOD](reports/07-background-repocod.md) — beam 1·5·8 품질, GPU KV 피크, top-K 선택 및 동시 miss 중복
+- [Shared prefix A/B](reports/08-shared-prefix-ab.md) — beam 5에서 출력 일치와 GPU KV·CPU→GPU 전송 비교
 - [BIRD-SQL 집계](runs/background-bird/summary.json) · [REPOCOD 집계](runs/background-repocod/summary.json)
 
 ## 저장소 구성

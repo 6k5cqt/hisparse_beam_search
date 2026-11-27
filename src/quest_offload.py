@@ -9,13 +9,18 @@ from quest_scores import estimate, page_bounds
 
 
 class OffloadedLayer:
-    def __init__(self, layer, block, beams, kv_per_group, hot_pages_limit, standalone=True):
+    def __init__(self, layer, block, beams, kv_per_group, hot_pages_limit, standalone=True,
+                 *, shared_prefix=False):
         self.low, self.high = page_bounds(layer.keys, block)
         self.prefix = layer.keys.shape[-2]
         self.pages = self.prefix // block
         kv_heads, head_dim = layer.keys.shape[1], layer.keys.shape[-1]
         self.groups = kv_heads // kv_per_group
-        self.hot_pages = min(self.pages, hot_pages_limit)
+        self.shared_prefix = shared_prefix
+        self.cache_copies = 1 if shared_prefix else beams
+        if shared_prefix and not 1 <= self.pages <= 512:
+            raise ValueError("Shared prefix currently requires 1–512 aligned prefix pages")
+        self.hot_pages = self.pages if shared_prefix else min(self.pages, hot_pages_limit)
         row_width = 2 * kv_per_group * head_dim
         self.row_bytes = row_width * layer.keys.element_size()
         packed = torch.stack((layer.keys[0], layer.values[0]), dim=0)
@@ -24,12 +29,12 @@ class OffloadedLayer:
         host = torch.empty((self.groups * self.pages + 1, block, row_width),
                            dtype=layer.keys.dtype, pin_memory=True)
         host[1:].view_as(packed).copy_(packed)
-        requests = beams * self.groups
+        requests = self.cache_copies * self.groups
         count = requests * self.hot_pages + 1
         storage = torch.empty(count * block * self.row_bytes, dtype=torch.int8, device="cuda")
         hot_ids = torch.arange(1, count, device="cuda", dtype=torch.int32).view(requests, self.hot_pages)
         host_ids = torch.arange(1, self.groups * self.pages + 1, device="cuda", dtype=torch.int32)
-        host_ids = host_ids.view(self.groups, self.pages).repeat(beams, 1)
+        host_ids = host_ids.view(self.groups, self.pages).repeat(self.cache_copies, 1)
         self.transfer, hot, self.implementation = bind_transfer(
             SimpleNamespace(standalone=standalone), host, storage, hot_ids, host_ids,
             block, self.hot_pages * block, row_width,
@@ -46,6 +51,11 @@ class OffloadedLayer:
         selection = selected.reshape(rows, -1)
         union = torch.zeros((rows, self.pages + 1), dtype=torch.bool, device=device)
         union.scatter_(1, selection.clamp(max=self.pages), True)
+        if self.shared_prefix:
+            # One native residency request per KV head. The hot region can
+            # hold the entire prefix, so no active beam can lose a selected row.
+            union = union.view(beams, self.groups, -1).any(dim=0)
+            rows = self.groups
         pages = torch.arange(self.pages, device=device)
         ranked = torch.where(union[:, :-1], pages, self.pages)
         requested = ranked.topk(self.hot_pages, dim=-1, largest=False).values
@@ -76,14 +86,15 @@ class OffloadedLayer:
         present = torch.full((rows, self.prefix + 1), -1, dtype=torch.int32, device=device)
         present.scatter_(1, logical.masked_fill(logical < 0, self.prefix).long(), physical)
         tokens = (selected[..., None] * block + offsets).flatten(-2)
-        row = torch.arange(beams, device=device)[:, None, None] * self.groups
-        row = row + (torch.arange(query_heads, device=device)[None, :, None] // (query_heads // self.groups))
+        row = torch.arange(query_heads, device=device)[None, :, None] // (query_heads // self.groups)
+        if not self.shared_prefix:
+            row = row + torch.arange(beams, device=device)[:, None, None] * self.groups
         indices = present[row, tokens.clamp(max=self.prefix)].clamp_min(0).long()
         heads = kv_heads[None, :, None] % self.hot.shape[2]
         return (
             tokens, self.hot[indices, 0, heads], self.hot[indices, 1, heads],
-            copies.view(beams, self.groups).sum(dim=-1),
-            union[:, :-1].sum(dim=-1).view(beams, self.groups).sum(dim=-1),
+            copies.view(self.cache_copies, self.groups).sum(dim=-1),
+            union[:, :-1].sum(dim=-1).view(self.cache_copies, self.groups).sum(dim=-1),
         )
 
 

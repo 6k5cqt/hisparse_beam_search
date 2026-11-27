@@ -40,13 +40,20 @@ class BeamAttention:
         self.page = config["quest_page_tokens"]
         self.budget = config["quest_page_budget_per_query_head"]
         self.offload = sparse_offload
+        self.shared_prefix = config.get("shared_prefix", False)
+        self.audit_values = config.get("audit_values", False)
+        self.audit_selection = config.get("audit_selection", False)
+        if self.shared_prefix and (not sparse_offload or prefix % self.page or prefix // self.page > 512):
+            raise ValueError("Shared prefix requires an offloaded, aligned prefix of at most 512 pages")
+        self.attention_outputs = []
         self.prefilling = True
         self.measure_memory = config.get("measure_memory", False)
         self.measure_residency = config.get("measure_residency", False)
         self.transfer_metrics = []
         self.history = []
         self.suffixes = [None] * len(qwen_layers)
-        self.ops = QuestOffload(self.history, self.page, self.budget, record_pages=not self.measure_memory)
+        self.ops = QuestOffload(self.history, self.page, self.budget,
+                                record_pages=not self.measure_memory or self.audit_selection)
         self.modules = [layer.self_attn.attn for layer in qwen_layers]
         self.forwards = [module.forward for module in self.modules]
 
@@ -71,7 +78,8 @@ class BeamAttention:
                 layer = SimpleNamespace(keys=k, values=v)
                 if self.offload:
                     saved = OffloadedLayer(layer, self.page, self.width, 1,
-                                           (self.budget - 1) * q_per_kv, standalone=False)
+                                           (self.budget - 1) * q_per_kv, standalone=False,
+                                           shared_prefix=self.shared_prefix)
                     if self.measure_memory:
                         saved.transfer_metrics = self.transfer_metrics
                         saved.measure_residency = self.measure_residency
@@ -86,6 +94,8 @@ class BeamAttention:
                 k, v = torch.cat((old_k, k), dim=-2), torch.cat((old_v, v), dim=-2)
             self.suffixes[index] = k, v
             result, _ = self.ops.attend(index, q, k, v, q_per_kv, module.impl.scale)
+            if self.audit_values:
+                self.attention_outputs.append(result)
             return result.reshape(q.shape[0], -1)
 
         return forward
@@ -94,6 +104,10 @@ class BeamAttention:
 def worker_free_memory(worker):
     torch.cuda.synchronize()
     return int(torch.cuda.mem_get_info()[0])
+
+
+def tensor_digest(tensor):
+    return hashlib.sha256(tensor.contiguous().view(torch.uint8).cpu().numpy().tobytes()).hexdigest()
 
 
 @torch.inference_mode()
@@ -125,6 +139,7 @@ def run_worker(worker, ids, config, offload):
             logits = model.compute_logits(hidden[-1:]).float()
         del hidden
         assert len(attention.history) == len(attention.modules)
+        prefill_digest = tensor_digest(logits) if attention.audit_values else None
         active = expand_beams([()], [0.0], logits, width, eos, finished)
         ranked = None
         attention.prefilling = False
@@ -140,6 +155,7 @@ def run_worker(worker, ids, config, offload):
                 attention.ops.prepare_overlap(paths, len(ids) // attention.page, attention.page)
             attention.ops.steps.clear()
             attention.transfer_metrics.clear()
+            attention.attention_outputs.clear()
             if attention.ops.page_ids is not None:
                 attention.ops.page_ids.clear()
             positions = torch.full((width,), len(ids) + step - 1, device="cuda")
@@ -183,6 +199,13 @@ def run_worker(worker, ids, config, offload):
                     assert copies == selected * attention.page
                 row["host_to_gpu_bytes"] = int(copies * attention.history[0].row_bytes)
                 row["selected_head_pages"] = int(selected)
+            if attention.audit_selection:
+                row["selected_pages_sha256"] = tensor_digest(torch.stack(attention.ops.page_ids))
+                row["active_tokens"] = tokens
+                row["active_parents"] = parents
+            if attention.audit_values:
+                row["attention_sha256"] = tensor_digest(torch.stack(attention.attention_outputs))
+                row["logits_sha256"] = tensor_digest(logits)
             trace.append(row)
             if step < steps:
                 active = expand_beams(paths, scores, logits, width, eos, finished)
@@ -192,6 +215,8 @@ def run_worker(worker, ids, config, offload):
         report = {"trace": trace, "cuda_peak_allocated_bytes": torch.cuda.max_memory_allocated(),
                   "cuda_idle_free_bytes": idle_free,
                   "cuda_idle_allocated_bytes": idle_allocated}
+        if prefill_digest is not None:
+            report["prefill_logits_sha256"] = prefill_digest
         if record_overlap:
             report["selection_multiplicity_histograms"] = selection_trace
             report["layer_transfer_counts_bytes"] = layer_transfer_trace
@@ -219,7 +244,7 @@ def run_worker(worker, ids, config, offload):
                 for obj in (runtime, runtime.index_group, runtime.index_group.shared_topk)
                 for t in vars(obj).values()
                 if isinstance(t, torch.Tensor) and t.is_cuda and t is not runtime.hot_backing
-            ) + sum(layer.groups * width * layer.pages * torch.int32.itemsize
+            ) + sum(layer.groups * layer.cache_copies * layer.pages * torch.int32.itemsize
                     for layer in attention.history)
             report["vllm_scheduler_events"] = {"preemptions": 0, "recomputations": 0}
             for row in trace:

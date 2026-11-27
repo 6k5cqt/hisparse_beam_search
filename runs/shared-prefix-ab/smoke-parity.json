@@ -1,0 +1,48 @@
+{
+  "bird": {
+    "00-a-vs-a2": {
+      "same_winner": true,
+      "same_candidates": true,
+      "max_candidate_score_error": 0.0,
+      "same_prefill_logits": true,
+      "first_decode_difference": null
+    },
+    "00-a-vs-a3": {
+      "same_winner": true,
+      "same_candidates": true,
+      "max_candidate_score_error": 0.0,
+      "same_prefill_logits": true,
+      "first_decode_difference": null
+    },
+    "00-a-vs-b": {
+      "same_winner": true,
+      "same_candidates": true,
+      "max_candidate_score_error": 0.0,
+      "same_prefill_logits": true,
+      "first_decode_difference": null
+    }
+  },
+  "repocod": {
+    "00-a-vs-a2": {
+      "same_winner": true,
+      "same_candidates": true,
+      "max_candidate_score_error": 0.0,
+      "same_prefill_logits": true,
+      "first_decode_difference": null
+    },
+    "00-a-vs-a3": {
+      "same_winner": true,
+      "same_candidates": true,
+      "max_candidate_score_error": 0.0,
+      "same_prefill_logits": true,
+      "first_decode_difference": null
+    },
+    "00-a-vs-b": {
+      "same_winner": true,
+      "same_candidates": true,
+      "max_candidate_score_error": 0.0,
+      "same_prefill_logits": true,
+      "first_decode_difference": null
+    }
+  }
+}

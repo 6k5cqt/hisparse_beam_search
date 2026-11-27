@@ -9,6 +9,7 @@
 | [05. Countdown 검증기와 beam 폭](05-countdown-verifier-beam.md) | 8K 입력, 고정 검증 48건, beam 1·5·8 | 검증 후 정답 19/48→25/48→27/48. GPU hot 예약 0.55→4.43 GiB | [집계](../runs/beam-countdown/summary.json) · [실행 폴더](../runs/beam-countdown/) |
 | [06. BIRD-SQL Background](06-background-bird.md) | 18건, beam 1·5·8 | 최종 정답 6/18→7/18→8/18. Beam 5에서 R2 70.6%, 중복 hot 1.99 GiB | [집계](../runs/background-bird/summary.json) · [실행 폴더](../runs/background-bird/) |
 | [07. REPOCOD Background](07-background-repocod.md) | 12건, beam 1·5·8 | 최종 정답 3/12→3/12→3/12. Beam 5에서 R2 68.3%, 중복 hot 2.06 GiB | [집계](../runs/background-repocod/summary.json) · [실행 폴더](../runs/background-repocod/) |
+| [08. Shared prefix hot buffer A/B](08-shared-prefix-ab.md) | BIRD-SQL 18건, REPOCOD 12건, beam 5 | BIRD-SQL 출력 18/18 일치, KV 피크 −74.5%, 총 H2D −80.7% · REPOCOD 출력 12/12 일치, KV 피크 −66.1%, 총 H2D −88.0% | [집계](../runs/shared-prefix-ab/summary.json) · [실행 폴더](../runs/shared-prefix-ab/) |
 
 ## 다음 실험에서 먼저 볼 곳
 
