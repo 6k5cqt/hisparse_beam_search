@@ -1,0 +1,54 @@
+{
+  "benchmark": "repocod",
+  "stage": "full",
+  "plan": {
+    "seed": 42,
+    "input_tokens": 8192,
+    "max_output_tokens": 256,
+    "widths": [
+      1,
+      5,
+      8
+    ],
+    "documents": 12,
+    "dataset": "REPOCOD test + REPOCOD_Unified 1.1",
+    "dataset_revision": "db68f259d85bdc5ea2b25c7a124b7b13a880c6f4",
+    "unified_revision": "f26d37d4089fc62207c48e2be88608e5f0f24068",
+    "repo_commit": "193019794270d7616edd25b0617d47897a766f34",
+    "repositories": {
+      "more-itertools": "4dc5e8bc6865b3c8890a0956d0aa4358ab2bc3f9",
+      "sympy": "c870d17c2638f5061800e344b72ff80086a0b41d"
+    }
+  },
+  "baseline": {
+    "seed": 42,
+    "model": "Qwen/Qwen3-4B",
+    "vllm_version": "0.34.0",
+    "dtype": "bfloat16",
+    "prefix_tokens": 8192,
+    "beam_width": 5,
+    "decode_steps": 32,
+    "quest_page_tokens": 16,
+    "quest_page_budget_per_query_head": 64,
+    "nominal_hot_pages_per_beam_layer": 128,
+    "nominal_pinned_pool_gib": 8
+  },
+  "executed_documents": 12,
+  "eos_token_ids": [
+    151643,
+    151645
+  ],
+  "stocks_requested_bytes": 2147483648,
+  "max_model_len": 8432,
+  "max_num_batched_tokens": 4096,
+  "vllm_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+  "vllm": "0.34.0",
+  "model": {
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  },
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA RTX PRO 4000 Blackwell",
+  "stock_released_bytes": 2147483648
+}

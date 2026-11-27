@@ -1,0 +1,21 @@
+--- /workspace/Develop/aisys_team/third_party/Quest/quest/ops/CMakeLists.txt	2026-11-25 06:32:37.171352725 +0000
++++ /workspace/Develop/aisys_team/third_party/Quest-build/quest/ops/CMakeLists.txt	2026-11-25 07:03:49.839141530 +0000
+@@ -1,7 +1,5 @@
+ cmake_minimum_required(VERSION 3.26.4)  # Specify your minimum CMake version
+ 
+-set(CMAKE_C_COMPILER "/usr/bin/gcc-11")
+-set(CMAKE_CXX_COMPILER "/usr/bin/g++-11")
+ set(CMAKE_C_STANDARD 17)
+ set(CMAKE_CXX_STANDARD 17)
+ set(CMAKE_CUDA_STANDARD 17)
+--- /workspace/Develop/aisys_team/third_party/Quest/quest/ops/cmake/get_raft.cmake	2026-11-25 06:32:37.171518201 +0000
++++ /workspace/Develop/aisys_team/third_party/Quest-build/quest/ops/cmake/get_raft.cmake	2026-11-25 07:03:49.840571383 +0000
+@@ -57,7 +57,7 @@
+ find_and_configure_raft(VERSION  ${RAFT_VERSION}.00
+         FORK                     ${RAFT_FORK}
+         PINNED_TAG               ${RAFT_PINNED_TAG}
+-        COMPILE_LIBRARY          ON
++        COMPILE_LIBRARY          OFF
+         ENABLE_MNMG_DEPENDENCIES OFF
+         ENABLE_NVTX              OFF
+ )

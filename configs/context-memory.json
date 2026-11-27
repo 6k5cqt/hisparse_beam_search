@@ -1,0 +1,50 @@
+{
+  "seed": 42,
+  "documents": 24,
+  "domain": "Single-Document QA",
+  "dataset": "zai-org/LongBench-v2",
+  "dataset_revision": "2b48e494f2c7a2f0af81aae178e05c7e1dde0fe9",
+  "decode_steps": 128,
+  "conditions": [
+    [
+      16384,
+      5
+    ],
+    [
+      4096,
+      1
+    ],
+    [
+      4096,
+      5
+    ],
+    [
+      8192,
+      1
+    ],
+    [
+      8192,
+      5
+    ],
+    [
+      16384,
+      1
+    ],
+    [
+      32768,
+      1
+    ],
+    [
+      32768,
+      5
+    ],
+    [
+      8192,
+      8
+    ],
+    [
+      16384,
+      8
+    ]
+  ]
+}

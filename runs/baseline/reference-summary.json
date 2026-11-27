@@ -1,0 +1,18 @@
+{
+  "all_heads": {
+    "gpu_hot_bytes": 6042157056,
+    "identical_beam_steps": 32,
+    "max_cumulative_logprob_error": 0.0,
+    "h2d_bytes": 5596053504,
+    "cold_h2d_bytes": 3495297024
+  },
+  "kv_head": {
+    "gpu_hot_bytes": 2973007872,
+    "identical_beam_steps": 32,
+    "max_cumulative_logprob_error": 0.0,
+    "hot_pages_per_request_group": 252,
+    "h2d_bytes": 3987341312,
+    "cold_h2d_bytes": 1310187520
+  },
+  "gpu_hot_savings_fraction": 0.507955876610699
+}

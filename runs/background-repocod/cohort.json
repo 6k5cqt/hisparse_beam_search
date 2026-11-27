@@ -1,0 +1,98 @@
+[
+  {
+    "id": "more-itertools__more-itertools-24",
+    "repository": "more-itertools",
+    "content_class": "repository-level",
+    "commit": "4dc5e8bc6865b3c8890a0956d0aa4358ab2bc3f9",
+    "prompt_sha256": "5dfd3c6b46a81c77ef17c6b3561baf81127fc79402ebcdf68ea030e4e479762e",
+    "input_tokens": 8080
+  },
+  {
+    "id": "more-itertools__more-itertools-32",
+    "repository": "more-itertools",
+    "content_class": "file-level",
+    "commit": "4dc5e8bc6865b3c8890a0956d0aa4358ab2bc3f9",
+    "prompt_sha256": "e6fa45c8dae0d6cd584c05dbc66546eaf87be78666a3fe64aa1fa14e8fe1767c",
+    "input_tokens": 8096
+  },
+  {
+    "id": "more-itertools__more-itertools-17",
+    "repository": "more-itertools",
+    "content_class": "repository-level",
+    "commit": "4dc5e8bc6865b3c8890a0956d0aa4358ab2bc3f9",
+    "prompt_sha256": "a7f4ad6b0d388d322db2d363db607ba544590fb2af46b2d0a4b60149f6f6ed9d",
+    "input_tokens": 8144
+  },
+  {
+    "id": "more-itertools__more-itertools-58",
+    "repository": "more-itertools",
+    "content_class": "repository-level",
+    "commit": "4dc5e8bc6865b3c8890a0956d0aa4358ab2bc3f9",
+    "prompt_sha256": "9c3928020487093bd8538eddef4eac33b4434901060a6212f144b7b0d2c82f5e",
+    "input_tokens": 8144
+  },
+  {
+    "id": "more-itertools__more-itertools-69",
+    "repository": "more-itertools",
+    "content_class": "repository-level",
+    "commit": "4dc5e8bc6865b3c8890a0956d0aa4358ab2bc3f9",
+    "prompt_sha256": "8b4439b1b3744833e5f083242f12044d9b1d4afb8b8a31d3f7a7f02a3b4f8a46",
+    "input_tokens": 7856
+  },
+  {
+    "id": "more-itertools__more-itertools-44",
+    "repository": "more-itertools",
+    "content_class": "file-level",
+    "commit": "4dc5e8bc6865b3c8890a0956d0aa4358ab2bc3f9",
+    "prompt_sha256": "25d14ae919ac30acd606532229696405a14eb28bb61d752f4bf1202e928bdeee",
+    "input_tokens": 8176
+  },
+  {
+    "id": "sympy__sympy-1",
+    "repository": "sympy",
+    "content_class": "repository-level",
+    "commit": "c870d17c2638f5061800e344b72ff80086a0b41d",
+    "prompt_sha256": "d1d5c7b69a28eb3301039c7bc8ed944f290aa7dbe6a18c373f946d466feefacd",
+    "input_tokens": 7920
+  },
+  {
+    "id": "sympy__sympy-16",
+    "repository": "sympy",
+    "content_class": "file-level",
+    "commit": "c870d17c2638f5061800e344b72ff80086a0b41d",
+    "prompt_sha256": "cad2ab53993d13772388d94e53a81e825acc3637b8edd5ac90175439793e493d",
+    "input_tokens": 8048
+  },
+  {
+    "id": "sympy__sympy-26",
+    "repository": "sympy",
+    "content_class": "repository-level",
+    "commit": "c870d17c2638f5061800e344b72ff80086a0b41d",
+    "prompt_sha256": "8e3cdaf6e1a7fed114b6b553bda9c74cafae49dc34c85201f911c5d3602f99d2",
+    "input_tokens": 7776
+  },
+  {
+    "id": "sympy__sympy-58",
+    "repository": "sympy",
+    "content_class": "repository-level",
+    "commit": "c870d17c2638f5061800e344b72ff80086a0b41d",
+    "prompt_sha256": "7777ef4eff4ca6cfda97e10e20ce21b4e249fe41f7116d6bcace808025a28dc8",
+    "input_tokens": 8032
+  },
+  {
+    "id": "sympy__sympy-30",
+    "repository": "sympy",
+    "content_class": "repository-level",
+    "commit": "c870d17c2638f5061800e344b72ff80086a0b41d",
+    "prompt_sha256": "03cb32c16df6b0fa3a0483b2e7534755529fc1975cbe53709a216491d631bedd",
+    "input_tokens": 7888
+  },
+  {
+    "id": "sympy__sympy-36",
+    "repository": "sympy",
+    "content_class": "repository-level",
+    "commit": "c870d17c2638f5061800e344b72ff80086a0b41d",
+    "prompt_sha256": "8bb1d43eae2239b8201c2accf154e9dba10f906e6b048bf4ad389dd21f1c2ad9",
+    "input_tokens": 7808
+  }
+]

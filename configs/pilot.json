@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "dtype": "float16",
+  "samples": 32,
+  "prefix_tokens": 8192,
+  "decode_steps": 16,
+  "beam_width": 8,
+  "sibling_size": 4,
+  "page_size": 16,
+  "page_budget": 64,
+  "dense_layers": 2,
+  "bootstrap_samples": 10000
+}

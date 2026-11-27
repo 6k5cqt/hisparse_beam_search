@@ -1,0 +1,35 @@
+{
+  "bird": {
+    "seed": 42,
+    "input_tokens": 8192,
+    "max_output_tokens": 192,
+    "widths": [
+      1,
+      5,
+      8
+    ],
+    "documents": 18,
+    "dataset": "BIRD-dev 2024-06-27",
+    "dataset_revision": "837584317bf7e3d86a3f6d257bd5553b7e03e171",
+    "archive_sha256": "cdd6d19faeb45a23970b98d3ef6c40a87987c95459c2cf12076897a60cf5a630"
+  },
+  "repocod": {
+    "seed": 42,
+    "input_tokens": 8192,
+    "max_output_tokens": 256,
+    "widths": [
+      1,
+      5,
+      8
+    ],
+    "documents": 12,
+    "dataset": "REPOCOD test + REPOCOD_Unified 1.1",
+    "dataset_revision": "db68f259d85bdc5ea2b25c7a124b7b13a880c6f4",
+    "unified_revision": "f26d37d4089fc62207c48e2be88608e5f0f24068",
+    "repo_commit": "193019794270d7616edd25b0617d47897a766f34",
+    "repositories": {
+      "more-itertools": "4dc5e8bc6865b3c8890a0956d0aa4358ab2bc3f9",
+      "sympy": "c870d17c2638f5061800e344b72ff80086a0b41d"
+    }
+  }
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "66ebd0ea5a08c7b9b35dff57",
+    "difficulty": "easy",
+    "sub_domain": "Academic",
+    "kept_document_tokens": 16187,
+    "prompt_sha256": "d965103d366580b438492050485d91aa8b57e95c31aeb50cd56e1803cb2a166f"
+  },
+  {
+    "id": "66ec1eb9821e116aacb1af36",
+    "difficulty": "hard",
+    "sub_domain": "Literary",
+    "kept_document_tokens": 16218,
+    "prompt_sha256": "b87bdb0d4f79d4b3a99613c890edc4b7bb2d5357c11f916fbbd2212efdae392c"
+  },
+  {
+    "id": "670fb8dfbb02136c067d2c48",
+    "difficulty": "easy",
+    "sub_domain": "Detective",
+    "kept_document_tokens": 16255,
+    "prompt_sha256": "588d991f85a3db7db5be699852e9535931a17481a6200fe7a66b7353018aa300"
+  },
+  {
+    "id": "66ec052a5a08c7b9b35e29c7",
+    "difficulty": "hard",
+    "sub_domain": "Literary",
+    "kept_document_tokens": 16290,
+    "prompt_sha256": "3cb167d98ff6649de12dfa86cafae8ae15f2884fc5de9c821e0c6a5fa4a125f4"
+  },
+  {
+    "id": "6723a0a7bb02136c067d7040",
+    "difficulty": "hard",
+    "sub_domain": "Event ordering",
+    "kept_document_tokens": 16130,
+    "prompt_sha256": "66d9f1a0049c35ff61045702e6a128e931fc064fd93cbfd94464e8b6d196535c"
+  },
+  {
+    "id": "66ed24c5821e116aacb1eee6",
+    "difficulty": "hard",
+    "sub_domain": "Literary",
+    "kept_document_tokens": 16274,
+    "prompt_sha256": "7f2dbc7b1e9aa925bb8e6283a4aa0f4e8790e15e92cf6b54753b8c6ecf67ee74"
+  },
+  {
+    "id": "66f2b11c821e116aacb2aeb6",
+    "difficulty": "hard",
+    "sub_domain": "Governmental",
+    "kept_document_tokens": 16124,
+    "prompt_sha256": "3e7b9510f76977de50fdb583bdf483531ee78714e49ea12e00bed546348d4639"
+  },
+  {
+    "id": "67246500bb02136c067d7423",
+    "difficulty": "hard",
+    "sub_domain": "Event ordering",
+    "kept_document_tokens": 16100,
+    "prompt_sha256": "aec5abf629ab6abdeaa3df330ce5164f4b958355a8dd8a42a937c98ff3b3555a"
+  },
+  {
+    "id": "66f52926821e116aacb32b5e",
+    "difficulty": "hard",
+    "sub_domain": "Governmental",
+    "kept_document_tokens": 16265,
+    "prompt_sha256": "c6868c824240834e74d6ceed684426abdfc1ac69a61fd7bae521357cdf8451d9"
+  },
+  {
+    "id": "670fb813bb02136c067d2bec",
+    "difficulty": "easy",
+    "sub_domain": "Detective",
+    "kept_document_tokens": 16233,
+    "prompt_sha256": "9c5242247c921f6e4c9fe61b6943ffb96e8f549fa1e834d8803bbbb7247a0b1c"
+  },
+  {
+    "id": "66f3f095821e116aacb2fd28",
+    "difficulty": "easy",
+    "sub_domain": "Financial",
+    "kept_document_tokens": 16133,
+    "prompt_sha256": "fe8c9c79f2f94574afeac02053a5e4079ec862b3bd53a10fe5856e06e9f53ade"
+  },
+  {
+    "id": "67239f49bb02136c067d6fc0",
+    "difficulty": "easy",
+    "sub_domain": "Event ordering",
+    "kept_document_tokens": 16102,
+    "prompt_sha256": "0845c6f80dad14b3b965f616ab9eaa02c8cad5c4ab5be5437dba3b072c515ae4"
+  },
+  {
+    "id": "670cf1c0bb02136c067d26e5",
+    "difficulty": "hard",
+    "sub_domain": "Detective",
+    "kept_document_tokens": 16262,
+    "prompt_sha256": "86cdf5c8875545f8ed2759c87fdfb1701baacdf7637a2d63efb5a6e2a5024af9"
+  },
+  {
+    "id": "66ebdfb65a08c7b9b35e140a",
+    "difficulty": "hard",
+    "sub_domain": "Academic",
+    "kept_document_tokens": 16117,
+    "prompt_sha256": "a530e70fb1f782d358968d19aeffb4d467480f7442ae0e52bdc350ad4a64a1ed"
+  },
+  {
+    "id": "66ecfe1e821e116aacb1e41c",
+    "difficulty": "hard",
+    "sub_domain": "Financial",
+    "kept_document_tokens": 16104,
+    "prompt_sha256": "5142376d6edc40e8c6514431fb18fadc28205ac23d7d29508cffbf56b19942ce"
+  },
+  {
+    "id": "6703f57bbb02136c067cd714",
+    "difficulty": "hard",
+    "sub_domain": "Governmental",
+    "kept_document_tokens": 16112,
+    "prompt_sha256": "cc17faa00adc0681a862d7b7a3a7fcf08e907b263b4081c6ec23b473ee3c60f5"
+  },
+  {
+    "id": "66ec3aff821e116aacb1c52e",
+    "difficulty": "easy",
+    "sub_domain": "Literary",
+    "kept_document_tokens": 16204,
+    "prompt_sha256": "fabfa6e9fc3dac350c286b5a72c2e774567e3c9711194baa7af4dcf9caad300c"
+  },
+  {
+    "id": "66ecfdbd821e116aacb1e3f7",
+    "difficulty": "hard",
+    "sub_domain": "Literary",
+    "kept_document_tokens": 16284,
+    "prompt_sha256": "a3246b411dd5e4d742e83f51030d0ca1feebae1b6a463984582a7daaa641b89d"
+  },
+  {
+    "id": "66ec3352821e116aacb1c085",
+    "difficulty": "hard",
+    "sub_domain": "Literary",
+    "kept_document_tokens": 16249,
+    "prompt_sha256": "7c1400ae70bcab9f9703df27fe4474f629a1672dd5907890c5ed3c48f279d5c2"
+  },
+  {
+    "id": "670397b5bb02136c067ccec6",
+    "difficulty": "easy",
+    "sub_domain": "Literary",
+    "kept_document_tokens": 16224,
+    "prompt_sha256": "2e2f3db936a6732af5deb90dcffd540ee8304840ac4367ace2313a5e31a5817d"
+  },
+  {
+    "id": "67095b87bb02136c067d1bad",
+    "difficulty": "hard",
+    "sub_domain": "Detective",
+    "kept_document_tokens": 16124,
+    "prompt_sha256": "e025b9452d0772c44059ae2d066343a3a047980586add32589bc3fd85bbf7fd1"
+  },
+  {
+    "id": "66ed168b821e116aacb1ea8c",
+    "difficulty": "hard",
+    "sub_domain": "Financial",
+    "kept_document_tokens": 16176,
+    "prompt_sha256": "bcb14e5ad8ba86f7ac64190e23113a051b835ecf65ceb4225146c308b698efce"
+  },
+  {
+    "id": "66ead7bd5a08c7b9b35dca7a",
+    "difficulty": "easy",
+    "sub_domain": "Academic",
+    "kept_document_tokens": 16243,
+    "prompt_sha256": "dc73a0bf871934906a736d0ad06f0c0a5d87c269267c33d845ddcefd00792d71"
+  },
+  {
+    "id": "670cf163bb02136c067d26b6",
+    "difficulty": "hard",
+    "sub_domain": "Detective",
+    "kept_document_tokens": 16256,
+    "prompt_sha256": "74d2d73a0a083a129bc3a0ba593dbba5a2ca1cd013d83e84e6ff11b705f72f95"
+  }
+]

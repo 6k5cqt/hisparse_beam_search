@@ -1,0 +1,290 @@
+[
+  {
+    "id": "66ebd0ea5a08c7b9b35dff57",
+    "domain": "Single-Document QA",
+    "sub_domain": "Academic",
+    "document_tokens": 81352,
+    "prompt_sha256": {
+      "4096": "6bb7eacab1f28ff4bb37c50adcda7c5bb955af50d935df673bd00b4c3b063ccb",
+      "8192": "df22371f7120dd120bfb0c8641f9573dd4889bac7a9e3943990dcc44afa59ad4",
+      "16384": "eda7e015b61e826b3a80dcc2d54771bc436c2e08828a36afaeaa49cd1d2dbc3c",
+      "32768": "8d2364e8a2d7fcf05441575350b8f12028cdedcbdffc785ad45ff74c8f2facfb"
+    }
+  },
+  {
+    "id": "66ec1eb9821e116aacb1af36",
+    "domain": "Single-Document QA",
+    "sub_domain": "Literary",
+    "document_tokens": 131619,
+    "prompt_sha256": {
+      "4096": "729c5ac635d77a1232a010a912de1d8fb5421441eb42307128e86fd3cedff06b",
+      "8192": "7d6967bd888b586dc45b40e14ebc35118f8ee6d449eb8a433250a6c0844f2efe",
+      "16384": "a7fe0af7faf111164adda6d98f2b7d139aa15d98e889d011f72d4a825f8dc130",
+      "32768": "dd67f8322799f6096eab0cc8c677a16da7d785ed425c588a0d4912607ba1b9ab"
+    }
+  },
+  {
+    "id": "670fb8dfbb02136c067d2c48",
+    "domain": "Single-Document QA",
+    "sub_domain": "Detective",
+    "document_tokens": 99412,
+    "prompt_sha256": {
+      "4096": "8f20e507a40d7207e74932fd0e428579e8712041d6022221de575c811eb4b2d0",
+      "8192": "c649c07fffe9ffcf3c2b1bc5a874d9d549ca2c8d9e0a4ce3a9ae01e9439a04cf",
+      "16384": "3f75be4bf92bf41754f0e77a630671556adbca985c25e2ff3e1f05c2a1f90419",
+      "32768": "fb5a136c890e43bcb6a42fc911c414e7a9ba59cfb6af144b7ccc1625bfb0da38"
+    }
+  },
+  {
+    "id": "66ec052a5a08c7b9b35e29c7",
+    "domain": "Single-Document QA",
+    "sub_domain": "Literary",
+    "document_tokens": 34677,
+    "prompt_sha256": {
+      "4096": "ab9bf2295afbd1903ef41610cb8abae4522dab9b11baf267023260321578eae1",
+      "8192": "8cc256ba181ff22b192e0b4c299cbdf04a7afb0e64603c3813e48a99d0163c1b",
+      "16384": "6bf1ae6bf51d2fa19e0826c6b0ee538ec6ee2f209c1b09a6a9bb53543fa7ff70",
+      "32768": "eaa2cba9409031afb4747437718de3be7e7979c67ce53f3e5709f43244c6489e"
+    }
+  },
+  {
+    "id": "6723a0a7bb02136c067d7040",
+    "domain": "Single-Document QA",
+    "sub_domain": "Event ordering",
+    "document_tokens": 141177,
+    "prompt_sha256": {
+      "4096": "4d2245928f5622172af7078bfb6a6b59d77c45f95d9488c5835d6e4ae3db37cc",
+      "8192": "b54c11819715113dc351007ad1de1c1013f2f035b2b6f838042357745d712209",
+      "16384": "e98e0079356c5d6cef35f626daed13568b87fa6395087a08c6eac59618e5ed84",
+      "32768": "feaca34ce4b3f2a961e8e0e3c56c65bbd9e55302b15968853d600240c05c7fe5"
+    }
+  },
+  {
+    "id": "66ed24c5821e116aacb1eee6",
+    "domain": "Single-Document QA",
+    "sub_domain": "Literary",
+    "document_tokens": 508574,
+    "prompt_sha256": {
+      "4096": "a1ff015df65b63385994db20cf0f8965d5864dfcf933c084e3f391114f02451b",
+      "8192": "880238822ab331aa1e34bfba99820c7f93aa46a1c73370d795a04fa1de0eccda",
+      "16384": "bfe17b3b32a5e2b879d52778b187f919c6a3a4600dcc59aa8538b3c27bbdf77d",
+      "32768": "3dc74a3cca28cd5646c89cfd918236db11b74078c889f565c1ea81cc987f2a74"
+    }
+  },
+  {
+    "id": "66f2b11c821e116aacb2aeb6",
+    "domain": "Single-Document QA",
+    "sub_domain": "Governmental",
+    "document_tokens": 101402,
+    "prompt_sha256": {
+      "4096": "08ddd4fd1b8454669b1d3428956c5583809634d499b94c64e248193f5ad90c83",
+      "8192": "c0f3e647f153456b376dfcd015aaaaf990276cfd26c76dfe4c717f3449d7cdcc",
+      "16384": "d2a88495f1d69be8073167540818f9afb3615ca7952c3dedc56559986b847627",
+      "32768": "cb95e06fa1465964a30241b609224f629963c9a8af28911c8d68b7f36f3a2629"
+    }
+  },
+  {
+    "id": "67246500bb02136c067d7423",
+    "domain": "Single-Document QA",
+    "sub_domain": "Event ordering",
+    "document_tokens": 185253,
+    "prompt_sha256": {
+      "4096": "e9dbc53637c9ca53fbca48ed7aadbee5d68b4637e022bd930fabcf091985c4ce",
+      "8192": "c25426d93d18268fb6750335ab63baa114e8f3ee6b90d1d3cfe268e75450f674",
+      "16384": "c43ed798bef2dfb90e4f2173d6172074c4e58990b71375ba233ae5bfea13ae19",
+      "32768": "70691ec2ab005c0846168f534a68c6f7e67fef1f3189159e565540767f07cfd4"
+    }
+  },
+  {
+    "id": "66f52926821e116aacb32b5e",
+    "domain": "Single-Document QA",
+    "sub_domain": "Governmental",
+    "document_tokens": 34309,
+    "prompt_sha256": {
+      "4096": "0105be129bcd0e379e393bf5ab67a27e30a07c0279078f64c31757f35c4a2c35",
+      "8192": "05c287652919fa5eccca3242013f554ebdbea9aaea8ac60f2e1c4a0517bc1c0c",
+      "16384": "0d4bb2bcd5c5e592192395aa11c6466ce7c14b9560a2f04a85d1666063a976e4",
+      "32768": "7ed0ade67e6e182d2d99338c46aff0e80387adcb4f85c3d6d7aa7f7472c3b7a2"
+    }
+  },
+  {
+    "id": "670fb813bb02136c067d2bec",
+    "domain": "Single-Document QA",
+    "sub_domain": "Detective",
+    "document_tokens": 75232,
+    "prompt_sha256": {
+      "4096": "2077f2aee758d69ca12b6b46964cc46e4c469bbaadbc65d3945604b1ca820b39",
+      "8192": "be9a0492a6d23f57b2b60d6442fff9609a55edff808e7fccd288f1189e4360f4",
+      "16384": "71655f32b4aa3b769cd8730e1b69c1eeae2122331f35896a42331fdd54ef5396",
+      "32768": "e8788879b573e5d862d64681647f266a6dcff354b5c8ded044ace50c7fccc2e7"
+    }
+  },
+  {
+    "id": "66f3f095821e116aacb2fd28",
+    "domain": "Single-Document QA",
+    "sub_domain": "Financial",
+    "document_tokens": 221060,
+    "prompt_sha256": {
+      "4096": "74f4667b656d133898ed59d99b3e507fb729c366654edc2eaf75b862a39da560",
+      "8192": "30813f880eeac36349614eab7cdd4116400be2181b944de95c306b2aca3d2736",
+      "16384": "3d12d57cbd27c3a1720bf17df3681a248365d1c69650ab54e4ef9498fc25c78d",
+      "32768": "372845b4e5f7e168f3f50b42677fbb079a9613da5cafb6419b4c2c469bcc45e7"
+    }
+  },
+  {
+    "id": "67239f49bb02136c067d6fc0",
+    "domain": "Single-Document QA",
+    "sub_domain": "Event ordering",
+    "document_tokens": 219957,
+    "prompt_sha256": {
+      "4096": "32515370aa589e2512953cf13f7468276b59cae14494f213408f51f0eae22833",
+      "8192": "dfaae33f8d2208dba196e91b0afaed764e2643b871bf5b0a764ae1aba8c88b8d",
+      "16384": "072f33150fccd6f20a92cdc022e6d85356ed2d76a24b4c98eaa186ac687b3171",
+      "32768": "ee91d272f36f66c783559b3736592fa23f10472c104726507d52b1b962dc0a9e"
+    }
+  },
+  {
+    "id": "670cf1c0bb02136c067d26e5",
+    "domain": "Single-Document QA",
+    "sub_domain": "Detective",
+    "document_tokens": 92907,
+    "prompt_sha256": {
+      "4096": "eb6c67f8f9332208e72d25f9981ac9ca357df8e1f9334a26d7bd6750a016a577",
+      "8192": "5feea124fa3d9a74d965c4ca59a2df3f832efe06993249204ca49f532c36e42d",
+      "16384": "94d9871e73d4e2462a9a46760e811dc6f05938761258257a09814c6a9bf01bd5",
+      "32768": "6b90a6002ed7ba41567f24af6f700b606ea4ded4e0e30e5a4dd50195820e0c8c"
+    }
+  },
+  {
+    "id": "66ebdfb65a08c7b9b35e140a",
+    "domain": "Single-Document QA",
+    "sub_domain": "Academic",
+    "document_tokens": 106885,
+    "prompt_sha256": {
+      "4096": "109635b508f0cdbdb86c99b1079d68396e7166555b34e037cdeebb60bcc4cb6b",
+      "8192": "c966aa0e43bd84b2050f9c2251eb7f7076a76fb11a5a859a5820a505a8aa3f29",
+      "16384": "fb96f476a4664bab8fd06226e4e8d3297b3e7437ce96acafed0ad4b5ccf2a170",
+      "32768": "a0f8c7a2048ce6499aadb9fec5de53090a3e93996add72d536600e0abae7e3d5"
+    }
+  },
+  {
+    "id": "66ecfe1e821e116aacb1e41c",
+    "domain": "Single-Document QA",
+    "sub_domain": "Financial",
+    "document_tokens": 69996,
+    "prompt_sha256": {
+      "4096": "3ab6d8361485114aecbf4adda31fd058bc2a59bdb82a9d96023eb63d50879681",
+      "8192": "5b5d1828fb9ddf87980ec7b5ed7ac49cf86532b1b6fc5bb45d296267d3a16f6c",
+      "16384": "30f36de9226d4c0e16f3f663c29f59b84abb85f7725ec3d9a412b2d32a7d1193",
+      "32768": "db370189c700e0c9637f66e77208caadc291297ce5cbd30e5372268e8b2930f3"
+    }
+  },
+  {
+    "id": "6703f57bbb02136c067cd714",
+    "domain": "Single-Document QA",
+    "sub_domain": "Governmental",
+    "document_tokens": 401943,
+    "prompt_sha256": {
+      "4096": "c6fb0c74d4c557aa08eda1238b12dc7fd2db7396917e5edcfb587a1c537eb0bf",
+      "8192": "6a6bf22ef284dbeed372ad6b0a5851eaa47485f6e37208bd18b05c17dc9385f5",
+      "16384": "31414f3fa7d602d3bc0c00d61cb8b1ffbfe2e8c2844f0d55aa46b76556097e7c",
+      "32768": "9ed7be4eddf8e3d0a0ae4ed6df4399a34a202f885e3eae45a0ffdca511be517b"
+    }
+  },
+  {
+    "id": "66ec3aff821e116aacb1c52e",
+    "domain": "Single-Document QA",
+    "sub_domain": "Literary",
+    "document_tokens": 83689,
+    "prompt_sha256": {
+      "4096": "e4f256dbfe5b9dc54143956697da8be027ad8c016eb14dba4c1d11d0ca133eb9",
+      "8192": "ea4c447eeb95753e314a834e4f7fce0275907c51751e2a10fe15916ee5f7697b",
+      "16384": "12b27a931ca9a43a72b95c55825570c0206940a5553b0d04d5d0f4d0668263c1",
+      "32768": "60a6b0a25934d553bf5b77cd964cf79c46bfcbee56dde3c172290a74ae6ec7d6"
+    }
+  },
+  {
+    "id": "66ecfdbd821e116aacb1e3f7",
+    "domain": "Single-Document QA",
+    "sub_domain": "Literary",
+    "document_tokens": 169441,
+    "prompt_sha256": {
+      "4096": "24c04e6f32481be4d29978308b68b154c63e6e987e672acc6e4dbdc9317852eb",
+      "8192": "5475205dcd3f68f114aafca05533dbd2d48df0e24bb7c8e2a1687c9ac53c9e50",
+      "16384": "3480417cfef5f1395c712d5f3967a6dc130d4991525fb7129f12b2c5dff3f4a3",
+      "32768": "5cda994a8d9198aaecb164df73432b514ef7ec2c2509858dc1e47c69eeae7865"
+    }
+  },
+  {
+    "id": "66ec3352821e116aacb1c085",
+    "domain": "Single-Document QA",
+    "sub_domain": "Literary",
+    "document_tokens": 79362,
+    "prompt_sha256": {
+      "4096": "bf4aff872d21201d183800145928c251be8d84da984ece0da0c310672d90780c",
+      "8192": "ff0965687d179eabb7fe5bb02f6df6ad538eb0e13c4e8b48d1e1cff9d685e638",
+      "16384": "6f5871ecb9d8abf5e350608aeeb146b7d9ddb1c317b04a5ef197a0a0a243dfe3",
+      "32768": "9cdc667c3270d41e3077a81848622ac35c0e7f7269c9086fdf9418667c6bcf1d"
+    }
+  },
+  {
+    "id": "670397b5bb02136c067ccec6",
+    "domain": "Single-Document QA",
+    "sub_domain": "Literary",
+    "document_tokens": 48953,
+    "prompt_sha256": {
+      "4096": "7ad6a6398af3e5ea0f1e29f29c3fe3475a1c9ff993c5eeaec2c36f0a414e5619",
+      "8192": "7346d918f173acd07cf727f76f9d5938eed502c7d631b18abe852ed3df132163",
+      "16384": "e0c0c019dde40599acfbfdb0df7373daa4cd26ff8e0a9630395e7105b6b301a0",
+      "32768": "9163283a9784dcfeb74826e5703f766968df9338485a7ccdc3e2ec3d75c2bfee"
+    }
+  },
+  {
+    "id": "67095b87bb02136c067d1bad",
+    "domain": "Single-Document QA",
+    "sub_domain": "Detective",
+    "document_tokens": 212709,
+    "prompt_sha256": {
+      "4096": "5716411fab5207a8112b4fa7f9cdd24c173a30f496a6b5847ed5b8fab5777078",
+      "8192": "ffa6cafe2efe412881a1ecef5b3c2def2796ec176c85c7ba7d05d2041509aff1",
+      "16384": "fd27282573f7d01c67fa277895022745336a420cc61e0f09302f9f436fae4368",
+      "32768": "1fbc49ddde54085d610545eacf2a3704e1b7db336a6fe16f09a67fda3b022efc"
+    }
+  },
+  {
+    "id": "66ed168b821e116aacb1ea8c",
+    "domain": "Single-Document QA",
+    "sub_domain": "Financial",
+    "document_tokens": 140942,
+    "prompt_sha256": {
+      "4096": "eb47c5827af9367cb262c0686dd47ce715268afe9831719a22ce245da43e5674",
+      "8192": "f7fce568a6f34aaad27bc6061ec4ec8e44cdb28e4981a1d6a9071f55e392c07b",
+      "16384": "2244558ab02550c6b41307321e8983891cde387f4caf80883bc718fcae5c2ce3",
+      "32768": "4ffc2594ad245b14c2e4dfbd1f191bb47e577755dbfaa27cf4c9590fa256b206"
+    }
+  },
+  {
+    "id": "66ead7bd5a08c7b9b35dca7a",
+    "domain": "Single-Document QA",
+    "sub_domain": "Academic",
+    "document_tokens": 478642,
+    "prompt_sha256": {
+      "4096": "78f59596dd9d9bdd5f1ba76334083966aa5caf9c8f12e6076d44963da577667f",
+      "8192": "2dad746dfc663f21b112f3e76da5deecaa292fde48750ace15dfe89e30c5d0f6",
+      "16384": "25af41a2aac694d98a72eef7f4f783c8e3068f0aa97b62c5b580e510acb1e045",
+      "32768": "e18e866ae719e3294398a4744af324479a96a9f99fe83cbcd2e968322235dc3f"
+    }
+  },
+  {
+    "id": "670cf163bb02136c067d26b6",
+    "domain": "Single-Document QA",
+    "sub_domain": "Detective",
+    "document_tokens": 92907,
+    "prompt_sha256": {
+      "4096": "dd387f18853a7eac3b7d471144bb5b1358cde48c6c03cbfc55ec8dea60bbe5b6",
+      "8192": "f77c9fdb9505c24cfc54e65815b60b49e342ecc435e0f1c0f99ec95ec1d7958e",
+      "16384": "a214586fa78e96015976d3cd7f8c93de31315fa2f2e9e24f7ec072cd5a859b3a",
+      "32768": "4bc67eb359ffd05a9efe0cc30abf7c589ab1b9282eaf88d8ac27b13a83e6145d"
+    }
+  }
+]

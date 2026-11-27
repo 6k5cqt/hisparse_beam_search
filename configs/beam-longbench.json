@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "documents": 24,
+  "dataset": "zai-org/LongBench-v2",
+  "dataset_revision": "2b48e494f2c7a2f0af81aae178e05c7e1dde0fe9",
+  "reference_longbench_commit": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+  "input_tokens": 16384,
+  "widths": [
+    1,
+    5,
+    8
+  ],
+  "max_output_tokens": 128,
+  "score": "cumulative_logprob"
+}

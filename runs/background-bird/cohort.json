@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1464,
+    "database": "student_club",
+    "difficulty": "challenging",
+    "prompt_sha256": "c688f3d28766fa3173bb93436fa10f563e9c5b4803acd582bfa0572f7b02c6b0",
+    "input_tokens": 8192
+  },
+  {
+    "id": 1476,
+    "database": "debit_card_specializing",
+    "difficulty": "challenging",
+    "prompt_sha256": "7060d7aedfd1440460bb916fd34f8d7551308aba7ed4af16703f6d35514e84c6",
+    "input_tokens": 8192
+  },
+  {
+    "id": 598,
+    "database": "codebase_community",
+    "difficulty": "challenging",
+    "prompt_sha256": "c03e9b1a39015fa41e90b4917f80e653a2e5580b361a68d04f6f6d04b5f6e93c",
+    "input_tokens": 8192
+  },
+  {
+    "id": 773,
+    "database": "superhero",
+    "difficulty": "challenging",
+    "prompt_sha256": "3d043b442ca38a55f522481f4802260ab6932859ace42e6632f71bb269a68aff",
+    "input_tokens": 8192
+  },
+  {
+    "id": 94,
+    "database": "financial",
+    "difficulty": "challenging",
+    "prompt_sha256": "c4ab63350d177d3ffe51c041aea124436b56551f07465f995ca65bc7d851c2e3",
+    "input_tokens": 8192
+  },
+  {
+    "id": 944,
+    "database": "formula_1",
+    "difficulty": "challenging",
+    "prompt_sha256": "e673c48aa1d951f66aaea1210a7cc87cca6a8d25e41c3ddc68122b2e2be5cb79",
+    "input_tokens": 8192
+  },
+  {
+    "id": 1529,
+    "database": "debit_card_specializing",
+    "difficulty": "moderate",
+    "prompt_sha256": "7f609f72f52adebea7aec24b2d8486be08536dc5906e1225ce4e9b1584079f54",
+    "input_tokens": 8192
+  },
+  {
+    "id": 119,
+    "database": "financial",
+    "difficulty": "moderate",
+    "prompt_sha256": "ffbcf8fcb48daed0522d3331855f37c3deb6072291bde50e3752c315ee068982",
+    "input_tokens": 8192
+  },
+  {
+    "id": 245,
+    "database": "toxicology",
+    "difficulty": "moderate",
+    "prompt_sha256": "906fa2218b82d491114dac79a0f2e7c7093ad2e29f7671282200eabe7e4c1f13",
+    "input_tokens": 8192
+  },
+  {
+    "id": 825,
+    "database": "superhero",
+    "difficulty": "moderate",
+    "prompt_sha256": "ceaa03aa7d543db99a3b6f0e038305ee2bcb0e12ced9016bba1d33d577af8002",
+    "input_tokens": 8192
+  },
+  {
+    "id": 1019,
+    "database": "formula_1",
+    "difficulty": "moderate",
+    "prompt_sha256": "d32f69bcd3f95c543487b1ce8801142aa9bbb1ab8d251578f5d2a325177891ef",
+    "input_tokens": 8192
+  },
+  {
+    "id": 407,
+    "database": "card_games",
+    "difficulty": "moderate",
+    "prompt_sha256": "966268e1af811389d59e608cda3b2709c013151a60facc24a4ab8d8f62cf161a",
+    "input_tokens": 8192
+  },
+  {
+    "id": 1249,
+    "database": "thrombosis_prediction",
+    "difficulty": "simple",
+    "prompt_sha256": "b45973984c0fcb3c0d1d7530254ef1f019c7b7a19a8dd39513c99bbd8aec87a8",
+    "input_tokens": 8192
+  },
+  {
+    "id": 921,
+    "database": "formula_1",
+    "difficulty": "simple",
+    "prompt_sha256": "840b03d2719d6bff7cca32249e26ea4c179da1f7f8520cace1e6f2532cc9220b",
+    "input_tokens": 8192
+  },
+  {
+    "id": 18,
+    "database": "california_schools",
+    "difficulty": "simple",
+    "prompt_sha256": "a633e8190063888e18a415ac1be7a89c14097400dac5beef717a7c02a4907133",
+    "input_tokens": 8192
+  },
+  {
+    "id": 1510,
+    "database": "debit_card_specializing",
+    "difficulty": "simple",
+    "prompt_sha256": "1d3ffedf9c6770223c25531ec087b6b647ad3f89becba78c206fe2e1e6f9a6c6",
+    "input_tokens": 8192
+  },
+  {
+    "id": 659,
+    "database": "codebase_community",
+    "difficulty": "simple",
+    "prompt_sha256": "35744f5fb3e4232deb3611e9f921d2799c86aecaf10723862a36f646d2fae208",
+    "input_tokens": 8192
+  },
+  {
+    "id": 422,
+    "database": "card_games",
+    "difficulty": "simple",
+    "prompt_sha256": "02df2a2d9863becb227448a516d56fa7aa218f3e0b560dc8755d0e84f464ccf4",
+    "input_tokens": 8192
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "baseline": {
+    "seed": 42,
+    "model": "Qwen/Qwen3-4B",
+    "vllm_version": "0.34.0",
+    "dtype": "bfloat16",
+    "prefix_tokens": 8192,
+    "beam_width": 5,
+    "decode_steps": 32,
+    "quest_page_tokens": 16,
+    "quest_page_budget_per_query_head": 64,
+    "nominal_hot_pages_per_beam_layer": 128,
+    "nominal_pinned_pool_gib": 8
+  },
+  "plan": {
+    "dataset": "Jiayi-Pan/Countdown-Tasks-3to4",
+    "dataset_revision": "408f70d177020686d34a56bba5952feb45aaaee4",
+    "seed": 42,
+    "operand_counts": [
+      3,
+      4
+    ],
+    "development_per_size": 6,
+    "holdout_per_size": 24,
+    "input_tokens": 8192,
+    "widths": [
+      1,
+      5,
+      8
+    ],
+    "max_output_tokens": 40,
+    "score": "cumulative_logprob",
+    "selection": "highest_scoring_exactly_valid_expression_or_rank_1"
+  },
+  "stage": "holdout",
+  "tasks": 48,
+  "upstream_vllm_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+  "model": {
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  },
+  "eos_token_ids": [
+    151643,
+    151645
+  ],
+  "vllm": "0.34.0",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA RTX PRO 4000 Blackwell",
+  "stock_cache_bytes": 2147483648,
+  "physical_stock_cache_released_bytes": 2147483648
+}

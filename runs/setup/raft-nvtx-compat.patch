@@ -1,0 +1,11 @@
+--- .cache/quest-sources/raft/cpp/CMakeLists.txt.aisys-original	2026-11-25 07:03:49.710740557 +0000
++++ .cache/quest-sources/raft/cpp/CMakeLists.txt	2026-11-25 07:03:49.711514254 +0000
+@@ -249,7 +249,7 @@
+ # ##################################################################################################
+ # * NVTX support in raft -----------------------------------------------------
+ 
+-if(RAFT_NVTX)
++if(RAFT_NVTX AND TARGET CUDA::nvToolsExt)
+   # This enables NVTX within the project with no option to disable it downstream.
+   target_link_libraries(raft INTERFACE CUDA::nvToolsExt)
+   target_compile_definitions(raft INTERFACE NVTX_ENABLED)

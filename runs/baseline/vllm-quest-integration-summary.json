@@ -1,0 +1,48 @@
+{
+  "config": {
+    "seed": 42,
+    "model": "Qwen/Qwen3-4B",
+    "vllm_version": "0.34.0",
+    "dtype": "bfloat16",
+    "prefix_tokens": 8192,
+    "beam_width": 5,
+    "decode_steps": 32,
+    "quest_page_tokens": 16,
+    "quest_page_budget_per_query_head": 64,
+    "nominal_hot_pages_per_beam_layer": 128,
+    "nominal_pinned_pool_gib": 8
+  },
+  "document": {
+    "subset": "narrativeqa",
+    "row": 0,
+    "id": "341d214a2c377691bf20e5a30b8f7979696bd19141ad9c9f"
+  },
+  "vllm": "0.34.0",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA RTX PRO 4000 Blackwell",
+  "model": {
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  },
+  "data": {
+    "repo": "zai-org/LongBench",
+    "revision": "5e628be450b7e67fb7ae6e201bd6d8f7056f7672"
+  },
+  "runner": "vLLM Qwen worker with a persistent offline beam driver",
+  "physical_stock_cache_released_bytes": 2147483648,
+  "identical_beam_steps": 32,
+  "identical_page_selection_steps": 32,
+  "max_cumulative_logprob_error": 0.0,
+  "offload": {
+    "cuda_peak_allocated_bytes": 14128795648,
+    "cuda_idle_free_bytes": 15466561536,
+    "gpu_hot_bytes": 2973007872,
+    "pinned_prefix_bytes": 1208254464,
+    "hot_pages_per_beam_per_kv_head": 252
+  },
+  "resident": {
+    "cuda_peak_allocated_bytes": 18353668096,
+    "cuda_idle_free_bytes": 9474998272
+  }
+}

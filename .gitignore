@@ -1,0 +1,10 @@
+/.cache/
+/.tmp/
+/.venv/
+/.venv-quest/
+/third_party/
+/runs/
+__pycache__/
+*.py[cod]
+.env
+.env.*
