@@ -1,0 +1,2674 @@
+[
+  {
+    "source_row": 218685,
+    "numbers": [
+      2,
+      25,
+      79,
+      17
+    ],
+    "target": 100,
+    "solution": "(79+((25+17)/2))"
+  },
+  {
+    "source_row": 439192,
+    "numbers": [
+      50,
+      90,
+      53,
+      72
+    ],
+    "target": 36,
+    "solution": "((50*90)/(53+72))"
+  },
+  {
+    "source_row": 334107,
+    "numbers": [
+      57,
+      91,
+      15,
+      9
+    ],
+    "target": 83,
+    "solution": "(91-((57+15)/9))"
+  },
+  {
+    "source_row": 471367,
+    "numbers": [
+      8,
+      15,
+      77
+    ],
+    "target": 100,
+    "solution": "(77+(8+15))"
+  },
+  {
+    "source_row": 250409,
+    "numbers": [
+      3,
+      72,
+      39
+    ],
+    "target": 59,
+    "solution": "(72-(39/3))"
+  },
+  {
+    "source_row": 377492,
+    "numbers": [
+      99,
+      79,
+      42
+    ],
+    "target": 62,
+    "solution": "(42+(99-79))"
+  },
+  {
+    "source_row": 473338,
+    "numbers": [
+      84,
+      94,
+      31
+    ],
+    "target": 41,
+    "solution": "(31-(84-94))"
+  },
+  {
+    "source_row": 464325,
+    "numbers": [
+      38,
+      51,
+      30
+    ],
+    "target": 43,
+    "solution": "(30-(38-51))"
+  },
+  {
+    "source_row": 179684,
+    "numbers": [
+      41,
+      98,
+      43
+    ],
+    "target": 96,
+    "solution": "((41+98)-43)"
+  },
+  {
+    "source_row": 163838,
+    "numbers": [
+      99,
+      6,
+      94,
+      81
+    ],
+    "target": 15,
+    "solution": "((81-6)/(99-94))"
+  },
+  {
+    "source_row": 171085,
+    "numbers": [
+      74,
+      39,
+      66,
+      81
+    ],
+    "target": 71,
+    "solution": "(74+(81/(39-66)))"
+  },
+  {
+    "source_row": 464508,
+    "numbers": [
+      78,
+      5,
+      97
+    ],
+    "target": 24,
+    "solution": "(97-(78-5))"
+  },
+  {
+    "source_row": 433871,
+    "numbers": [
+      29,
+      5,
+      41
+    ],
+    "target": 14,
+    "solution": "((29+41)/5)"
+  },
+  {
+    "source_row": 456690,
+    "numbers": [
+      89,
+      71,
+      18
+    ],
+    "target": 36,
+    "solution": "(18+(89-71))"
+  },
+  {
+    "source_row": 343189,
+    "numbers": [
+      58,
+      37,
+      35
+    ],
+    "target": 29,
+    "solution": "(58/(37-35))"
+  },
+  {
+    "source_row": 236672,
+    "numbers": [
+      46,
+      41,
+      37,
+      10
+    ],
+    "target": 14,
+    "solution": "((46+10)/(41-37))"
+  },
+  {
+    "source_row": 416216,
+    "numbers": [
+      76,
+      38,
+      95
+    ],
+    "target": 57,
+    "solution": "(95-(76-38))"
+  },
+  {
+    "source_row": 13921,
+    "numbers": [
+      53,
+      66,
+      55,
+      12
+    ],
+    "target": 30,
+    "solution": "((53-66)+(55-12))"
+  },
+  {
+    "source_row": 287233,
+    "numbers": [
+      34,
+      76,
+      99
+    ],
+    "target": 11,
+    "solution": "((34+76)-99)"
+  },
+  {
+    "source_row": 224257,
+    "numbers": [
+      80,
+      34,
+      76,
+      54
+    ],
+    "target": 24,
+    "solution": "((80-34)-(76-54))"
+  },
+  {
+    "source_row": 472179,
+    "numbers": [
+      98,
+      58,
+      47,
+      33
+    ],
+    "target": 26,
+    "solution": "((98-58)-(47-33))"
+  },
+  {
+    "source_row": 199840,
+    "numbers": [
+      4,
+      96,
+      74
+    ],
+    "target": 26,
+    "solution": "((4+96)-74)"
+  },
+  {
+    "source_row": 140742,
+    "numbers": [
+      17,
+      2,
+      68,
+      41
+    ],
+    "target": 35,
+    "solution": "(41-(2+(68/17)))"
+  },
+  {
+    "source_row": 373582,
+    "numbers": [
+      1,
+      38,
+      21
+    ],
+    "target": 59,
+    "solution": "(21+(1*38))"
+  },
+  {
+    "source_row": 113031,
+    "numbers": [
+      71,
+      15,
+      13,
+      58
+    ],
+    "target": 66,
+    "solution": "((15*13)-(71+58))"
+  },
+  {
+    "source_row": 359882,
+    "numbers": [
+      69,
+      53,
+      62
+    ],
+    "target": 60,
+    "solution": "((69+53)-62)"
+  },
+  {
+    "source_row": 334103,
+    "numbers": [
+      88,
+      66,
+      20
+    ],
+    "target": 15,
+    "solution": "(20/(88/66))"
+  },
+  {
+    "source_row": 75121,
+    "numbers": [
+      85,
+      26,
+      26
+    ],
+    "target": 86,
+    "solution": "(85+(26/26))"
+  },
+  {
+    "source_row": 215392,
+    "numbers": [
+      22,
+      12,
+      19
+    ],
+    "target": 29,
+    "solution": "(19+(22-12))"
+  },
+  {
+    "source_row": 129531,
+    "numbers": [
+      23,
+      2,
+      69,
+      24
+    ],
+    "target": 22,
+    "solution": "(((23+69)/2)-24)"
+  },
+  {
+    "source_row": 202590,
+    "numbers": [
+      67,
+      65,
+      87,
+      38
+    ],
+    "target": 83,
+    "solution": "((67+65)-(87-38))"
+  },
+  {
+    "source_row": 111634,
+    "numbers": [
+      26,
+      14,
+      52
+    ],
+    "target": 16,
+    "solution": "(14+(52/26))"
+  },
+  {
+    "source_row": 176564,
+    "numbers": [
+      95,
+      34,
+      17,
+      84
+    ],
+    "target": 53,
+    "solution": "(95-(84/(34/17)))"
+  },
+  {
+    "source_row": 217544,
+    "numbers": [
+      16,
+      26,
+      73,
+      10
+    ],
+    "target": 72,
+    "solution": "(73+(10/(16-26)))"
+  },
+  {
+    "source_row": 37605,
+    "numbers": [
+      19,
+      17,
+      74,
+      32
+    ],
+    "target": 78,
+    "solution": "((19+17)+(74-32))"
+  },
+  {
+    "source_row": 320482,
+    "numbers": [
+      79,
+      79,
+      81,
+      71
+    ],
+    "target": 87,
+    "solution": "((79*(81-79))-71)"
+  },
+  {
+    "source_row": 476301,
+    "numbers": [
+      84,
+      7,
+      65
+    ],
+    "target": 77,
+    "solution": "(65+(84/7))"
+  },
+  {
+    "source_row": 255468,
+    "numbers": [
+      92,
+      51,
+      61,
+      78
+    ],
+    "target": 58,
+    "solution": "((92-51)-(61-78))"
+  },
+  {
+    "source_row": 2571,
+    "numbers": [
+      79,
+      98,
+      54,
+      22
+    ],
+    "target": 51,
+    "solution": "((54-22)-(79-98))"
+  },
+  {
+    "source_row": 432447,
+    "numbers": [
+      32,
+      24,
+      14,
+      6
+    ],
+    "target": 92,
+    "solution": "((32-24)+(14*6))"
+  },
+  {
+    "source_row": 289688,
+    "numbers": [
+      17,
+      20,
+      15,
+      26
+    ],
+    "target": 32,
+    "solution": "((26*(17-15))-20)"
+  },
+  {
+    "source_row": 349831,
+    "numbers": [
+      65,
+      62,
+      96
+    ],
+    "target": 31,
+    "solution": "((65+62)-96)"
+  },
+  {
+    "source_row": 484585,
+    "numbers": [
+      77,
+      33,
+      56
+    ],
+    "target": 24,
+    "solution": "(56/(77/33))"
+  },
+  {
+    "source_row": 248430,
+    "numbers": [
+      5,
+      76,
+      60,
+      26
+    ],
+    "target": 94,
+    "solution": "((5*(60-26))-76)"
+  },
+  {
+    "source_row": 382328,
+    "numbers": [
+      17,
+      84,
+      19,
+      22
+    ],
+    "target": 13,
+    "solution": "((19-84)/(17-22))"
+  },
+  {
+    "source_row": 304765,
+    "numbers": [
+      50,
+      98,
+      31,
+      16
+    ],
+    "target": 34,
+    "solution": "(31-((50-98)/16))"
+  },
+  {
+    "source_row": 329109,
+    "numbers": [
+      8,
+      97,
+      6
+    ],
+    "target": 99,
+    "solution": "((8+97)-6)"
+  },
+  {
+    "source_row": 242030,
+    "numbers": [
+      68,
+      25,
+      94,
+      88
+    ],
+    "target": 87,
+    "solution": "((68+25)-(94-88))"
+  },
+  {
+    "source_row": 105430,
+    "numbers": [
+      94,
+      66,
+      70,
+      65
+    ],
+    "target": 33,
+    "solution": "((94-66)+(70-65))"
+  },
+  {
+    "source_row": 465339,
+    "numbers": [
+      97,
+      32,
+      26
+    ],
+    "target": 39,
+    "solution": "((97-32)-26)"
+  },
+  {
+    "source_row": 54829,
+    "numbers": [
+      44,
+      21,
+      47,
+      27
+    ],
+    "target": 12,
+    "solution": "(21+(27/(44-47)))"
+  },
+  {
+    "source_row": 96489,
+    "numbers": [
+      52,
+      48,
+      78
+    ],
+    "target": 74,
+    "solution": "(78-(52-48))"
+  },
+  {
+    "source_row": 113183,
+    "numbers": [
+      60,
+      3,
+      59,
+      97
+    ],
+    "target": 72,
+    "solution": "((97+(60+59))/3)"
+  },
+  {
+    "source_row": 116053,
+    "numbers": [
+      22,
+      86,
+      52,
+      61
+    ],
+    "target": 15,
+    "solution": "(((22*61)-52)/86)"
+  },
+  {
+    "source_row": 15535,
+    "numbers": [
+      96,
+      85,
+      97
+    ],
+    "target": 86,
+    "solution": "(97-(96-85))"
+  },
+  {
+    "source_row": 391626,
+    "numbers": [
+      42,
+      52,
+      3
+    ],
+    "target": 66,
+    "solution": "(52+(42/3))"
+  },
+  {
+    "source_row": 452072,
+    "numbers": [
+      53,
+      50,
+      13
+    ],
+    "target": 39,
+    "solution": "(13*(53-50))"
+  },
+  {
+    "source_row": 160488,
+    "numbers": [
+      80,
+      79,
+      35,
+      39
+    ],
+    "target": 75,
+    "solution": "((80-79)+(35+39))"
+  },
+  {
+    "source_row": 390188,
+    "numbers": [
+      84,
+      32,
+      47
+    ],
+    "target": 69,
+    "solution": "((84+32)-47)"
+  },
+  {
+    "source_row": 306188,
+    "numbers": [
+      8,
+      13,
+      64
+    ],
+    "target": 69,
+    "solution": "(64-(8-13))"
+  },
+  {
+    "source_row": 242082,
+    "numbers": [
+      42,
+      10,
+      48
+    ],
+    "target": 60,
+    "solution": "(10*(48-42))"
+  },
+  {
+    "source_row": 150256,
+    "numbers": [
+      86,
+      80,
+      40
+    ],
+    "target": 84,
+    "solution": "(86-(80/40))"
+  },
+  {
+    "source_row": 124529,
+    "numbers": [
+      80,
+      89,
+      58,
+      83
+    ],
+    "target": 85,
+    "solution": "((58*(83-80))-89)"
+  },
+  {
+    "source_row": 251699,
+    "numbers": [
+      66,
+      91,
+      15
+    ],
+    "target": 10,
+    "solution": "(91-(66+15))"
+  },
+  {
+    "source_row": 174752,
+    "numbers": [
+      74,
+      1,
+      91,
+      69
+    ],
+    "target": 52,
+    "solution": "((74*1)-(91-69))"
+  },
+  {
+    "source_row": 388831,
+    "numbers": [
+      80,
+      25,
+      56,
+      26
+    ],
+    "target": 24,
+    "solution": "((80-56)*(26-25))"
+  },
+  {
+    "source_row": 425091,
+    "numbers": [
+      94,
+      21,
+      54,
+      89
+    ],
+    "target": 80,
+    "solution": "((94+21)+(54-89))"
+  },
+  {
+    "source_row": 94417,
+    "numbers": [
+      41,
+      55,
+      67,
+      23
+    ],
+    "target": 58,
+    "solution": "((67-23)-(41-55))"
+  },
+  {
+    "source_row": 460986,
+    "numbers": [
+      85,
+      15,
+      54,
+      24
+    ],
+    "target": 21,
+    "solution": "((54*24)-(85*15))"
+  },
+  {
+    "source_row": 356787,
+    "numbers": [
+      63,
+      5,
+      99,
+      19
+    ],
+    "target": 12,
+    "solution": "((99-19)-(63+5))"
+  },
+  {
+    "source_row": 241820,
+    "numbers": [
+      14,
+      19,
+      42
+    ],
+    "target": 47,
+    "solution": "(42-(14-19))"
+  },
+  {
+    "source_row": 248300,
+    "numbers": [
+      47,
+      46,
+      24,
+      1
+    ],
+    "target": 68,
+    "solution": "((47+46)-(24+1))"
+  },
+  {
+    "source_row": 11311,
+    "numbers": [
+      44,
+      20,
+      54
+    ],
+    "target": 78,
+    "solution": "(54+(44-20))"
+  },
+  {
+    "source_row": 215713,
+    "numbers": [
+      20,
+      26,
+      18,
+      86
+    ],
+    "target": 69,
+    "solution": "(26+(86/(20-18)))"
+  },
+  {
+    "source_row": 157850,
+    "numbers": [
+      73,
+      23,
+      3
+    ],
+    "target": 93,
+    "solution": "((73+23)-3)"
+  },
+  {
+    "source_row": 73651,
+    "numbers": [
+      21,
+      63,
+      90
+    ],
+    "target": 87,
+    "solution": "(90-(63/21))"
+  },
+  {
+    "source_row": 104197,
+    "numbers": [
+      5,
+      55,
+      10,
+      1
+    ],
+    "target": 28,
+    "solution": "((5/10)*(55+1))"
+  },
+  {
+    "source_row": 170404,
+    "numbers": [
+      12,
+      52,
+      94,
+      63
+    ],
+    "target": 93,
+    "solution": "((94+63)-(12+52))"
+  },
+  {
+    "source_row": 483472,
+    "numbers": [
+      98,
+      27,
+      17,
+      61
+    ],
+    "target": 47,
+    "solution": "((98+27)-(17+61))"
+  },
+  {
+    "source_row": 212822,
+    "numbers": [
+      52,
+      38,
+      63
+    ],
+    "target": 49,
+    "solution": "(63-(52-38))"
+  },
+  {
+    "source_row": 480879,
+    "numbers": [
+      39,
+      95,
+      12,
+      37
+    ],
+    "target": 81,
+    "solution": "(37-(12+(39-95)))"
+  },
+  {
+    "source_row": 294075,
+    "numbers": [
+      44,
+      22,
+      3,
+      18
+    ],
+    "target": 51,
+    "solution": "((44+22)+(3-18))"
+  },
+  {
+    "source_row": 439107,
+    "numbers": [
+      14,
+      21,
+      17
+    ],
+    "target": 56,
+    "solution": "(14*(21-17))"
+  },
+  {
+    "source_row": 233962,
+    "numbers": [
+      23,
+      15,
+      26
+    ],
+    "target": 64,
+    "solution": "(26+(23+15))"
+  },
+  {
+    "source_row": 338355,
+    "numbers": [
+      31,
+      16,
+      82
+    ],
+    "target": 97,
+    "solution": "(82+(31-16))"
+  },
+  {
+    "source_row": 330590,
+    "numbers": [
+      31,
+      98,
+      99
+    ],
+    "target": 31,
+    "solution": "(31*(99-98))"
+  },
+  {
+    "source_row": 45301,
+    "numbers": [
+      24,
+      90,
+      86,
+      27
+    ],
+    "target": 21,
+    "solution": "(27-(24/(90-86)))"
+  },
+  {
+    "source_row": 138690,
+    "numbers": [
+      70,
+      71,
+      65
+    ],
+    "target": 65,
+    "solution": "(65*(71-70))"
+  },
+  {
+    "source_row": 291779,
+    "numbers": [
+      26,
+      2,
+      13,
+      32
+    ],
+    "target": 71,
+    "solution": "((26*2)-(13-32))"
+  },
+  {
+    "source_row": 94772,
+    "numbers": [
+      91,
+      16,
+      80
+    ],
+    "target": 96,
+    "solution": "(91+(80/16))"
+  },
+  {
+    "source_row": 417135,
+    "numbers": [
+      40,
+      86,
+      14
+    ],
+    "target": 60,
+    "solution": "(14-(40-86))"
+  },
+  {
+    "source_row": 306734,
+    "numbers": [
+      95,
+      14,
+      39,
+      62
+    ],
+    "target": 20,
+    "solution": "((39+62)-(95-14))"
+  },
+  {
+    "source_row": 398729,
+    "numbers": [
+      77,
+      1,
+      12
+    ],
+    "target": 88,
+    "solution": "(12+(77-1))"
+  },
+  {
+    "source_row": 104142,
+    "numbers": [
+      52,
+      41,
+      11,
+      58
+    ],
+    "target": 36,
+    "solution": "(58-(11+(52-41)))"
+  },
+  {
+    "source_row": 364683,
+    "numbers": [
+      4,
+      9,
+      2
+    ],
+    "target": 10,
+    "solution": "(2*(9-4))"
+  },
+  {
+    "source_row": 57336,
+    "numbers": [
+      64,
+      56,
+      17,
+      5
+    ],
+    "target": 10,
+    "solution": "((64+56)/(17-5))"
+  },
+  {
+    "source_row": 67264,
+    "numbers": [
+      23,
+      97,
+      88,
+      30
+    ],
+    "target": 92,
+    "solution": "(88+((23+97)/30))"
+  },
+  {
+    "source_row": 20012,
+    "numbers": [
+      6,
+      27,
+      36
+    ],
+    "target": 15,
+    "solution": "(36+(6-27))"
+  },
+  {
+    "source_row": 123047,
+    "numbers": [
+      78,
+      2,
+      69,
+      51
+    ],
+    "target": 98,
+    "solution": "((78+2)+(69-51))"
+  },
+  {
+    "source_row": 78515,
+    "numbers": [
+      94,
+      96,
+      88,
+      6
+    ],
+    "target": 76,
+    "solution": "(88+(6*(94-96)))"
+  },
+  {
+    "source_row": 263261,
+    "numbers": [
+      28,
+      88,
+      30,
+      56
+    ],
+    "target": 44,
+    "solution": "(88/((28+30)-56))"
+  },
+  {
+    "source_row": 145147,
+    "numbers": [
+      2,
+      91,
+      32,
+      34
+    ],
+    "target": 55,
+    "solution": "((91+32)-(2*34))"
+  },
+  {
+    "source_row": 191361,
+    "numbers": [
+      54,
+      67,
+      3
+    ],
+    "target": 16,
+    "solution": "(3-(54-67))"
+  },
+  {
+    "source_row": 189185,
+    "numbers": [
+      48,
+      40,
+      7,
+      84
+    ],
+    "target": 63,
+    "solution": "((84/(48/40))-7)"
+  },
+  {
+    "source_row": 144899,
+    "numbers": [
+      29,
+      12,
+      4,
+      83
+    ],
+    "target": 70,
+    "solution": "((4+83)-(29-12))"
+  },
+  {
+    "source_row": 78282,
+    "numbers": [
+      24,
+      21,
+      2,
+      67
+    ],
+    "target": 40,
+    "solution": "((21+67)-(24*2))"
+  },
+  {
+    "source_row": 367487,
+    "numbers": [
+      14,
+      83,
+      49
+    ],
+    "target": 48,
+    "solution": "((14+83)-49)"
+  },
+  {
+    "source_row": 418687,
+    "numbers": [
+      1,
+      13,
+      17
+    ],
+    "target": 31,
+    "solution": "(17+(1+13))"
+  },
+  {
+    "source_row": 477416,
+    "numbers": [
+      33,
+      51,
+      1
+    ],
+    "target": 18,
+    "solution": "(51-(33*1))"
+  },
+  {
+    "source_row": 417499,
+    "numbers": [
+      50,
+      96,
+      78,
+      73
+    ],
+    "target": 39,
+    "solution": "((78*73)/(50+96))"
+  },
+  {
+    "source_row": 393554,
+    "numbers": [
+      57,
+      33,
+      32
+    ],
+    "target": 58,
+    "solution": "((57+33)-32)"
+  },
+  {
+    "source_row": 351115,
+    "numbers": [
+      6,
+      36,
+      90,
+      81
+    ],
+    "target": 78,
+    "solution": "(81+(90/(6-36)))"
+  },
+  {
+    "source_row": 281383,
+    "numbers": [
+      36,
+      66,
+      20
+    ],
+    "target": 10,
+    "solution": "(66-(36+20))"
+  },
+  {
+    "source_row": 436652,
+    "numbers": [
+      9,
+      38,
+      34
+    ],
+    "target": 13,
+    "solution": "((9+38)-34)"
+  },
+  {
+    "source_row": 299938,
+    "numbers": [
+      64,
+      31,
+      43
+    ],
+    "target": 52,
+    "solution": "((64+31)-43)"
+  },
+  {
+    "source_row": 318515,
+    "numbers": [
+      28,
+      35,
+      81,
+      33
+    ],
+    "target": 41,
+    "solution": "((28-35)+(81-33))"
+  },
+  {
+    "source_row": 105382,
+    "numbers": [
+      35,
+      30,
+      89
+    ],
+    "target": 94,
+    "solution": "(89+(35-30))"
+  },
+  {
+    "source_row": 374471,
+    "numbers": [
+      61,
+      67,
+      59,
+      69
+    ],
+    "target": 57,
+    "solution": "((59*(69-67))-61)"
+  },
+  {
+    "source_row": 105604,
+    "numbers": [
+      60,
+      4,
+      84,
+      72
+    ],
+    "target": 76,
+    "solution": "((60+4)+(84-72))"
+  },
+  {
+    "source_row": 179897,
+    "numbers": [
+      84,
+      89,
+      95
+    ],
+    "target": 100,
+    "solution": "(95-(84-89))"
+  },
+  {
+    "source_row": 281005,
+    "numbers": [
+      57,
+      4,
+      33
+    ],
+    "target": 75,
+    "solution": "((4*33)-57)"
+  },
+  {
+    "source_row": 314446,
+    "numbers": [
+      64,
+      99,
+      84
+    ],
+    "target": 49,
+    "solution": "(84+(64-99))"
+  },
+  {
+    "source_row": 105042,
+    "numbers": [
+      59,
+      98,
+      52
+    ],
+    "target": 91,
+    "solution": "(52-(59-98))"
+  },
+  {
+    "source_row": 376086,
+    "numbers": [
+      95,
+      45,
+      10
+    ],
+    "target": 60,
+    "solution": "(10+(95-45))"
+  },
+  {
+    "source_row": 396774,
+    "numbers": [
+      10,
+      67,
+      67
+    ],
+    "target": 10,
+    "solution": "((10+67)-67)"
+  },
+  {
+    "source_row": 323080,
+    "numbers": [
+      98,
+      6,
+      82
+    ],
+    "target": 30,
+    "solution": "((98+82)/6)"
+  },
+  {
+    "source_row": 145647,
+    "numbers": [
+      62,
+      48,
+      45
+    ],
+    "target": 59,
+    "solution": "(45+(62-48))"
+  },
+  {
+    "source_row": 100010,
+    "numbers": [
+      35,
+      76,
+      42
+    ],
+    "target": 69,
+    "solution": "((35+76)-42)"
+  },
+  {
+    "source_row": 318391,
+    "numbers": [
+      3,
+      86,
+      17,
+      47
+    ],
+    "target": 50,
+    "solution": "((47+(86+17))/3)"
+  },
+  {
+    "source_row": 118503,
+    "numbers": [
+      72,
+      36,
+      7,
+      18
+    ],
+    "target": 67,
+    "solution": "((72-7)+(36/18))"
+  },
+  {
+    "source_row": 452034,
+    "numbers": [
+      34,
+      44,
+      60
+    ],
+    "target": 50,
+    "solution": "(60+(34-44))"
+  },
+  {
+    "source_row": 466219,
+    "numbers": [
+      78,
+      44,
+      79,
+      2
+    ],
+    "target": 42,
+    "solution": "((78-79)*(2-44))"
+  },
+  {
+    "source_row": 53934,
+    "numbers": [
+      14,
+      84,
+      34,
+      57
+    ],
+    "target": 75,
+    "solution": "((14+84)+(34-57))"
+  },
+  {
+    "source_row": 124670,
+    "numbers": [
+      60,
+      69,
+      80,
+      6
+    ],
+    "target": 51,
+    "solution": "((6*(80-60))-69)"
+  },
+  {
+    "source_row": 159772,
+    "numbers": [
+      34,
+      20,
+      79,
+      9
+    ],
+    "target": 100,
+    "solution": "((20/9)*(79-34))"
+  },
+  {
+    "source_row": 151001,
+    "numbers": [
+      59,
+      70,
+      28
+    ],
+    "target": 17,
+    "solution": "(28+(59-70))"
+  },
+  {
+    "source_row": 448280,
+    "numbers": [
+      96,
+      12,
+      59
+    ],
+    "target": 67,
+    "solution": "(59+(96/12))"
+  },
+  {
+    "source_row": 464530,
+    "numbers": [
+      60,
+      2,
+      65,
+      64
+    ],
+    "target": 71,
+    "solution": "((65+64)-(60-2))"
+  },
+  {
+    "source_row": 121717,
+    "numbers": [
+      29,
+      11,
+      74
+    ],
+    "target": 34,
+    "solution": "(74-(29+11))"
+  },
+  {
+    "source_row": 165615,
+    "numbers": [
+      60,
+      21,
+      5,
+      68
+    ],
+    "target": 65,
+    "solution": "(5*((60+21)-68))"
+  },
+  {
+    "source_row": 144088,
+    "numbers": [
+      61,
+      54,
+      82
+    ],
+    "target": 33,
+    "solution": "((61+54)-82)"
+  },
+  {
+    "source_row": 394575,
+    "numbers": [
+      98,
+      94,
+      2,
+      69
+    ],
+    "target": 36,
+    "solution": "(94-(2*(98-69)))"
+  },
+  {
+    "source_row": 414648,
+    "numbers": [
+      78,
+      13,
+      2,
+      12
+    ],
+    "target": 58,
+    "solution": "(13+((78+12)/2))"
+  },
+  {
+    "source_row": 480194,
+    "numbers": [
+      68,
+      3,
+      46,
+      65
+    ],
+    "target": 37,
+    "solution": "(46-(3*(68-65)))"
+  },
+  {
+    "source_row": 350190,
+    "numbers": [
+      81,
+      9,
+      81
+    ],
+    "target": 18,
+    "solution": "((81+81)/9)"
+  },
+  {
+    "source_row": 274831,
+    "numbers": [
+      24,
+      76,
+      2
+    ],
+    "target": 98,
+    "solution": "((24+76)-2)"
+  },
+  {
+    "source_row": 127108,
+    "numbers": [
+      24,
+      98,
+      19
+    ],
+    "target": 93,
+    "solution": "(19-(24-98))"
+  },
+  {
+    "source_row": 267895,
+    "numbers": [
+      83,
+      78,
+      24
+    ],
+    "target": 19,
+    "solution": "(24-(83-78))"
+  },
+  {
+    "source_row": 39479,
+    "numbers": [
+      65,
+      36,
+      9
+    ],
+    "target": 61,
+    "solution": "(65-(36/9))"
+  },
+  {
+    "source_row": 459690,
+    "numbers": [
+      87,
+      64,
+      77
+    ],
+    "target": 100,
+    "solution": "(77+(87-64))"
+  },
+  {
+    "source_row": 31930,
+    "numbers": [
+      93,
+      16,
+      27
+    ],
+    "target": 50,
+    "solution": "((93-16)-27)"
+  },
+  {
+    "source_row": 263648,
+    "numbers": [
+      31,
+      97,
+      15,
+      19
+    ],
+    "target": 83,
+    "solution": "((15*(31-19))-97)"
+  },
+  {
+    "source_row": 319003,
+    "numbers": [
+      56,
+      7,
+      9,
+      56
+    ],
+    "target": 55,
+    "solution": "((56/7)-(9-56))"
+  },
+  {
+    "source_row": 56887,
+    "numbers": [
+      54,
+      99,
+      43
+    ],
+    "target": 88,
+    "solution": "(43-(54-99))"
+  },
+  {
+    "source_row": 171123,
+    "numbers": [
+      79,
+      21,
+      7
+    ],
+    "target": 65,
+    "solution": "(7+(79-21))"
+  },
+  {
+    "source_row": 414222,
+    "numbers": [
+      1,
+      62,
+      23
+    ],
+    "target": 38,
+    "solution": "(62-(1+23))"
+  },
+  {
+    "source_row": 197324,
+    "numbers": [
+      23,
+      6,
+      59,
+      10
+    ],
+    "target": 86,
+    "solution": "((23-6)+(59+10))"
+  },
+  {
+    "source_row": 268216,
+    "numbers": [
+      81,
+      8,
+      82,
+      7
+    ],
+    "target": 48,
+    "solution": "(8*(7+(81-82)))"
+  },
+  {
+    "source_row": 373490,
+    "numbers": [
+      55,
+      7,
+      26,
+      13
+    ],
+    "target": 47,
+    "solution": "((55*7)-(26*13))"
+  },
+  {
+    "source_row": 32641,
+    "numbers": [
+      7,
+      43,
+      19
+    ],
+    "target": 17,
+    "solution": "(43-(7+19))"
+  },
+  {
+    "source_row": 281128,
+    "numbers": [
+      99,
+      87,
+      70,
+      19
+    ],
+    "target": 97,
+    "solution": "((99+87)-(70+19))"
+  },
+  {
+    "source_row": 361397,
+    "numbers": [
+      20,
+      93,
+      85
+    ],
+    "target": 12,
+    "solution": "(85+(20-93))"
+  },
+  {
+    "source_row": 280738,
+    "numbers": [
+      90,
+      22,
+      26
+    ],
+    "target": 86,
+    "solution": "((90+22)-26)"
+  },
+  {
+    "source_row": 435907,
+    "numbers": [
+      71,
+      81,
+      91
+    ],
+    "target": 81,
+    "solution": "(91+(71-81))"
+  },
+  {
+    "source_row": 392871,
+    "numbers": [
+      2,
+      11,
+      63,
+      16
+    ],
+    "target": 84,
+    "solution": "((2*16)-(11-63))"
+  },
+  {
+    "source_row": 19594,
+    "numbers": [
+      92,
+      33,
+      66
+    ],
+    "target": 46,
+    "solution": "((92*33)/66)"
+  },
+  {
+    "source_row": 449878,
+    "numbers": [
+      61,
+      73,
+      46,
+      12
+    ],
+    "target": 98,
+    "solution": "((12*(73-61))-46)"
+  },
+  {
+    "source_row": 320800,
+    "numbers": [
+      36,
+      64,
+      94,
+      37
+    ],
+    "target": 85,
+    "solution": "((94-37)-(36-64))"
+  },
+  {
+    "source_row": 67614,
+    "numbers": [
+      27,
+      38,
+      4
+    ],
+    "target": 44,
+    "solution": "(4*(38-27))"
+  },
+  {
+    "source_row": 207307,
+    "numbers": [
+      87,
+      43,
+      58,
+      68
+    ],
+    "target": 74,
+    "solution": "((43+68)/(87/58))"
+  },
+  {
+    "source_row": 480137,
+    "numbers": [
+      53,
+      2,
+      84,
+      71
+    ],
+    "target": 44,
+    "solution": "((2*84)-(53+71))"
+  },
+  {
+    "source_row": 111926,
+    "numbers": [
+      6,
+      57,
+      36,
+      33
+    ],
+    "target": 55,
+    "solution": "(57-(6/(36-33)))"
+  },
+  {
+    "source_row": 382896,
+    "numbers": [
+      82,
+      29,
+      1
+    ],
+    "target": 54,
+    "solution": "(1+(82-29))"
+  },
+  {
+    "source_row": 116720,
+    "numbers": [
+      8,
+      80,
+      20
+    ],
+    "target": 10,
+    "solution": "(20-(80/8))"
+  },
+  {
+    "source_row": 279311,
+    "numbers": [
+      97,
+      55,
+      82,
+      29
+    ],
+    "target": 95,
+    "solution": "((97-55)+(82-29))"
+  },
+  {
+    "source_row": 409420,
+    "numbers": [
+      63,
+      36,
+      88
+    ],
+    "target": 61,
+    "solution": "(88-(63-36))"
+  },
+  {
+    "source_row": 297050,
+    "numbers": [
+      43,
+      81,
+      31,
+      58
+    ],
+    "target": 11,
+    "solution": "((31-58)-(43-81))"
+  },
+  {
+    "source_row": 262428,
+    "numbers": [
+      65,
+      2,
+      42,
+      38
+    ],
+    "target": 50,
+    "solution": "((65*2)-(42+38))"
+  },
+  {
+    "source_row": 188826,
+    "numbers": [
+      10,
+      13,
+      29,
+      99
+    ],
+    "target": 93,
+    "solution": "((10+13)-(29-99))"
+  },
+  {
+    "source_row": 280423,
+    "numbers": [
+      9,
+      69,
+      74
+    ],
+    "target": 45,
+    "solution": "(9*(74-69))"
+  },
+  {
+    "source_row": 227570,
+    "numbers": [
+      47,
+      98,
+      12
+    ],
+    "target": 63,
+    "solution": "(12-(47-98))"
+  },
+  {
+    "source_row": 70543,
+    "numbers": [
+      10,
+      15,
+      40,
+      83
+    ],
+    "target": 98,
+    "solution": "((40+83)-(10+15))"
+  },
+  {
+    "source_row": 266882,
+    "numbers": [
+      8,
+      36,
+      88,
+      63
+    ],
+    "target": 61,
+    "solution": "(63-(88/(8+36)))"
+  },
+  {
+    "source_row": 107172,
+    "numbers": [
+      24,
+      80,
+      30
+    ],
+    "target": 74,
+    "solution": "((24+80)-30)"
+  },
+  {
+    "source_row": 44243,
+    "numbers": [
+      7,
+      43,
+      18
+    ],
+    "target": 54,
+    "solution": "(18-(7-43))"
+  },
+  {
+    "source_row": 131065,
+    "numbers": [
+      57,
+      5,
+      15,
+      23
+    ],
+    "target": 37,
+    "solution": "((57-23)+(15/5))"
+  },
+  {
+    "source_row": 379794,
+    "numbers": [
+      25,
+      18,
+      47,
+      45
+    ],
+    "target": 45,
+    "solution": "((25+18)+(47-45))"
+  },
+  {
+    "source_row": 229799,
+    "numbers": [
+      24,
+      5,
+      53
+    ],
+    "target": 67,
+    "solution": "((24*5)-53)"
+  },
+  {
+    "source_row": 305707,
+    "numbers": [
+      2,
+      75,
+      59
+    ],
+    "target": 67,
+    "solution": "((75+59)/2)"
+  },
+  {
+    "source_row": 275711,
+    "numbers": [
+      13,
+      8,
+      60,
+      80
+    ],
+    "target": 44,
+    "solution": "(60-(80/(13-8)))"
+  },
+  {
+    "source_row": 354955,
+    "numbers": [
+      5,
+      8,
+      55
+    ],
+    "target": 58,
+    "solution": "(55-(5-8))"
+  },
+  {
+    "source_row": 276204,
+    "numbers": [
+      44,
+      20,
+      28,
+      90
+    ],
+    "target": 70,
+    "solution": "((20+90)/(44/28))"
+  },
+  {
+    "source_row": 16881,
+    "numbers": [
+      94,
+      88,
+      57
+    ],
+    "target": 63,
+    "solution": "(57+(94-88))"
+  },
+  {
+    "source_row": 443349,
+    "numbers": [
+      90,
+      10,
+      89,
+      91
+    ],
+    "target": 98,
+    "solution": "((90+10)+(89-91))"
+  },
+  {
+    "source_row": 175797,
+    "numbers": [
+      47,
+      59,
+      71
+    ],
+    "target": 83,
+    "solution": "(71-(47-59))"
+  },
+  {
+    "source_row": 332271,
+    "numbers": [
+      62,
+      30,
+      31
+    ],
+    "target": 32,
+    "solution": "(30+(62/31))"
+  },
+  {
+    "source_row": 400407,
+    "numbers": [
+      50,
+      27,
+      1,
+      61
+    ],
+    "target": 38,
+    "solution": "((1*61)-(50-27))"
+  },
+  {
+    "source_row": 435895,
+    "numbers": [
+      41,
+      50,
+      4
+    ],
+    "target": 36,
+    "solution": "(4*(50-41))"
+  },
+  {
+    "source_row": 82492,
+    "numbers": [
+      12,
+      74,
+      42
+    ],
+    "target": 20,
+    "solution": "(74-(12+42))"
+  },
+  {
+    "source_row": 399730,
+    "numbers": [
+      58,
+      28,
+      11,
+      7
+    ],
+    "target": 73,
+    "solution": "((58+11)+(28/7))"
+  },
+  {
+    "source_row": 19836,
+    "numbers": [
+      77,
+      57,
+      84
+    ],
+    "target": 64,
+    "solution": "(84-(77-57))"
+  },
+  {
+    "source_row": 443108,
+    "numbers": [
+      80,
+      6,
+      64,
+      35
+    ],
+    "target": 61,
+    "solution": "((6*(80-64))-35)"
+  },
+  {
+    "source_row": 48430,
+    "numbers": [
+      56,
+      38,
+      12
+    ],
+    "target": 82,
+    "solution": "((56+38)-12)"
+  },
+  {
+    "source_row": 348992,
+    "numbers": [
+      8,
+      11,
+      57
+    ],
+    "target": 60,
+    "solution": "(57-(8-11))"
+  },
+  {
+    "source_row": 82285,
+    "numbers": [
+      5,
+      31,
+      32,
+      39
+    ],
+    "target": 18,
+    "solution": "(32-((31+39)/5))"
+  },
+  {
+    "source_row": 8972,
+    "numbers": [
+      33,
+      78,
+      8
+    ],
+    "target": 53,
+    "solution": "(8-(33-78))"
+  },
+  {
+    "source_row": 319011,
+    "numbers": [
+      56,
+      14,
+      62,
+      67
+    ],
+    "target": 75,
+    "solution": "((56+14)-(62-67))"
+  },
+  {
+    "source_row": 460961,
+    "numbers": [
+      2,
+      92,
+      9,
+      51
+    ],
+    "target": 16,
+    "solution": "(((92-9)-51)/2)"
+  },
+  {
+    "source_row": 174148,
+    "numbers": [
+      71,
+      71,
+      87
+    ],
+    "target": 87,
+    "solution": "(87+(71-71))"
+  },
+  {
+    "source_row": 296683,
+    "numbers": [
+      8,
+      66,
+      97,
+      72
+    ],
+    "target": 99,
+    "solution": "((8+66)+(97-72))"
+  },
+  {
+    "source_row": 314646,
+    "numbers": [
+      73,
+      98,
+      86,
+      52
+    ],
+    "target": 43,
+    "solution": "(((73*52)-98)/86)"
+  },
+  {
+    "source_row": 58529,
+    "numbers": [
+      35,
+      19,
+      18,
+      58
+    ],
+    "target": 14,
+    "solution": "((35+19)+(18-58))"
+  },
+  {
+    "source_row": 53247,
+    "numbers": [
+      31,
+      30,
+      93
+    ],
+    "target": 90,
+    "solution": "(93/(31/30))"
+  },
+  {
+    "source_row": 477030,
+    "numbers": [
+      14,
+      59,
+      52
+    ],
+    "target": 21,
+    "solution": "((14+59)-52)"
+  },
+  {
+    "source_row": 130463,
+    "numbers": [
+      61,
+      61,
+      71
+    ],
+    "target": 70,
+    "solution": "(71-(61/61))"
+  },
+  {
+    "source_row": 344837,
+    "numbers": [
+      88,
+      28,
+      39
+    ],
+    "target": 77,
+    "solution": "((88+28)-39)"
+  },
+  {
+    "source_row": 6668,
+    "numbers": [
+      36,
+      31,
+      86,
+      63
+    ],
+    "target": 90,
+    "solution": "((36+31)+(86-63))"
+  },
+  {
+    "source_row": 353384,
+    "numbers": [
+      70,
+      24,
+      42
+    ],
+    "target": 52,
+    "solution": "((70+24)-42)"
+  },
+  {
+    "source_row": 490167,
+    "numbers": [
+      16,
+      85,
+      83,
+      59
+    ],
+    "target": 77,
+    "solution": "((16+85)-(83-59))"
+  },
+  {
+    "source_row": 245340,
+    "numbers": [
+      62,
+      23,
+      21,
+      31
+    ],
+    "target": 13,
+    "solution": "((21+31)-(62-23))"
+  },
+  {
+    "source_row": 474981,
+    "numbers": [
+      2,
+      88,
+      92,
+      30
+    ],
+    "target": 27,
+    "solution": "(88-((92+30)/2))"
+  },
+  {
+    "source_row": 442924,
+    "numbers": [
+      64,
+      90,
+      38,
+      40
+    ],
+    "target": 42,
+    "solution": "(40+((90+38)/64))"
+  },
+  {
+    "source_row": 459725,
+    "numbers": [
+      3,
+      91,
+      37
+    ],
+    "target": 51,
+    "solution": "(91-(3+37))"
+  },
+  {
+    "source_row": 121172,
+    "numbers": [
+      9,
+      64,
+      97,
+      69
+    ],
+    "target": 83,
+    "solution": "((97-69)-(9-64))"
+  },
+  {
+    "source_row": 416772,
+    "numbers": [
+      83,
+      64,
+      64,
+      92
+    ],
+    "target": 83,
+    "solution": "(83+(92*(64-64)))"
+  },
+  {
+    "source_row": 190372,
+    "numbers": [
+      10,
+      2,
+      41,
+      64
+    ],
+    "target": 85,
+    "solution": "((41+64)-(10*2))"
+  },
+  {
+    "source_row": 199295,
+    "numbers": [
+      34,
+      46,
+      14,
+      42
+    ],
+    "target": 83,
+    "solution": "((34+46)+(42/14))"
+  },
+  {
+    "source_row": 487964,
+    "numbers": [
+      78,
+      76,
+      51,
+      60
+    ],
+    "target": 42,
+    "solution": "((51*(78-76))-60)"
+  },
+  {
+    "source_row": 37625,
+    "numbers": [
+      93,
+      60,
+      74
+    ],
+    "target": 79,
+    "solution": "((93+60)-74)"
+  },
+  {
+    "source_row": 239434,
+    "numbers": [
+      69,
+      42,
+      53,
+      38
+    ],
+    "target": 96,
+    "solution": "((69+42)-(53-38))"
+  },
+  {
+    "source_row": 143291,
+    "numbers": [
+      47,
+      70,
+      33
+    ],
+    "target": 10,
+    "solution": "(33+(47-70))"
+  },
+  {
+    "source_row": 481696,
+    "numbers": [
+      1,
+      26,
+      24
+    ],
+    "target": 51,
+    "solution": "(24+(1+26))"
+  },
+  {
+    "source_row": 350676,
+    "numbers": [
+      81,
+      63,
+      3
+    ],
+    "target": 15,
+    "solution": "((81-63)-3)"
+  },
+  {
+    "source_row": 258043,
+    "numbers": [
+      50,
+      21,
+      20
+    ],
+    "target": 51,
+    "solution": "((50+21)-20)"
+  },
+  {
+    "source_row": 466363,
+    "numbers": [
+      93,
+      56,
+      61
+    ],
+    "target": 24,
+    "solution": "(61-(93-56))"
+  },
+  {
+    "source_row": 274720,
+    "numbers": [
+      39,
+      24,
+      30
+    ],
+    "target": 93,
+    "solution": "(30+(39+24))"
+  },
+  {
+    "source_row": 308403,
+    "numbers": [
+      69,
+      80,
+      37
+    ],
+    "target": 26,
+    "solution": "(37+(69-80))"
+  },
+  {
+    "source_row": 380103,
+    "numbers": [
+      34,
+      20,
+      44
+    ],
+    "target": 58,
+    "solution": "(44+(34-20))"
+  },
+  {
+    "source_row": 428299,
+    "numbers": [
+      60,
+      99,
+      2
+    ],
+    "target": 78,
+    "solution": "(2*(99-60))"
+  },
+  {
+    "source_row": 164766,
+    "numbers": [
+      49,
+      80,
+      72
+    ],
+    "target": 57,
+    "solution": "((49+80)-72)"
+  },
+  {
+    "source_row": 323280,
+    "numbers": [
+      9,
+      7,
+      11
+    ],
+    "target": 36,
+    "solution": "(9*(11-7))"
+  },
+  {
+    "source_row": 384470,
+    "numbers": [
+      65,
+      13,
+      72
+    ],
+    "target": 77,
+    "solution": "(72+(65/13))"
+  },
+  {
+    "source_row": 366007,
+    "numbers": [
+      11,
+      68,
+      96,
+      68
+    ],
+    "target": 86,
+    "solution": "((68/68)-(11-96))"
+  },
+  {
+    "source_row": 435151,
+    "numbers": [
+      2,
+      13,
+      77
+    ],
+    "target": 62,
+    "solution": "(77-(2+13))"
+  },
+  {
+    "source_row": 361549,
+    "numbers": [
+      26,
+      47,
+      11
+    ],
+    "target": 62,
+    "solution": "((26+47)-11)"
+  },
+  {
+    "source_row": 443012,
+    "numbers": [
+      42,
+      93,
+      85
+    ],
+    "target": 34,
+    "solution": "(85+(42-93))"
+  },
+  {
+    "source_row": 262451,
+    "numbers": [
+      59,
+      39,
+      33,
+      5
+    ],
+    "target": 65,
+    "solution": "(5*(33-(59-39)))"
+  },
+  {
+    "source_row": 398553,
+    "numbers": [
+      12,
+      46,
+      43,
+      12
+    ],
+    "target": 90,
+    "solution": "((12/12)+(46+43))"
+  },
+  {
+    "source_row": 95891,
+    "numbers": [
+      24,
+      7,
+      75
+    ],
+    "target": 93,
+    "solution": "((24*7)-75)"
+  },
+  {
+    "source_row": 15003,
+    "numbers": [
+      31,
+      14,
+      65,
+      48
+    ],
+    "target": 16,
+    "solution": "(14+((31+65)/48))"
+  },
+  {
+    "source_row": 380627,
+    "numbers": [
+      6,
+      7,
+      61
+    ],
+    "target": 48,
+    "solution": "(61-(6+7))"
+  },
+  {
+    "source_row": 209080,
+    "numbers": [
+      3,
+      16,
+      40
+    ],
+    "target": 53,
+    "solution": "(40-(3-16))"
+  },
+  {
+    "source_row": 43753,
+    "numbers": [
+      53,
+      20,
+      7,
+      51
+    ],
+    "target": 70,
+    "solution": "((20*7)/(53-51))"
+  },
+  {
+    "source_row": 289045,
+    "numbers": [
+      5,
+      9,
+      22,
+      68
+    ],
+    "target": 39,
+    "solution": "(22-(68/(5-9)))"
+  },
+  {
+    "source_row": 302777,
+    "numbers": [
+      29,
+      83,
+      75
+    ],
+    "target": 37,
+    "solution": "((29+83)-75)"
+  }
+]

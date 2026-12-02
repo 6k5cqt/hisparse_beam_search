@@ -1,0 +1,58 @@
+{
+  "bird": {
+    "index": 1,
+    "steps": 125,
+    "shared_pages": 7,
+    "comparisons": {
+      "a-vs-b": {
+        "same_winner": true,
+        "same_candidates": true,
+        "max_candidate_score_error": 0.0,
+        "same_prefill_logits": true,
+        "first_decode_difference": null
+      },
+      "a-vs-c": {
+        "same_winner": true,
+        "same_candidates": true,
+        "max_candidate_score_error": 0.0,
+        "same_prefill_logits": true,
+        "first_decode_difference": null
+      },
+      "b-vs-c": {
+        "same_winner": true,
+        "same_candidates": true,
+        "max_candidate_score_error": 0.0,
+        "same_prefill_logits": true,
+        "first_decode_difference": null
+      }
+    }
+  },
+  "repocod": {
+    "index": 3,
+    "steps": 155,
+    "shared_pages": 9,
+    "comparisons": {
+      "a-vs-b": {
+        "same_winner": true,
+        "same_candidates": true,
+        "max_candidate_score_error": 0.0,
+        "same_prefill_logits": true,
+        "first_decode_difference": null
+      },
+      "a-vs-c": {
+        "same_winner": true,
+        "same_candidates": true,
+        "max_candidate_score_error": 0.0,
+        "same_prefill_logits": true,
+        "first_decode_difference": null
+      },
+      "b-vs-c": {
+        "same_winner": true,
+        "same_candidates": true,
+        "max_candidate_score_error": 0.0,
+        "same_prefill_logits": true,
+        "first_decode_difference": null
+      }
+    }
+  }
+}

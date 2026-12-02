@@ -1,0 +1,7 @@
+{
+  "torch.float16": {
+    "max_score_delta": 0.125,
+    "page_match_fraction": 0.9905754327774048,
+    "max_attention_delta": 0.0001220703125
+  }
+}

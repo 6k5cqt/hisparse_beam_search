@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "validations": [
+    {
+      "benchmark": "countdown",
+      "variant": "d",
+      "candidates_and_scores_exact": true,
+      "metric_steps": 19
+    },
+    {
+      "benchmark": "countdown",
+      "variant": "e",
+      "candidates_and_scores_exact": true,
+      "metric_steps": 19
+    },
+    {
+      "benchmark": "bird",
+      "variant": "d",
+      "candidates_and_scores_exact": true,
+      "metric_steps": 42
+    },
+    {
+      "benchmark": "bird",
+      "variant": "e",
+      "candidates_and_scores_exact": true,
+      "metric_steps": 42
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "beam_width": 5,
+  "benchmarks": [
+    "bird",
+    "repocod"
+  ],
+  "smoke_steps": 32,
+  "shared_policy": "per_request_per_layer_per_kv_head_full_input_prefix_capacity_lazy_union",
+  "max_prefix_pages": 512,
+  "full_repeats_per_variant": 1,
+  "smoke_baseline_repeats": 3
+}

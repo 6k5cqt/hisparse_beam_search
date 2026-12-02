@@ -1,0 +1,396 @@
+[
+  {
+    "id": "more-itertools__more-itertools-24",
+    "repository": "more-itertools",
+    "module": "more_itertools/more.py",
+    "function": "more.iequals",
+    "content_class": "repository-level",
+    "body_start": 3538,
+    "body_end": 3539,
+    "indent": 4,
+    "commit": "4dc5e8bc6865b3c8890a0956d0aa4358ab2bc3f9",
+    "official_tests": [
+      "tests/test_more.py::IequalsTests::test_basic",
+      "tests/test_more.py::IequalsTests::test_empty_iterables",
+      "tests/test_more.py::IequalsTests::test_more_than_two_iterable",
+      "tests/test_more.py::IequalsTests::test_no_iterables",
+      "tests/test_more.py::IequalsTests::test_none_is_not_a_sentinel",
+      "tests/test_more.py::IequalsTests::test_not_equal_lengths",
+      "tests/test_more.py::IequalsTests::test_one_iterable",
+      "tests/test_more.py::IequalsTests::test_order_matters"
+    ],
+    "gold_test_result": {
+      "status": 0,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "masked_probe_result": {
+      "status": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0
+    },
+    "prompt_sha256": "5dfd3c6b46a81c77ef17c6b3561baf81127fc79402ebcdf68ea030e4e479762e",
+    "input_tokens": 8080
+  },
+  {
+    "id": "more-itertools__more-itertools-32",
+    "repository": "more-itertools",
+    "module": "more_itertools/more.py",
+    "function": "more.map_if",
+    "content_class": "file-level",
+    "body_start": 3644,
+    "body_end": 3646,
+    "indent": 4,
+    "commit": "4dc5e8bc6865b3c8890a0956d0aa4358ab2bc3f9",
+    "official_tests": [
+      "tests/test_more.py::MapIfTests::test_empty",
+      "tests/test_more.py::MapIfTests::test_with_func_else",
+      "tests/test_more.py::MapIfTests::test_without_func_else"
+    ],
+    "gold_test_result": {
+      "status": 0,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "masked_probe_result": {
+      "status": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0
+    },
+    "prompt_sha256": "e6fa45c8dae0d6cd584c05dbc66546eaf87be78666a3fe64aa1fa14e8fe1767c",
+    "input_tokens": 8096
+  },
+  {
+    "id": "more-itertools__more-itertools-17",
+    "repository": "more-itertools",
+    "module": "more_itertools/more.py",
+    "function": "more.exactly_n",
+    "content_class": "repository-level",
+    "body_start": 2989,
+    "body_end": 2990,
+    "indent": 4,
+    "commit": "4dc5e8bc6865b3c8890a0956d0aa4358ab2bc3f9",
+    "official_tests": [
+      "tests/test_more.py::ExactlyNTests::test_empty",
+      "tests/test_more.py::ExactlyNTests::test_false",
+      "tests/test_more.py::ExactlyNTests::test_true"
+    ],
+    "gold_test_result": {
+      "status": 0,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "masked_probe_result": {
+      "status": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0
+    },
+    "prompt_sha256": "a7f4ad6b0d388d322db2d363db607ba544590fb2af46b2d0a4b60149f6f6ed9d",
+    "input_tokens": 8144
+  },
+  {
+    "id": "more-itertools__more-itertools-58",
+    "repository": "more-itertools",
+    "module": "more_itertools/more.py",
+    "function": "more.spy",
+    "content_class": "repository-level",
+    "body_start": 1120,
+    "body_end": 1122,
+    "indent": 4,
+    "commit": "4dc5e8bc6865b3c8890a0956d0aa4358ab2bc3f9",
+    "official_tests": [
+      "tests/test_more.py::SpyTests::test_basic",
+      "tests/test_more.py::SpyTests::test_immutable",
+      "tests/test_more.py::SpyTests::test_too_many",
+      "tests/test_more.py::SpyTests::test_unpacking",
+      "tests/test_more.py::SpyTests::test_zero",
+      "tests/test_more.py::UnzipTests::test_empty_iterable",
+      "tests/test_more.py::UnzipTests::test_improperly_zipped",
+      "tests/test_more.py::UnzipTests::test_increasingly_zipped",
+      "tests/test_more.py::UnzipTests::test_length_one_iterable",
+      "tests/test_more.py::UnzipTests::test_normal_case"
+    ],
+    "gold_test_result": {
+      "status": 0,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "masked_probe_result": {
+      "status": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0
+    },
+    "prompt_sha256": "9c3928020487093bd8538eddef4eac33b4434901060a6212f144b7b0d2c82f5e",
+    "input_tokens": 8144
+  },
+  {
+    "id": "more-itertools__more-itertools-69",
+    "repository": "more-itertools",
+    "module": "more_itertools/more.py",
+    "function": "more.zip_equal",
+    "content_class": "repository-level",
+    "body_start": 1738,
+    "body_end": 1749,
+    "indent": 4,
+    "commit": "4dc5e8bc6865b3c8890a0956d0aa4358ab2bc3f9",
+    "official_tests": [
+      "tests/test_more.py::ZipEqualTest::test_deprecation",
+      "tests/test_more.py::ZipEqualTest::test_equal",
+      "tests/test_more.py::ZipEqualTest::test_unequal_lists",
+      "tests/test_more.py::SortTogetherTest::test_strict"
+    ],
+    "gold_test_result": {
+      "status": 0,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "masked_probe_result": {
+      "status": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0
+    },
+    "prompt_sha256": "8b4439b1b3744833e5f083242f12044d9b1d4afb8b8a31d3f7a7f02a3b4f8a46",
+    "input_tokens": 7856
+  },
+  {
+    "id": "more-itertools__more-itertools-44",
+    "repository": "more-itertools",
+    "module": "more_itertools/more.py",
+    "function": "more.peekable.prepend",
+    "content_class": "file-level",
+    "body_start": 387,
+    "body_end": 388,
+    "indent": 8,
+    "commit": "4dc5e8bc6865b3c8890a0956d0aa4358ab2bc3f9",
+    "official_tests": [
+      "tests/test_more.py::PeekableTests::test_empty",
+      "tests/test_more.py::PeekableTests::test_multi_prepend",
+      "tests/test_more.py::PeekableTests::test_multi_prepend_peek",
+      "tests/test_more.py::PeekableTests::test_prepend",
+      "tests/test_more.py::PeekableTests::test_prepend_after_stop",
+      "tests/test_more.py::PeekableTests::test_prepend_indexing",
+      "tests/test_more.py::PeekableTests::test_prepend_iterable",
+      "tests/test_more.py::PeekableTests::test_prepend_many",
+      "tests/test_more.py::PeekableTests::test_prepend_reversed",
+      "tests/test_more.py::PeekableTests::test_prepend_slicing",
+      "tests/test_more.py::PeekableTests::test_prepend_truthiness"
+    ],
+    "gold_test_result": {
+      "status": 0,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "masked_probe_result": {
+      "status": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0
+    },
+    "prompt_sha256": "25d14ae919ac30acd606532229696405a14eb28bb61d752f4bf1202e928bdeee",
+    "input_tokens": 8176
+  },
+  {
+    "id": "sympy__sympy-1",
+    "repository": "sympy",
+    "module": "sympy/physics/continuum_mechanics/beam.py",
+    "function": "Beam.apply_rotation_hinge",
+    "content_class": "repository-level",
+    "body_start": 620,
+    "body_end": 630,
+    "indent": 8,
+    "commit": "c870d17c2638f5061800e344b72ff80086a0b41d",
+    "official_tests": [
+      "sympy/physics/continuum_mechanics/tests/test_beam.py::test_composite_beam",
+      "sympy/physics/continuum_mechanics/tests/test_beam.py::test_point_cflexure",
+      "sympy/physics/continuum_mechanics/tests/test_beam.py::test_apply_rotation_hinge",
+      "sympy/physics/continuum_mechanics/tests/test_beam.py::test_ild_with_rotation_hinge"
+    ],
+    "gold_test_result": {
+      "status": 0,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "masked_probe_result": {
+      "status": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0
+    },
+    "prompt_sha256": "d1d5c7b69a28eb3301039c7bc8ed944f290aa7dbe6a18c373f946d466feefacd",
+    "input_tokens": 7920
+  },
+  {
+    "id": "sympy__sympy-16",
+    "repository": "sympy",
+    "module": "sympy/physics/mechanics/actuator.py",
+    "function": "ForceActuator.to_loads",
+    "content_class": "file-level",
+    "body_start": 255,
+    "body_end": 256,
+    "indent": 8,
+    "commit": "c870d17c2638f5061800e344b72ff80086a0b41d",
+    "official_tests": [
+      "sympy/physics/mechanics/tests/test_actuator.py::TestForceActuator::test_to_loads_static_pathway",
+      "sympy/physics/mechanics/tests/test_actuator.py::TestForceActuator::test_to_loads_2D_pathway",
+      "sympy/physics/mechanics/tests/test_actuator.py::TestForceActuator::test_to_loads_3D_pathway",
+      "sympy/physics/mechanics/tests/test_actuator.py::TestLinearSpring::test_to_loads",
+      "sympy/physics/mechanics/tests/test_actuator.py::TestLinearDamper::test_to_loads",
+      "sympy/physics/mechanics/tests/test_actuator.py::TestForcedMassSpringDamperModel::test_force_acuator",
+      "sympy/physics/mechanics/tests/test_actuator.py::TestForcedMassSpringDamperModel::test_linear_spring_linear_damper",
+      "sympy/physics/mechanics/tests/test_actuator.py::TestDuffingSpring::test_to_loads",
+      "sympy/physics/mechanics/tests/test_actuator.py::TestCoulombKineticFriction::test_block_on_surface_default",
+      "sympy/physics/mechanics/tests/test_actuator.py::TestCoulombKineticFriction::test_block_on_surface_viscous",
+      "sympy/physics/mechanics/tests/test_actuator.py::TestCoulombKineticFriction::test_block_on_surface_stribeck",
+      "sympy/physics/mechanics/tests/test_actuator.py::TestCoulombKineticFriction::test_block_on_surface_all"
+    ],
+    "gold_test_result": {
+      "status": 0,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    "masked_probe_result": {
+      "status": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0
+    },
+    "prompt_sha256": "cad2ab53993d13772388d94e53a81e825acc3637b8edd5ac90175439793e493d",
+    "input_tokens": 8048
+  },
+  {
+    "id": "sympy__sympy-26",
+    "repository": "sympy",
+    "module": "sympy/physics/vector/frame.py",
+    "function": "ReferenceFrame.orient_space_fixed",
+    "content_class": "repository-level",
+    "body_start": 1089,
+    "body_end": 1106,
+    "indent": 8,
+    "commit": "c870d17c2638f5061800e344b72ff80086a0b41d",
+    "official_tests": [
+      "sympy/physics/vector/tests/test_frame.py::test_dcm",
+      "sympy/physics/vector/tests/test_frame.py::test_issue_10348",
+      "sympy/physics/vector/tests/test_frame.py::test_reference_frame",
+      "sympy/physics/vector/tests/test_frame.py::test_orient_space_advanced",
+      "sympy/physics/vector/tests/test_frame.py::test_orient_space",
+      "sympy/physics/mechanics/tests/test_joint.py::test_spherical_joint_orient_space"
+    ],
+    "gold_test_result": {
+      "status": 0,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "masked_probe_result": {
+      "status": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0
+    },
+    "prompt_sha256": "8e3cdaf6e1a7fed114b6b553bda9c74cafae49dc34c85201f911c5d3602f99d2",
+    "input_tokens": 7776
+  },
+  {
+    "id": "sympy__sympy-58",
+    "repository": "sympy",
+    "module": "sympy/utilities/iterables.py",
+    "function": "generate_bell",
+    "content_class": "repository-level",
+    "body_start": 2088,
+    "body_end": 2128,
+    "indent": 4,
+    "commit": "c870d17c2638f5061800e344b72ff80086a0b41d",
+    "official_tests": [
+      "sympy/utilities/tests/test_iterables.py::test_bell_perm",
+      "sympy/solvers/tests/test_solvers.py::test_det_quick"
+    ],
+    "gold_test_result": {
+      "status": 0,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "masked_probe_result": {
+      "status": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0
+    },
+    "prompt_sha256": "7777ef4eff4ca6cfda97e10e20ce21b4e249fe41f7116d6bcace808025a28dc8",
+    "input_tokens": 8032
+  },
+  {
+    "id": "sympy__sympy-30",
+    "repository": "sympy",
+    "module": "sympy/calculus/finite_diff.py",
+    "function": "_as_finite_diff",
+    "content_class": "repository-level",
+    "body_start": 358,
+    "body_end": 404,
+    "indent": 4,
+    "commit": "c870d17c2638f5061800e344b72ff80086a0b41d",
+    "official_tests": [
+      "sympy/core/tests/test_function.py::test_Derivative_as_finite_difference",
+      "sympy/calculus/tests/test_finite_diff.py::test_as_finite_diff",
+      "sympy/calculus/tests/test_finite_diff.py::test_differentiate_finite"
+    ],
+    "gold_test_result": {
+      "status": 0,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "masked_probe_result": {
+      "status": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0
+    },
+    "prompt_sha256": "03cb32c16df6b0fa3a0483b2e7534755529fc1975cbe53709a216491d631bedd",
+    "input_tokens": 7888
+  },
+  {
+    "id": "sympy__sympy-36",
+    "repository": "sympy",
+    "module": "sympy/calculus/finite_diff.py",
+    "function": "apply_finite_diff",
+    "content_class": "repository-level",
+    "body_start": 265,
+    "body_end": 280,
+    "indent": 4,
+    "commit": "c870d17c2638f5061800e344b72ff80086a0b41d",
+    "official_tests": [
+      "sympy/core/tests/test_function.py::test_Derivative_as_finite_difference",
+      "sympy/calculus/tests/test_finite_diff.py::test_apply_finite_diff",
+      "sympy/calculus/tests/test_finite_diff.py::test_as_finite_diff",
+      "sympy/calculus/tests/test_finite_diff.py::test_differentiate_finite"
+    ],
+    "gold_test_result": {
+      "status": 0,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "masked_probe_result": {
+      "status": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0
+    },
+    "prompt_sha256": "8bb1d43eae2239b8201c2accf154e9dba10f906e6b048bf4ad389dd21f1c2ad9",
+    "input_tokens": 7808
+  }
+]

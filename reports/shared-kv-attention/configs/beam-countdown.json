@@ -1,0 +1,20 @@
+{
+  "dataset": "Jiayi-Pan/Countdown-Tasks-3to4",
+  "dataset_revision": "408f70d177020686d34a56bba5952feb45aaaee4",
+  "seed": 42,
+  "operand_counts": [
+    3,
+    4
+  ],
+  "development_per_size": 6,
+  "holdout_per_size": 24,
+  "input_tokens": 8192,
+  "widths": [
+    1,
+    5,
+    8
+  ],
+  "max_output_tokens": 40,
+  "score": "cumulative_logprob",
+  "selection": "highest_scoring_exactly_valid_expression_or_rank_1"
+}

@@ -1,0 +1,314 @@
+{
+  "vllm": "0.34.0",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA RTX PRO 4000 Blackwell",
+  "config": {
+    "seed": 42,
+    "model": "Qwen/Qwen3-4B",
+    "vllm_version": "0.34.0",
+    "dtype": "bfloat16",
+    "prefix_tokens": 8192,
+    "beam_width": 5,
+    "decode_steps": 32,
+    "quest_page_tokens": 16,
+    "quest_page_budget_per_query_head": 64,
+    "nominal_hot_pages_per_beam_layer": 128,
+    "nominal_pinned_pool_gib": 8
+  },
+  "checks": {
+    "short": {
+      "prompt_tokens": 21,
+      "max_steps": 8,
+      "ignore_eos": false,
+      "elapsed_seconds": 0.321330406004563,
+      "beams": [
+        {
+          "generated": [
+            19,
+            17,
+            151645
+          ],
+          "cumulative_logprob": -1.1920858014491387e-05,
+          "ranking_score": -3.973619338163796e-06,
+          "eos_positions": [
+            3
+          ]
+        },
+        {
+          "generated": [
+            19,
+            17,
+            151668,
+            198,
+            151643
+          ],
+          "cumulative_logprob": -12.750038385145217,
+          "ranking_score": -2.5500076770290434,
+          "eos_positions": [
+            5
+          ]
+        },
+        {
+          "generated": [
+            19,
+            17,
+            151657,
+            198,
+            151668,
+            271,
+            19,
+            17
+          ],
+          "cumulative_logprob": -23.68913640943356,
+          "ranking_score": -2.961142051179195,
+          "eos_positions": []
+        },
+        {
+          "generated": [
+            19,
+            17,
+            13,
+            151645
+          ],
+          "cumulative_logprob": -11.875025153066417,
+          "ranking_score": -2.9687562882666043,
+          "eos_positions": [
+            4
+          ]
+        },
+        {
+          "generated": [
+            19,
+            17,
+            151665,
+            198,
+            151668,
+            271,
+            19,
+            17
+          ],
+          "cumulative_logprob": -24.625179409980767,
+          "ranking_score": -3.078147426247596,
+          "eos_positions": []
+        }
+      ]
+    },
+    "long": {
+      "prompt_tokens": 8192,
+      "max_steps": 32,
+      "ignore_eos": true,
+      "elapsed_seconds": 31.58688226621598,
+      "beams": [
+        {
+          "generated": [
+            8211,
+            97940,
+            374,
+            5382,
+            448,
+            279,
+            29351,
+            85,
+            30255,
+            624,
+            14582,
+            25,
+            3555,
+            374,
+            279,
+            829,
+            315,
+            8211,
+            97940,
+            594,
+            7403,
+            5267,
+            16141,
+            25,
+            17618,
+            13,
+            8211,
+            97940,
+            624,
+            14582,
+            25,
+            3555
+          ],
+          "cumulative_logprob": -7.491601604534026,
+          "ranking_score": -0.2341125501416883,
+          "eos_positions": []
+        },
+        {
+          "generated": [
+            8211,
+            97940,
+            374,
+            5382,
+            448,
+            279,
+            29351,
+            85,
+            30255,
+            624,
+            14582,
+            25,
+            3555,
+            374,
+            279,
+            829,
+            315,
+            279,
+            3908,
+            16820,
+            879,
+            4041,
+            311,
+            1490,
+            8211,
+            97940,
+            5267,
+            16141,
+            25,
+            576,
+            3908,
+            16820
+          ],
+          "cumulative_logprob": -9.21475574614874,
+          "ranking_score": -0.2879611170671481,
+          "eos_positions": []
+        },
+        {
+          "generated": [
+            1260,
+            374,
+            19429,
+            518,
+            279,
+            29351,
+            85,
+            30255,
+            6,
+            3753,
+            624,
+            14582,
+            25,
+            3555,
+            374,
+            279,
+            829,
+            315,
+            279,
+            3908,
+            16820,
+            879,
+            4041,
+            311,
+            1490,
+            8211,
+            97940,
+            5267,
+            16141,
+            25,
+            8906,
+            1527
+          ],
+          "cumulative_logprob": -9.571273135548154,
+          "ranking_score": -0.2991022854858798,
+          "eos_positions": []
+        },
+        {
+          "generated": [
+            8211,
+            97940,
+            374,
+            5382,
+            448,
+            279,
+            29351,
+            85,
+            30255,
+            624,
+            14582,
+            25,
+            3555,
+            374,
+            279,
+            829,
+            315,
+            279,
+            3908,
+            16820,
+            879,
+            3697,
+            311,
+            1490,
+            8211,
+            97940,
+            5267,
+            16141,
+            25,
+            576,
+            3908,
+            16820
+          ],
+          "cumulative_logprob": -9.860548510941953,
+          "ranking_score": -0.30814214096693604,
+          "eos_positions": []
+        },
+        {
+          "generated": [
+            8211,
+            97940,
+            374,
+            5382,
+            448,
+            279,
+            29351,
+            85,
+            30255,
+            624,
+            14582,
+            25,
+            3555,
+            374,
+            279,
+            829,
+            315,
+            279,
+            3908,
+            16820,
+            879,
+            4041,
+            311,
+            1490,
+            8211,
+            97940,
+            5267,
+            16141,
+            25,
+            1527,
+            79797,
+            624
+          ],
+          "cumulative_logprob": -9.962784441677513,
+          "ranking_score": -0.3113370138024223,
+          "eos_positions": []
+        }
+      ],
+      "document": {
+        "subset": "narrativeqa",
+        "row": 0,
+        "id": "341d214a2c377691bf20e5a30b8f7979696bd19141ad9c9f"
+      }
+    }
+  },
+  "model": {
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  },
+  "data": {
+    "repo": "zai-org/LongBench",
+    "revision": "5e628be450b7e67fb7ae6e201bd6d8f7056f7672"
+  }
+}

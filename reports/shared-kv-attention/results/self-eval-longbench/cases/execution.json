@@ -1,0 +1,32 @@
+{
+  "baseline": {
+    "seed": 42,
+    "model": "Qwen/Qwen3-4B",
+    "vllm_version": "0.34.0",
+    "dtype": "bfloat16",
+    "prefix_tokens": 8192,
+    "beam_width": 5,
+    "decode_steps": 32,
+    "quest_page_tokens": 16,
+    "quest_page_budget_per_query_head": 64,
+    "nominal_hot_pages_per_beam_layer": 128,
+    "nominal_pinned_pool_gib": 8
+  },
+  "physical_beam_width": 1,
+  "logical_beam_width": 5,
+  "candidate_execution": "serial",
+  "prefix_tokens": 16384,
+  "eos_token_ids": [
+    151643,
+    151645
+  ],
+  "tensor_parallel_size": 1,
+  "max_num_seqs": 1,
+  "max_num_batched_tokens": 4096,
+  "stock_kv_cache_requested_bytes": 3221225472,
+  "enforce_eager": true,
+  "effective_hot_pages_per_beam_layer_kv_head": 252,
+  "measure_per_token_memory": false,
+  "seed": 42,
+  "weights_offloaded": false
+}

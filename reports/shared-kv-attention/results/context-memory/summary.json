@@ -1,0 +1,925 @@
+{
+  "completed_cases": 240,
+  "expected_cases": 240,
+  "decode_steps": 128,
+  "conditions": [
+    {
+      "tokens": 4096,
+      "width": 1,
+      "cases": 24,
+      "mib": {
+        "logical_kv": {
+          "median": 594.0,
+          "min": 594.0,
+          "max": 594.0
+        },
+        "cpu_kv": {
+          "median": 576.0,
+          "min": 576.0,
+          "max": 576.0
+        },
+        "cpu_reserved": {
+          "median": 576.28125,
+          "min": 576.28125,
+          "max": 576.28125
+        },
+        "gpu_kv": {
+          "median": 490.08984375,
+          "min": 369.1015625,
+          "max": 508.859375
+        },
+        "gpu_hot_occupied": {
+          "median": 472.08984375,
+          "min": 351.1015625,
+          "max": 490.859375
+        },
+        "gpu_hot_reserved": {
+          "median": 567.28125,
+          "min": 567.28125,
+          "max": 567.28125
+        },
+        "gpu_suffix": {
+          "median": 18.0,
+          "min": 18.0,
+          "max": 18.0
+        },
+        "gpu_quest_index": {
+          "median": 36.0,
+          "min": 36.0,
+          "max": 36.0
+        },
+        "gpu_resolver_metadata": {
+          "median": 25.20208740234375,
+          "min": 25.20208740234375,
+          "max": 25.20208740234375
+        },
+        "h2d_cold": {
+          "median": 213.015625,
+          "min": 199.0625,
+          "max": 221.5078125
+        },
+        "h2d": {
+          "median": 2.015501968503937,
+          "min": 1.197157972440945,
+          "max": 2.2042937992125986
+        },
+        "h2d_duplicate": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "h2d_all": {
+          "median": 3.689544677734375,
+          "min": 2.74298095703125,
+          "max": 3.83551025390625
+        },
+        "h2d_duplicate_all": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "tokens": 4096,
+      "width": 5,
+      "cases": 24,
+      "mib": {
+        "logical_kv": {
+          "median": 2970.0,
+          "min": 2970.0,
+          "max": 2970.0
+        },
+        "cpu_kv": {
+          "median": 576.0,
+          "min": 576.0,
+          "max": 576.0
+        },
+        "cpu_reserved": {
+          "median": 576.28125,
+          "min": 576.28125,
+          "max": 576.28125
+        },
+        "gpu_kv": {
+          "median": 2435.21875,
+          "min": 1855.046875,
+          "max": 2533.78125
+        },
+        "gpu_hot_occupied": {
+          "median": 2345.21875,
+          "min": 1765.046875,
+          "max": 2443.78125
+        },
+        "gpu_hot_reserved": {
+          "median": 2835.28125,
+          "min": 2835.28125,
+          "max": 2835.28125
+        },
+        "gpu_suffix": {
+          "median": 90.0,
+          "min": 90.0,
+          "max": 90.0
+        },
+        "gpu_quest_index": {
+          "median": 36.0,
+          "min": 36.0,
+          "max": 36.0
+        },
+        "gpu_resolver_metadata": {
+          "median": 124.90081787109375,
+          "min": 124.90081787109375,
+          "max": 124.90081787109375
+        },
+        "h2d_cold": {
+          "median": 1066.3984375,
+          "min": 996.8984375,
+          "max": 1100.9921875
+        },
+        "h2d": {
+          "median": 9.91824557086614,
+          "min": 6.048412893700787,
+          "max": 10.90415846456693
+        },
+        "h2d_duplicate": {
+          "median": 1.8962229330708662,
+          "min": 1.2300688976377954,
+          "max": 3.2184424212598426
+        },
+        "h2d_all": {
+          "median": 18.3253173828125,
+          "min": 13.7894287109375,
+          "max": 19.0958251953125
+        },
+        "h2d_duplicate_all": {
+          "median": 8.044921875,
+          "min": 7.09881591796875,
+          "max": 9.59686279296875
+        }
+      }
+    },
+    {
+      "tokens": 8192,
+      "width": 1,
+      "cases": 24,
+      "mib": {
+        "logical_kv": {
+          "median": 1170.0,
+          "min": 1170.0,
+          "max": 1170.0
+        },
+        "cpu_kv": {
+          "median": 1152.0,
+          "min": 1152.0,
+          "max": 1152.0
+        },
+        "cpu_reserved": {
+          "median": 1152.28125,
+          "min": 1152.28125,
+          "max": 1152.28125
+        },
+        "gpu_kv": {
+          "median": 563.98046875,
+          "min": 525.8359375,
+          "max": 572.109375
+        },
+        "gpu_hot_occupied": {
+          "median": 545.98046875,
+          "min": 507.8359375,
+          "max": 554.109375
+        },
+        "gpu_hot_reserved": {
+          "median": 567.28125,
+          "min": 567.28125,
+          "max": 567.28125
+        },
+        "gpu_suffix": {
+          "median": 18.0,
+          "min": 18.0,
+          "max": 18.0
+        },
+        "gpu_quest_index": {
+          "median": 72.0,
+          "min": 72.0,
+          "max": 72.0
+        },
+        "gpu_resolver_metadata": {
+          "median": 25.48333740234375,
+          "min": 25.48333740234375,
+          "max": 25.48333740234375
+        },
+        "h2d_cold": {
+          "median": 229.95703125,
+          "min": 220.7890625,
+          "max": 244.1875
+        },
+        "h2d": {
+          "median": 6.878352608267717,
+          "min": 2.9595226377952755,
+          "max": 8.872723917322835
+        },
+        "h2d_duplicate": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "h2d_all": {
+          "median": 8.586395263671875,
+          "min": 4.66131591796875,
+          "max": 10.6553955078125
+        },
+        "h2d_duplicate_all": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "tokens": 8192,
+      "width": 5,
+      "cases": 24,
+      "mib": {
+        "logical_kv": {
+          "median": 5850.0,
+          "min": 5850.0,
+          "max": 5850.0
+        },
+        "cpu_kv": {
+          "median": 1152.0,
+          "min": 1152.0,
+          "max": 1152.0
+        },
+        "cpu_reserved": {
+          "median": 1152.28125,
+          "min": 1152.28125,
+          "max": 1152.28125
+        },
+        "gpu_kv": {
+          "median": 2817.953125,
+          "min": 2638.6953125,
+          "max": 2863.046875
+        },
+        "gpu_hot_occupied": {
+          "median": 2727.953125,
+          "min": 2548.6953125,
+          "max": 2773.046875
+        },
+        "gpu_hot_reserved": {
+          "median": 2835.28125,
+          "min": 2835.28125,
+          "max": 2835.28125
+        },
+        "gpu_suffix": {
+          "median": 90.0,
+          "min": 90.0,
+          "max": 90.0
+        },
+        "gpu_quest_index": {
+          "median": 72.0,
+          "min": 72.0,
+          "max": 72.0
+        },
+        "gpu_resolver_metadata": {
+          "median": 126.30706787109375,
+          "min": 126.30706787109375,
+          "max": 126.30706787109375
+        },
+        "h2d_cold": {
+          "median": 1144.69140625,
+          "min": 1101.984375,
+          "max": 1216.2109375
+        },
+        "h2d": {
+          "median": 32.977546751968504,
+          "min": 14.885088582677165,
+          "max": 44.696727362204726
+        },
+        "h2d_duplicate": {
+          "median": 5.58861343503937,
+          "min": 2.695927657480315,
+          "max": 8.625984251968504
+        },
+        "h2d_all": {
+          "median": 41.90447998046875,
+          "min": 23.5313720703125,
+          "max": 53.265869140625
+        },
+        "h2d_duplicate_all": {
+          "median": 11.893341064453125,
+          "min": 8.99542236328125,
+          "max": 14.91571044921875
+        }
+      }
+    },
+    {
+      "tokens": 8192,
+      "width": 8,
+      "cases": 24,
+      "mib": {
+        "logical_kv": {
+          "median": 9360.0,
+          "min": 9360.0,
+          "max": 9360.0
+        },
+        "cpu_kv": {
+          "median": 1152.0,
+          "min": 1152.0,
+          "max": 1152.0
+        },
+        "cpu_reserved": {
+          "median": 1152.28125,
+          "min": 1152.28125,
+          "max": 1152.28125
+        },
+        "gpu_kv": {
+          "median": 4509.6328125,
+          "min": 4205.515625,
+          "max": 4578.78125
+        },
+        "gpu_hot_occupied": {
+          "median": 4365.6328125,
+          "min": 4061.515625,
+          "max": 4434.78125
+        },
+        "gpu_hot_reserved": {
+          "median": 4536.28125,
+          "min": 4536.28125,
+          "max": 4536.28125
+        },
+        "gpu_suffix": {
+          "median": 144.0,
+          "min": 144.0,
+          "max": 144.0
+        },
+        "gpu_quest_index": {
+          "median": 72.0,
+          "min": 72.0,
+          "max": 72.0
+        },
+        "gpu_resolver_metadata": {
+          "median": 201.92486572265625,
+          "min": 201.92486572265625,
+          "max": 201.92486572265625
+        },
+        "h2d_cold": {
+          "median": 1831.40625,
+          "min": 1764.015625,
+          "max": 1934.6796875
+        },
+        "h2d": {
+          "median": 51.09245816929134,
+          "min": 23.078617125984252,
+          "max": 75.74827755905511
+        },
+        "h2d_duplicate": {
+          "median": 11.710968257874015,
+          "min": 6.161294291338582,
+          "max": 19.302842027559056
+        },
+        "h2d_all": {
+          "median": 65.23715209960938,
+          "min": 36.9364013671875,
+          "max": 90.02716064453125
+        },
+        "h2d_duplicate_all": {
+          "median": 23.281494140625,
+          "min": 17.55853271484375,
+          "max": 31.025390625
+        }
+      }
+    },
+    {
+      "tokens": 16384,
+      "width": 1,
+      "cases": 24,
+      "mib": {
+        "logical_kv": {
+          "median": 2322.0,
+          "min": 2322.0,
+          "max": 2322.0
+        },
+        "cpu_kv": {
+          "median": 2304.0,
+          "min": 2304.0,
+          "max": 2304.0
+        },
+        "cpu_reserved": {
+          "median": 2304.28125,
+          "min": 2304.28125,
+          "max": 2304.28125
+        },
+        "gpu_kv": {
+          "median": 567.5546875,
+          "min": 557.6875,
+          "max": 575.28125
+        },
+        "gpu_hot_occupied": {
+          "median": 549.5546875,
+          "min": 539.6875,
+          "max": 557.28125
+        },
+        "gpu_hot_reserved": {
+          "median": 567.28125,
+          "min": 567.28125,
+          "max": 567.28125
+        },
+        "gpu_suffix": {
+          "median": 18.0,
+          "min": 18.0,
+          "max": 18.0
+        },
+        "gpu_quest_index": {
+          "median": 144.0,
+          "min": 144.0,
+          "max": 144.0
+        },
+        "gpu_resolver_metadata": {
+          "median": 26.04583740234375,
+          "min": 26.04583740234375,
+          "max": 26.04583740234375
+        },
+        "h2d_cold": {
+          "median": 240.23828125,
+          "min": 227.484375,
+          "max": 252.328125
+        },
+        "h2d": {
+          "median": 15.066067913385826,
+          "min": 7.386687992125984,
+          "max": 18.720656988188978
+        },
+        "h2d_duplicate": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "h2d_all": {
+          "median": 16.85455322265625,
+          "min": 9.1650390625,
+          "max": 20.52679443359375
+        },
+        "h2d_duplicate_all": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "tokens": 16384,
+      "width": 5,
+      "cases": 24,
+      "mib": {
+        "logical_kv": {
+          "median": 11610.0,
+          "min": 11610.0,
+          "max": 11610.0
+        },
+        "cpu_kv": {
+          "median": 2304.0,
+          "min": 2304.0,
+          "max": 2304.0
+        },
+        "cpu_reserved": {
+          "median": 2304.28125,
+          "min": 2304.28125,
+          "max": 2304.28125
+        },
+        "gpu_kv": {
+          "median": 2837.37109375,
+          "min": 2786.2734375,
+          "max": 2873.8671875
+        },
+        "gpu_hot_occupied": {
+          "median": 2747.37109375,
+          "min": 2696.2734375,
+          "max": 2783.8671875
+        },
+        "gpu_hot_reserved": {
+          "median": 2835.28125,
+          "min": 2835.28125,
+          "max": 2835.28125
+        },
+        "gpu_suffix": {
+          "median": 90.0,
+          "min": 90.0,
+          "max": 90.0
+        },
+        "gpu_quest_index": {
+          "median": 144.0,
+          "min": 144.0,
+          "max": 144.0
+        },
+        "gpu_resolver_metadata": {
+          "median": 129.11956787109375,
+          "min": 129.11956787109375,
+          "max": 129.11956787109375
+        },
+        "h2d_cold": {
+          "median": 1204.48046875,
+          "min": 1116.1171875,
+          "max": 1255.703125
+        },
+        "h2d": {
+          "median": 74.39622293307087,
+          "min": 36.92267470472441,
+          "max": 98.53389517716535
+        },
+        "h2d_duplicate": {
+          "median": 12.518823818897637,
+          "min": 8.293676181102363,
+          "max": 17.24796998031496
+        },
+        "h2d_all": {
+          "median": 82.93600463867188,
+          "min": 45.79278564453125,
+          "max": 107.39215087890625
+        },
+        "h2d_duplicate_all": {
+          "median": 18.887115478515625,
+          "min": 14.875,
+          "max": 23.536376953125
+        }
+      }
+    },
+    {
+      "tokens": 16384,
+      "width": 8,
+      "cases": 24,
+      "mib": {
+        "logical_kv": {
+          "median": 18576.0,
+          "min": 18576.0,
+          "max": 18576.0
+        },
+        "cpu_kv": {
+          "median": 2304.0,
+          "min": 2304.0,
+          "max": 2304.0
+        },
+        "cpu_reserved": {
+          "median": 2304.28125,
+          "min": 2304.28125,
+          "max": 2304.28125
+        },
+        "gpu_kv": {
+          "median": 4543.39453125,
+          "min": 4458.921875,
+          "max": 4598.359375
+        },
+        "gpu_hot_occupied": {
+          "median": 4399.39453125,
+          "min": 4314.921875,
+          "max": 4454.359375
+        },
+        "gpu_hot_reserved": {
+          "median": 4536.28125,
+          "min": 4536.28125,
+          "max": 4536.28125
+        },
+        "gpu_suffix": {
+          "median": 144.0,
+          "min": 144.0,
+          "max": 144.0
+        },
+        "gpu_quest_index": {
+          "median": 144.0,
+          "min": 144.0,
+          "max": 144.0
+        },
+        "gpu_resolver_metadata": {
+          "median": 206.42486572265625,
+          "min": 206.42486572265625,
+          "max": 206.42486572265625
+        },
+        "h2d_cold": {
+          "median": 1927.71875,
+          "min": 1791.3515625,
+          "max": 2004.8984375
+        },
+        "h2d": {
+          "median": 118.60642224409449,
+          "min": 59.52103838582677,
+          "max": 161.4865280511811
+        },
+        "h2d_duplicate": {
+          "median": 28.61082062007874,
+          "min": 17.83839812992126,
+          "max": 41.48775836614173
+        },
+        "h2d_all": {
+          "median": 132.6605224609375,
+          "min": 73.6844482421875,
+          "max": 175.75262451171875
+        },
+        "h2d_duplicate_all": {
+          "median": 40.152862548828125,
+          "min": 29.45050048828125,
+          "max": 53.40863037109375
+        }
+      }
+    },
+    {
+      "tokens": 32768,
+      "width": 1,
+      "cases": 24,
+      "mib": {
+        "logical_kv": {
+          "median": 4626.0,
+          "min": 4626.0,
+          "max": 4626.0
+        },
+        "cpu_kv": {
+          "median": 4608.0,
+          "min": 4608.0,
+          "max": 4608.0
+        },
+        "cpu_reserved": {
+          "median": 4608.28125,
+          "min": 4608.28125,
+          "max": 4608.28125
+        },
+        "gpu_kv": {
+          "median": 564.67578125,
+          "min": 544.609375,
+          "max": 573.3046875
+        },
+        "gpu_hot_occupied": {
+          "median": 546.67578125,
+          "min": 526.609375,
+          "max": 555.3046875
+        },
+        "gpu_hot_reserved": {
+          "median": 567.28125,
+          "min": 567.28125,
+          "max": 567.28125
+        },
+        "gpu_suffix": {
+          "median": 18.0,
+          "min": 18.0,
+          "max": 18.0
+        },
+        "gpu_quest_index": {
+          "median": 288.0,
+          "min": 288.0,
+          "max": 288.0
+        },
+        "gpu_resolver_metadata": {
+          "median": 27.17083740234375,
+          "min": 27.17083740234375,
+          "max": 27.17083740234375
+        },
+        "h2d_cold": {
+          "median": 250.78515625,
+          "min": 237.03125,
+          "max": 261.8203125
+        },
+        "h2d": {
+          "median": 23.12521530511811,
+          "min": 11.18503937007874,
+          "max": 30.850639763779526
+        },
+        "h2d_duplicate": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "h2d_all": {
+          "median": 24.90765380859375,
+          "min": 13.01446533203125,
+          "max": 32.6185302734375
+        },
+        "h2d_duplicate_all": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "tokens": 32768,
+      "width": 5,
+      "cases": 24,
+      "mib": {
+        "logical_kv": {
+          "median": 23130.0,
+          "min": 23130.0,
+          "max": 23130.0
+        },
+        "cpu_kv": {
+          "median": 4608.0,
+          "min": 4608.0,
+          "max": 4608.0
+        },
+        "cpu_reserved": {
+          "median": 4608.28125,
+          "min": 4608.28125,
+          "max": 4608.28125
+        },
+        "gpu_kv": {
+          "median": 2825.5234375,
+          "min": 2758.0078125,
+          "max": 2871.59375
+        },
+        "gpu_hot_occupied": {
+          "median": 2735.5234375,
+          "min": 2668.0078125,
+          "max": 2781.59375
+        },
+        "gpu_hot_reserved": {
+          "median": 2835.28125,
+          "min": 2835.28125,
+          "max": 2835.28125
+        },
+        "gpu_suffix": {
+          "median": 90.0,
+          "min": 90.0,
+          "max": 90.0
+        },
+        "gpu_quest_index": {
+          "median": 288.0,
+          "min": 288.0,
+          "max": 288.0
+        },
+        "gpu_resolver_metadata": {
+          "median": 134.74456787109375,
+          "min": 134.74456787109375,
+          "max": 134.74456787109375
+        },
+        "h2d_cold": {
+          "median": 1259.265625,
+          "min": 1176.7578125,
+          "max": 1306.8515625
+        },
+        "h2d": {
+          "median": 121.9490342027559,
+          "min": 65.49821604330708,
+          "max": 169.72766978346456
+        },
+        "h2d_duplicate": {
+          "median": 22.050012303149607,
+          "min": 10.665169783464567,
+          "max": 37.327878937007874
+        },
+        "h2d_all": {
+          "median": 130.88446044921875,
+          "min": 74.518798828125,
+          "max": 178.4034423828125
+        },
+        "h2d_duplicate_all": {
+          "median": 28.647918701171875,
+          "min": 17.39007568359375,
+          "max": 44.00762939453125
+        }
+      }
+    }
+  ],
+  "slopes": {
+    "1": [
+      {
+        "from_tokens": 4096,
+        "to_tokens": 32768,
+        "mib_per_1k": {
+          "logical_kv": 144.0,
+          "cpu_kv": 144.0,
+          "gpu_kv": 2.663783482142857,
+          "gpu_hot_reserved": 0.0,
+          "gpu_quest_index": 9.0,
+          "gpu_resolver_metadata": 0.0703125,
+          "h2d": 0.7539183334505062,
+          "h2d_duplicate": 0.0
+        }
+      },
+      {
+        "from_tokens": 4096,
+        "to_tokens": 8192,
+        "mib_per_1k": {
+          "logical_kv": 144.0,
+          "cpu_kv": 144.0,
+          "gpu_kv": 18.47265625,
+          "gpu_hot_reserved": 0.0,
+          "gpu_quest_index": 9.0,
+          "gpu_resolver_metadata": 0.0703125,
+          "h2d": 1.215712659940945,
+          "h2d_duplicate": 0.0
+        }
+      },
+      {
+        "from_tokens": 8192,
+        "to_tokens": 16384,
+        "mib_per_1k": {
+          "logical_kv": 144.0,
+          "cpu_kv": 144.0,
+          "gpu_kv": 0.44677734375,
+          "gpu_hot_reserved": 0.0,
+          "gpu_quest_index": 9.0,
+          "gpu_resolver_metadata": 0.0703125,
+          "h2d": 1.0234644131397637,
+          "h2d_duplicate": 0.0
+        }
+      },
+      {
+        "from_tokens": 16384,
+        "to_tokens": 32768,
+        "mib_per_1k": {
+          "logical_kv": 144.0,
+          "cpu_kv": 144.0,
+          "gpu_kv": -0.179931640625,
+          "gpu_hot_reserved": 0.0,
+          "gpu_quest_index": 9.0,
+          "gpu_resolver_metadata": 0.0703125,
+          "h2d": 0.5036967119832678,
+          "h2d_duplicate": 0.0
+        }
+      }
+    ],
+    "5": [
+      {
+        "from_tokens": 4096,
+        "to_tokens": 32768,
+        "mib_per_1k": {
+          "logical_kv": 720.0,
+          "cpu_kv": 144.0,
+          "gpu_kv": 13.939453125,
+          "gpu_hot_reserved": 0.0,
+          "gpu_quest_index": 9.0,
+          "gpu_resolver_metadata": 0.3515625,
+          "h2d": 4.001099593996062,
+          "h2d_duplicate": 0.7197781917885264
+        }
+      },
+      {
+        "from_tokens": 4096,
+        "to_tokens": 8192,
+        "mib_per_1k": {
+          "logical_kv": 720.0,
+          "cpu_kv": 144.0,
+          "gpu_kv": 95.68359375,
+          "gpu_hot_reserved": 0.0,
+          "gpu_quest_index": 9.0,
+          "gpu_resolver_metadata": 0.3515625,
+          "h2d": 5.764825295275591,
+          "h2d_duplicate": 0.923097625492126
+        }
+      },
+      {
+        "from_tokens": 8192,
+        "to_tokens": 16384,
+        "mib_per_1k": {
+          "logical_kv": 720.0,
+          "cpu_kv": 144.0,
+          "gpu_kv": 2.42724609375,
+          "gpu_hot_reserved": 0.0,
+          "gpu_quest_index": 9.0,
+          "gpu_resolver_metadata": 0.3515625,
+          "h2d": 5.177334522637796,
+          "h2d_duplicate": 0.8662762979822833
+        }
+      },
+      {
+        "from_tokens": 16384,
+        "to_tokens": 32768,
+        "mib_per_1k": {
+          "logical_kv": 720.0,
+          "cpu_kv": 144.0,
+          "gpu_kv": -0.740478515625,
+          "gpu_hot_reserved": 0.0,
+          "gpu_quest_index": 9.0,
+          "gpu_resolver_metadata": 0.3515625,
+          "h2d": 2.972050704355314,
+          "h2d_duplicate": 0.5956992802657481
+        }
+      }
+    ],
+    "8": [
+      {
+        "from_tokens": 8192,
+        "to_tokens": 16384,
+        "mib_per_1k": {
+          "logical_kv": 1152.0,
+          "cpu_kv": 144.0,
+          "gpu_kv": 4.22021484375,
+          "gpu_hot_reserved": 0.0,
+          "gpu_quest_index": 9.0,
+          "gpu_resolver_metadata": 0.5625,
+          "h2d": 8.439245509350393,
+          "h2d_duplicate": 2.1124815452755907
+        }
+      },
+      {
+        "from_tokens": 8192,
+        "to_tokens": 16384,
+        "mib_per_1k": {
+          "logical_kv": 1152.0,
+          "cpu_kv": 144.0,
+          "gpu_kv": 4.22021484375,
+          "gpu_hot_reserved": 0.0,
+          "gpu_quest_index": 9.0,
+          "gpu_resolver_metadata": 0.5625,
+          "h2d": 8.439245509350393,
+          "h2d_duplicate": 2.1124815452755907
+        }
+      }
+    ]
+  }
+}

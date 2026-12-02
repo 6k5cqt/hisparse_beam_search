@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "documents": 24,
+  "input_tokens": 16384,
+  "max_output_tokens": 128,
+  "beam_width": 5,
+  "branches_per_parent": 2,
+  "initial_candidates": 10,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_step_tokens": 32,
+  "min_step_tokens": 4,
+  "methods": [
+    "step_logprob",
+    "self_eval"
+  ],
+  "self_eval_aggregation": "mean_log_p_yes",
+  "evaluation_prompt": "Is the last step correct and useful for solving the problem, based on the document? Answer Yes or No.",
+  "dataset": "zai-org/LongBench-v2",
+  "dataset_revision": "2b48e494f2c7a2f0af81aae178e05c7e1dde0fe9",
+  "score_implementation": "log_p_yes = -softplus(no_logit - yes_logit); no probability-to-log round trip"
+}

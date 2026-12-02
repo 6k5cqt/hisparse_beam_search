@@ -1,0 +1,88 @@
+{
+  "completed_paired_documents": 24,
+  "widths": {
+    "1": {
+      "median_matched_step": 74.0,
+      "median_matched_gpu_kv_gib": 0.5364913940429688,
+      "median_matched_duplicate_hot_gib": 0.0,
+      "n": 24,
+      "correct": 8,
+      "unparsed": 0,
+      "eos": 24,
+      "median_answer_tokens": 75.5,
+      "median_decode_beam_tokens": 75.5,
+      "median_hot_reserved_gib": 0.553985595703125,
+      "median_cpu_kv_gib": 2.25,
+      "median_quest_index_mib": 144.0,
+      "median_extra_cuda_allocated_gib": 1.9321861267089844,
+      "median_hot_peak_gib": 0.5289840698242188,
+      "median_suffix_peak_gib": 0.01036834716796875,
+      "median_gpu_kv_peak_gib": 0.5399665832519531,
+      "median_duplicate_peak_gib": 0.0,
+      "median_duplicate_at_kv_peak_gib": 0.0,
+      "median_h2d_mib_per_step": 19.763611778846155,
+      "median_duplicate_h2d_mib_per_step": 0.0,
+      "accuracy": 0.3333333333333333
+    },
+    "5": {
+      "median_matched_step": 74.0,
+      "median_matched_gpu_kv_gib": 2.682353973388672,
+      "median_matched_duplicate_hot_gib": 1.9537544250488281,
+      "n": 24,
+      "correct": 4,
+      "unparsed": 0,
+      "eos": 24,
+      "median_answer_tokens": 75.5,
+      "median_decode_beam_tokens": 377.5,
+      "median_hot_reserved_gib": 2.768829345703125,
+      "median_cpu_kv_gib": 2.25,
+      "median_quest_index_mib": 144.0,
+      "median_extra_cuda_allocated_gib": 4.240816116333008,
+      "median_hot_peak_gib": 2.6382484436035156,
+      "median_suffix_peak_gib": 0.05184173583984375,
+      "median_gpu_kv_peak_gib": 2.6927223205566406,
+      "median_duplicate_peak_gib": 1.9705085754394531,
+      "median_duplicate_at_kv_peak_gib": 1.9580955505371094,
+      "median_h2d_mib_per_step": 102.87343109631148,
+      "median_duplicate_h2d_mib_per_step": 27.360548320994184,
+      "accuracy": 0.16666666666666666
+    },
+    "8": {
+      "median_matched_step": 74.0,
+      "median_matched_gpu_kv_gib": 4.292240142822266,
+      "median_matched_duplicate_hot_gib": 3.4747276306152344,
+      "n": 24,
+      "correct": 4,
+      "unparsed": 0,
+      "eos": 24,
+      "median_answer_tokens": 73.0,
+      "median_decode_beam_tokens": 604.0,
+      "median_hot_reserved_gib": 4.429962158203125,
+      "median_cpu_kv_gib": 2.25,
+      "median_quest_index_mib": 144.0,
+      "median_extra_cuda_allocated_gib": 5.976955413818359,
+      "median_hot_peak_gib": 4.221378326416016,
+      "median_suffix_peak_gib": 0.08294677734375,
+      "median_gpu_kv_peak_gib": 4.303047180175781,
+      "median_duplicate_peak_gib": 3.4967041015625,
+      "median_duplicate_at_kv_peak_gib": 3.4875106811523438,
+      "median_h2d_mib_per_step": 167.36769651113914,
+      "median_duplicate_h2d_mib_per_step": 60.41476690573771,
+      "accuracy": 0.16666666666666666
+    }
+  },
+  "comparisons_vs_beam_1": {
+    "5": {
+      "wins": 0,
+      "losses": 4,
+      "delta_accuracy": -0.16666666666666666,
+      "exact_mcnemar_p": 0.125
+    },
+    "8": {
+      "wins": 0,
+      "losses": 4,
+      "delta_accuracy": -0.16666666666666666,
+      "exact_mcnemar_p": 0.125
+    }
+  }
+}

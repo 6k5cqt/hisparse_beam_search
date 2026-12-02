@@ -1,0 +1,733 @@
+{
+  "documents": 24,
+  "methods": {
+    "token_beam_1": {
+      "correct": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "median_output_tokens": 75.5,
+      "median_wall_seconds": 5.087852447060868,
+      "extraction_failures": 0,
+      "eos": 24,
+      "count": 8,
+      "accuracy": 0.3333333333333333
+    },
+    "token_beam_5": {
+      "correct": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "median_output_tokens": 75.5,
+      "median_wall_seconds": 13.281708724563941,
+      "extraction_failures": 0,
+      "eos": 24,
+      "count": 4,
+      "accuracy": 0.16666666666666666
+    },
+    "token_beam_8": {
+      "correct": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "median_output_tokens": 73.0,
+      "median_wall_seconds": 19.17312276456505,
+      "extraction_failures": 0,
+      "eos": 24,
+      "count": 4,
+      "accuracy": 0.16666666666666666
+    },
+    "step_logprob": {
+      "correct": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "median_output_tokens": 72.5,
+      "median_wall_seconds": 26.55746084963903,
+      "median_generation_forward_tokens": 739.0,
+      "median_evaluation_forward_tokens": 0.0,
+      "median_evaluation_seconds": 0.0,
+      "extraction_failures": 0,
+      "eos": 24,
+      "generated_terminal_oracle_correct": 9,
+      "count": 5,
+      "accuracy": 0.20833333333333334
+    },
+    "self_eval": {
+      "correct": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "median_output_tokens": 77.5,
+      "median_wall_seconds": 85.35658001038246,
+      "median_generation_forward_tokens": 750.0,
+      "median_evaluation_forward_tokens": 1584.0,
+      "median_evaluation_seconds": 58.77951850416139,
+      "extraction_failures": 0,
+      "eos": 24,
+      "generated_terminal_oracle_correct": 9,
+      "count": 5,
+      "accuracy": 0.20833333333333334
+    }
+  },
+  "comparisons": {
+    "token_beam_1": {
+      "gains": 0,
+      "losses": 3,
+      "exact_mcnemar_p": 0.25,
+      "accuracy_delta_pp": -12.5
+    },
+    "token_beam_5": {
+      "gains": 1,
+      "losses": 0,
+      "exact_mcnemar_p": 1.0,
+      "accuracy_delta_pp": 4.166666666666667
+    },
+    "step_logprob": {
+      "gains": 1,
+      "losses": 1,
+      "exact_mcnemar_p": 1.0,
+      "accuracy_delta_pp": 0.0
+    }
+  },
+  "documents_detail": [
+    {
+      "index": 0,
+      "id": "66ebd0ea5a08c7b9b35dff57",
+      "answer": "D",
+      "methods": {
+        "step_logprob": {
+          "prediction": "A",
+          "correct": false,
+          "response": "Berkeley ignored the point that if we have any knowledge of external things, it must be through reason inferring their existence from immediate sensory perception. This is because his argument relies on the idea that ideas cannot exist without a perceiver, which he assumes is a contradiction. The correct answer is (A).",
+          "rounds": 6,
+          "score": -4.199647108525525
+        },
+        "self_eval": {
+          "prediction": "A",
+          "correct": false,
+          "response": "Berkeley ignored the point that if we have any knowledge of external things, it must be through reason inferring their existence from what is immediately perceived by sense. This is because his argument relies on the idea that ideas cannot exist without a perceiver, which he assumes is a contradiction. However, he does not address the possibility that external things can be known through reason based on sensory experience.  \nThe correct answer is (A).",
+          "rounds": 6,
+          "score": -0.0006873546346469084
+        }
+      }
+    },
+    {
+      "index": 1,
+      "id": "66ec1eb9821e116aacb1af36",
+      "answer": "C",
+      "methods": {
+        "step_logprob": {
+          "prediction": "B",
+          "correct": false,
+          "response": "In \"Dumb Witness,\" Bob's ball is a key clue in the murder case. The ball was left on the stairs, and it is implied that Emily Arundell slipped on it, leading to her fall. However, the story reveals that Bob intentionally left the ball there, suggesting he was involved in her accident. The correct answer is (B).",
+          "rounds": 5,
+          "score": -6.649674271976359
+        },
+        "self_eval": {
+          "prediction": "B",
+          "correct": false,
+          "response": "The dog Bob's ball is a key clue in the murder case, as it is implied that Emily Arundell slipped on the ball, which was left on the stairs. However, the story reveals that Bob intentionally left the ball there, suggesting his involvement in the accident. The ball is used as a setup to shift suspicion away from the real perpetrator.  \nThe correct answer is (B).",
+          "rounds": 6,
+          "score": -1.766427156990602e-07
+        }
+      }
+    },
+    {
+      "index": 2,
+      "id": "670fb8dfbb02136c067d2c48",
+      "answer": "D",
+      "methods": {
+        "step_logprob": {
+          "prediction": "A",
+          "correct": false,
+          "response": "The text mentions that Director Nishinozu was seen with a bucket and towel, and that Daitabashi was upset about unauthorized photography. However, there is no direct evidence of someone washing something in the middle position next to the water pipe. The only mention of washing is when Honoka cleans the tanks. There is no indication of washing clothes, gloves, or towels in that specific location.\n\nThe correct answer is (A).",
+          "rounds": 7,
+          "score": -7.914869787325777
+        },
+        "self_eval": {
+          "prediction": "D",
+          "correct": true,
+          "response": "The text mentions that Director Nishinozu was seen with a bucket and towel, and that the water pipe in the shark tank needed repair. Additionally, a keeper named Daitabashi was concerned about the clownfish having an infectious disease. The only item mentioned that would be used to clean or treat the clownfish would be a towel. \n\nThe correct answer is (D).",
+          "rounds": 6,
+          "score": -0.006788175528436113
+        }
+      }
+    },
+    {
+      "index": 3,
+      "id": "66ec052a5a08c7b9b35e29c7",
+      "answer": "C",
+      "methods": {
+        "step_logprob": {
+          "prediction": "A",
+          "correct": false,
+          "response": "Carla's first murder of Alec Cartwright was the most unjust because it was a direct response to his betrayal and the pain she felt from his affair. She poisoned his mouthwash, which was a cruel and calculated act of revenge. The correct answer is (A).",
+          "rounds": 6,
+          "score": -6.8378345036414245
+        },
+        "self_eval": {
+          "prediction": "A",
+          "correct": false,
+          "response": "Carla's first murder of Alec Cartwright was the most unjust because it was driven by her intense emotional pain and feelings of betrayal. She poisoned his mouthwash, which was a direct act of revenge for his infidelity. This act of violence was fueled by her deep-seated anger and the emotional trauma from her relationship with Mark. The correct answer is (A).",
+          "rounds": 6,
+          "score": -1.4591800745478167e-07
+        }
+      }
+    },
+    {
+      "index": 4,
+      "id": "6723a0a7bb02136c067d7040",
+      "answer": "A",
+      "methods": {
+        "step_logprob": {
+          "prediction": "C",
+          "correct": false,
+          "response": "The correct order of the narratives is 2, 3, 1, 4. The protagonist meets Jack in Regent's Park (2), then calls Esther for a taxi but agrees to let her drive (3), hides pills in her pajamas (1), and Jack gives her a necklace (4). The correct answer is (C).",
+          "rounds": 8,
+          "score": -5.8092752134753525
+        },
+        "self_eval": {
+          "prediction": "C",
+          "correct": false,
+          "response": "The correct order of the narratives is 2, 3, 1, 4. The protagonist meets Jack in Regent's Park (2), then calls Esther for a taxi but agrees to let her drive (3), hides pills in her pajamas (1), and Jack gives her a necklace (4). The correct answer is (C).",
+          "rounds": 8,
+          "score": -0.0004770751507408022
+        }
+      }
+    },
+    {
+      "index": 5,
+      "id": "66ed24c5821e116aacb1eee6",
+      "answer": "B",
+      "methods": {
+        "step_logprob": {
+          "prediction": "A",
+          "correct": false,
+          "response": "The novel \"Gone with the Wind\" is set during the American Civil War and the Reconstruction era, spanning from 1861 to 1865. The story covers a period of about 4 years. The time span of the novel is closest to 4 years. The correct answer is (A).",
+          "rounds": 6,
+          "score": -4.115211392219884
+        },
+        "self_eval": {
+          "prediction": "A",
+          "correct": false,
+          "response": "The novel \"Gone with the Wind\" is set during the American Civil War and the Reconstruction era, spanning from 1861 to 1865. The story covers a period of about four years. The time span of the novel is closest to 4 years. The correct answer is (A).",
+          "rounds": 6,
+          "score": -0.003799154634180013
+        }
+      }
+    },
+    {
+      "index": 6,
+      "id": "66f2b11c821e116aacb2aeb6",
+      "answer": "A",
+      "methods": {
+        "step_logprob": {
+          "prediction": "D",
+          "correct": false,
+          "response": "The complex relationship between lifestyle behaviors and societal expectations suggests that middle-aged adults may struggle to balance physical activity and reduced alcohol consumption due to overlapping stress management strategies. Both activities can serve as coping mechanisms for work-related stress, making it challenging to prioritize one over the other. This interplay creates a dilemma where neither behavior can be fully moderated without affecting the other.  \nThe correct answer is (D).",
+          "rounds": 6,
+          "score": -7.208290513295694
+        },
+        "self_eval": {
+          "prediction": "D",
+          "correct": false,
+          "response": "The complex relationship between lifestyle behaviors and societal expectations suggests that middle-aged adults might struggle to balance physical activity and reduced alcohol consumption due to overlapping stress management strategies. Both activities can serve as coping mechanisms for work-related stress, making it challenging to prioritize one over the other. This interplay creates a dilemma where neither behavior can be fully moderated without affecting the other.  \nThe correct answer is (D).",
+          "rounds": 6,
+          "score": -3.027098812680151e-06
+        }
+      }
+    },
+    {
+      "index": 7,
+      "id": "67246500bb02136c067d7423",
+      "answer": "C",
+      "methods": {
+        "step_logprob": {
+          "prediction": "D",
+          "correct": false,
+          "response": "The correct order of the narratives is 3, 4, 1, 2. The meeting where Thomas and others listen to the government bill is the first event. Then Roderick's ghostly presence is described. Next, Patrice and Wood Mountain share a meal, and finally, Millie joins Grace under the blankets. The correct answer is (D).",
+          "rounds": 7,
+          "score": -4.627141642305325
+        },
+        "self_eval": {
+          "prediction": "D",
+          "correct": false,
+          "response": "The correct order of the narratives is 3, 4, 1, 2. The meeting where Thomas and others listen to the government bill is mentioned first in the text. Then, Roderick's ghostly presence is described. Next, Patrice and Wood Mountain share a meal, and finally, Millie joins Grace under the blankets. The correct answer is (D).",
+          "rounds": 7,
+          "score": -3.379970650030373e-07
+        }
+      }
+    },
+    {
+      "index": 8,
+      "id": "66f52926821e116aacb32b5e",
+      "answer": "C",
+      "methods": {
+        "step_logprob": {
+          "prediction": "A",
+          "correct": false,
+          "response": "According to the document, the powerful forces mentioned include unifying as one, science and technology, and spare no effort. \"People-oriented\" is not explicitly listed as one of the powerful forces in the text. The correct answer is (A).",
+          "rounds": 5,
+          "score": -3.4883823650264176
+        },
+        "self_eval": {
+          "prediction": "A",
+          "correct": false,
+          "response": "The article mentions \"Uniting as One – China’s Billion People\" as a powerful force, along with \"Science and Technology underpin China’s efforts\" and \"spare no effort.\" \"People-oriented\" is not explicitly listed as a separate force but is implied through the emphasis on people's lives and health. The correct answer is (A).",
+          "rounds": 5,
+          "score": -3.119158868969407e-06
+        }
+      }
+    },
+    {
+      "index": 9,
+      "id": "670fb813bb02136c067d2bec",
+      "answer": "D",
+      "methods": {
+        "step_logprob": {
+          "prediction": "D",
+          "correct": true,
+          "response": "The murderer left through the corridor, avoiding the rain. The two-wheeled cart was used to transport props, allowing the murderer to be pushed away without getting wet. This aligns with the testimony of the drama club members and the sealed room theory. The correct answer is (D).",
+          "rounds": 6,
+          "score": -5.682187822184034
+        },
+        "self_eval": {
+          "prediction": "C",
+          "correct": false,
+          "response": "The murderer left through the corridor, avoiding the rain entirely. The two-wheeled cart with drama club members allowed the murderer to be pushed away while staying dry. This explains how the murderer left without getting wet.  \nThe correct answer is (C).",
+          "rounds": 6,
+          "score": -8.005172276170925e-08
+        }
+      }
+    },
+    {
+      "index": 10,
+      "id": "66f3f095821e116aacb2fd28",
+      "answer": "C",
+      "methods": {
+        "step_logprob": {
+          "prediction": "A",
+          "correct": false,
+          "response": "(A) is correct. The report mentions Yunnan Baiyao's focus on online channels and use of e-commerce and variety shows for brand exposure. It also states that the company has transformed from a regional to an international enterprise. The correct answer is (A).",
+          "rounds": 6,
+          "score": -4.660259309418457
+        },
+        "self_eval": {
+          "prediction": "A",
+          "correct": false,
+          "response": "According to the report, Yunnan Baiyao actively uses online e-commerce and variety show publicity to increase brand exposure, making statement A correct. There is no mention of transdermal preparations for cardiovascular diseases in statement B. Statement C mentions radiopharmaceuticals, which are not discussed in the report. Statement D mentions a professional sales finance team and transformation to an international enterprise, which is supported by the report. The correct answer is (A).",
+          "rounds": 6,
+          "score": -2.308744107892835e-07
+        }
+      }
+    },
+    {
+      "index": 11,
+      "id": "67239f49bb02136c067d6fc0",
+      "answer": "A",
+      "methods": {
+        "step_logprob": {
+          "prediction": "D",
+          "correct": false,
+          "response": "The correct order of the narratives is 3, 1, 2, 4. Ruwen disarms the Aspect of War first, then transitions into the Destruction Realm, followed by Hamma describing Lylan, and finally summoning an Arcane Maelstrom. The correct answer is (D).",
+          "rounds": 8,
+          "score": -1.7719224294060254
+        },
+        "self_eval": {
+          "prediction": "D",
+          "correct": false,
+          "response": "The narratives describe different events from the book. Narrative 3 involves Ruwen defeating the Aspect of War, which happens in Chapter 4. Narrative 1 involves Ruwen transitioning into the Destruction Realm, which occurs in Chapter 1. Narrative 2 involves Hamma describing Lylan, which happens in Chapter 3. Narrative 4 involves Ruwen summoning an Arcane Maelstrom, which occurs in Chapter 4. The correct order is 3, 1, 2, 4. The correct answer is (D).",
+          "rounds": 8,
+          "score": -3.017899647212679e-05
+        }
+      }
+    },
+    {
+      "index": 12,
+      "id": "670cf1c0bb02136c067d26e5",
+      "answer": "A",
+      "methods": {
+        "step_logprob": {
+          "prediction": "C",
+          "correct": false,
+          "response": "The true story indicates that Mary Blakiston fell down the stairs at Pye Hall, which was an accident. However, the narrative also reveals that Mary had evidence against Johnny Whitehead, and she was close to Sir Magnus Pye. Clarissa Pye, Sir Magnus's wife, had a motive and opportunity to kill Mary, as she was resentful of her and felt overshadowed by her. \n\nThe correct answer is (C).",
+          "rounds": 7,
+          "score": -8.70349231231647
+        },
+        "self_eval": {
+          "prediction": "C",
+          "correct": false,
+          "response": "The true story indicates that Mary Blakiston died from a tragic accident involving a fallen hoover, not a murder. The funeral is attended by various characters, including Clarissa Pye, who is shown to have a motive and opportunity. However, there is no direct evidence pointing to any of the characters as the murderer. The correct answer is (C).",
+          "rounds": 7,
+          "score": -0.00011736661397776516
+        }
+      }
+    },
+    {
+      "index": 13,
+      "id": "66ebdfb65a08c7b9b35e140a",
+      "answer": "C",
+      "methods": {
+        "step_logprob": {
+          "prediction": "B",
+          "correct": false,
+          "response": "The review discusses how endocrine cells regulate hormone secretion based on blood substance concentrations, and single-cell sequencing can analyze how these cells respond to glucose and hormones. The article mentions using computational tools to study cell-cell interactions, including permutation-based methods. The correct answer is (B).",
+          "rounds": 7,
+          "score": -5.978507353763561
+        },
+        "self_eval": {
+          "prediction": "B",
+          "correct": false,
+          "response": "The correct answer is (B). The review discusses how endocrine cells regulate hormone secretion based on substance concentrations and mentions single-cell sequencing as a method to analyze these processes. It also references computational tools used in the study of cell-cell interactions. The review highlights the use of single-cell RNA sequencing to investigate how endocrine cells are activated by specific substances like glucose and hormones.  \nThe correct answer is (B).",
+          "rounds": 7,
+          "score": -1.4369293358148145e-06
+        }
+      }
+    },
+    {
+      "index": 14,
+      "id": "66ecfe1e821e116aacb1e41c",
+      "answer": "C",
+      "methods": {
+        "step_logprob": {
+          "prediction": "C",
+          "correct": true,
+          "response": "The document highlights that China's statistical system is more focused on production-based data, which may underrepresent services and consumption sectors. This production bias can lead to an overestimation of economic momentum. Additionally, GDP revisions, especially for services, can create discrepancies that make it challenging to cross-check with high-frequency indicators like electricity consumption and freight traffic. The correct answer is (C).",
+          "rounds": 8,
+          "score": -9.769482923238272
+        },
+        "self_eval": {
+          "prediction": "C",
+          "correct": true,
+          "response": "The document highlights that China's statistical system is more focused on production-based data, which may underrepresent services and consumption sectors. This production bias can lead to an overestimation of economic momentum. Additionally, GDP revisions, especially for services, can create discrepancies that make it challenging to cross-check with high-frequency indicators like electricity consumption and freight traffic. The correct answer is (C).",
+          "rounds": 5,
+          "score": -1.970868326317543e-07
+        }
+      }
+    },
+    {
+      "index": 15,
+      "id": "6703f57bbb02136c067cd714",
+      "answer": "D",
+      "methods": {
+        "step_logprob": {
+          "prediction": "D",
+          "correct": true,
+          "response": "The report indicates that the Alternative Policy Scenario (APS) includes more ambitious energy-saving targets and the adoption of low-carbon technologies, which are expected to reduce primary energy consumption and CO2 emissions. Specifically, the APS is projected to reduce CO2 emissions by 22.3% compared to the BAU scenario. The APS also slows the growth of primary energy consumption to a 2.9% annual increase. The correct answer is (D).",
+          "rounds": 10,
+          "score": -7.384849326539147
+        },
+        "self_eval": {
+          "prediction": "D",
+          "correct": true,
+          "response": "The report indicates that the Alternative Policy Scenario (APS) includes more ambitious energy-saving targets and the adoption of low-carbon technologies, which are expected to reduce primary energy consumption and CO2 emissions. Specifically, the APS is projected to reduce CO2 emissions by 22.3% compared to the BAU scenario. The APS also slows the growth of primary energy consumption to a 2.9% annual increase. The correct answer is (D).",
+          "rounds": 8,
+          "score": -2.427680448097951e-07
+        }
+      }
+    },
+    {
+      "index": 16,
+      "id": "66ec3aff821e116aacb1c52e",
+      "answer": "D",
+      "methods": {
+        "step_logprob": {
+          "prediction": "A",
+          "correct": false,
+          "response": "The correct answer is (A). Eloise Renauld did not grieve upon first hearing of her husband's death because she no longer loved him, as indicated by her calm and composed reaction during the interrogation. This is supported by her statement that she did not know what her husband was searching for and her lack of emotional response to the news of his death. The other options are not supported by the text.  \nThe correct answer is (A).",
+          "rounds": 8,
+          "score": -5.576186218987139
+        },
+        "self_eval": {
+          "prediction": "A",
+          "correct": false,
+          "response": "The correct answer is (A). Eloise Renauld did not grieve upon first hearing of her husband's death because she no longer loved him, as evidenced by her calm and composed reaction during the investigation. This is supported by her statement that she was not surprised by the murder and her lack of emotional distress. The other options are incorrect based on the details provided in the text.  \nThe correct answer is (A).",
+          "rounds": 8,
+          "score": -6.704274189774293e-08
+        }
+      }
+    },
+    {
+      "index": 17,
+      "id": "66ecfdbd821e116aacb1e3f7",
+      "answer": "C",
+      "methods": {
+        "step_logprob": {
+          "prediction": "D",
+          "correct": false,
+          "response": "The document does not mention Eliza Williams or her relation to Colonel Brandon. There is no information provided about a person named Eliza Williams. Therefore, it is impossible to determine the relationship between Eliza Williams and Colonel Brandon based on the given text.\n\nThe correct answer is (D).",
+          "rounds": 5,
+          "score": -3.2117953469715843
+        },
+        "self_eval": {
+          "prediction": "D",
+          "correct": false,
+          "response": "The text does not mention Eliza Williams at all, so there is no information provided about her relation to Colonel Brandon. Therefore, it is impossible to determine their relationship based on the given document. The correct answer is (D).",
+          "rounds": 5,
+          "score": -5.006297018420961e-07
+        }
+      }
+    },
+    {
+      "index": 18,
+      "id": "66ec3352821e116aacb1c085",
+      "answer": "B",
+      "methods": {
+        "step_logprob": {
+          "prediction": "D",
+          "correct": false,
+          "response": "The crucial clue is provided when Colonel Race notices that Major Despard's bridge play changes suddenly, indicating he might have been the one who committed the murder. This change in play suggests Despard was not paying attention to the game, which could mean he was involved in the murder. The unexpected action during the game is the sudden change in one's bridge play.  \nThe correct answer is (D).",
+          "rounds": 7,
+          "score": -7.711580260057119
+        },
+        "self_eval": {
+          "prediction": "D",
+          "correct": false,
+          "response": "The crucial clue is provided by the sudden change in one's bridge play, specifically when Major Despard fails to bid during a critical round, indicating he may have been the murderer. This failure to bid is a sign of distraction or hidden activity, which leads to the discovery of the murder. The unexpected action during the game reveals the murderer's presence and involvement.  \nThe correct answer is (D).",
+          "rounds": 7,
+          "score": -1.608900713042279e-05
+        }
+      }
+    },
+    {
+      "index": 19,
+      "id": "670397b5bb02136c067ccec6",
+      "answer": "B",
+      "methods": {
+        "step_logprob": {
+          "prediction": "B",
+          "correct": true,
+          "response": "The primary reason Scarlett decides to marry Charles is to show Ashley that she doesn't care about his rejection and to prove her independence. She is impulsive and wants to act on her desires rather than follow societal expectations. This decision is also a way to undermine Melanie's chances with Ashley.  \nThe correct answer is (B).",
+          "rounds": 6,
+          "score": -7.178831246926187
+        },
+        "self_eval": {
+          "prediction": "B",
+          "correct": true,
+          "response": "The primary reason Scarlett decides to marry Charles is because she is impulsive and wants to show Ashley that she doesn't care about his rejection. She is determined to act on her desires and not be controlled by societal expectations. Scarlett's decision is driven by her desire to assert her independence and to prove her worth to Ashley.  \nThe correct answer is (B).",
+          "rounds": 6,
+          "score": -2.0619921663467268e-07
+        }
+      }
+    },
+    {
+      "index": 20,
+      "id": "67095b87bb02136c067d1bad",
+      "answer": "D",
+      "methods": {
+        "step_logprob": {
+          "prediction": "A",
+          "correct": false,
+          "response": "The merchant's death occurs during the journey to Delos, and based on the interactions and motives of the characters, Hermippos, the silver merchant, is likely to have poisoned the wine out of anger over a failed business deal. There is no indication of a heated argument or a fall from height, and Kleumedes is a physician from Kos, not a merchant. The correct answer is (A).",
+          "rounds": 6,
+          "score": -7.116908256143262
+        },
+        "self_eval": {
+          "prediction": "A",
+          "correct": false,
+          "response": "The merchant's death is linked to a poisoning incident during the journey, with a motive tied to a failed business deal. Hermippos, a silver merchant, had a recent conflict with the victim and would have the means and opportunity to poison the wine. The circumstances suggest a calculated act rather than an accident or sudden attack. \n\nThe correct answer is (A).",
+          "rounds": 6,
+          "score": -0.2604656414827332
+        }
+      }
+    },
+    {
+      "index": 21,
+      "id": "66ed168b821e116aacb1ea8c",
+      "answer": "C",
+      "methods": {
+        "step_logprob": {
+          "prediction": "D",
+          "correct": false,
+          "response": "The question asks which option is NOT a key business development in 2023. Option D mentions building cloud platforms for 40,000 enterprises in over 170 countries, which is not explicitly stated in the document. The document highlights Huawei Cloud's role in providing services and solutions, but does not specify the number of enterprises or the exact figure of 40,000. The correct answer is (D).",
+          "rounds": 6,
+          "score": -5.442965415276305
+        },
+        "self_eval": {
+          "prediction": "D",
+          "correct": false,
+          "response": "The question asks which of the options is NOT a key business development for Huawei in 2023. Option (D) mentions building cloud platforms for 40,000 enterprises in over 170 countries, which is not explicitly stated in the document. The document highlights Huawei's cloud services and cloud platforms but does not specify the number of enterprises served. The other options are directly supported by the document. The correct answer is (D).",
+          "rounds": 7,
+          "score": -5.620030935205022e-06
+        }
+      }
+    },
+    {
+      "index": 22,
+      "id": "66ead7bd5a08c7b9b35dca7a",
+      "answer": "D",
+      "methods": {
+        "step_logprob": {
+          "prediction": "C",
+          "correct": false,
+          "response": "The linear uncertainty distribution L(1,5) implies that the uncertain variable ξ takes the value 1 when the uncertainty measure is 0.5 and 5 when the uncertainty measure is 0.5. The correct form of the uncertain variable that satisfies this linear relationship is ξ(γ) = 5γ - 1. This equation ensures that when γ = 0.5, ξ = 1, and when γ = 1, ξ = 5. The correct answer is (C).",
+          "rounds": 7,
+          "score": -6.332851074755425
+        },
+        "self_eval": {
+          "prediction": "B",
+          "correct": false,
+          "response": "The uncertain variable with a linear uncertainty distribution L(1,5) means that the distribution is linear between the values 1 and 5. The correct form of the uncertain variable should map the uncertainty space to this linear range. Among the options, only (B) ξ(γ) = 5γ + 1 ensures that the distribution is linear and covers the range from 1 to 5 as γ varies. The correct answer is (B).",
+          "rounds": 6,
+          "score": -0.009604943013982847
+        }
+      }
+    },
+    {
+      "index": 23,
+      "id": "670cf163bb02136c067d26b6",
+      "answer": "D",
+      "methods": {
+        "step_logprob": {
+          "prediction": "D",
+          "correct": true,
+          "response": "The text describes Mary Blakiston falling down the stairs and breaking her neck, which was determined to be an accident. There is no evidence of murder or suicide. The only other person in the house was Robert Blakiston, but he was not present when the accident occurred. The real cause of death was an accident.  \nThe correct answer is (D).",
+          "rounds": 7,
+          "score": -3.1921796644480693
+        },
+        "self_eval": {
+          "prediction": "D",
+          "correct": true,
+          "response": "The text clearly states that Mary Blakiston fell down the stairs and broke her neck, describing the scene as an accident. There is no evidence of foul play or suicide. The only person present in the house at the time was the groundsman, Brent, who could not get in. The real cause of death was an accident. The correct answer is (D).",
+          "rounds": 7,
+          "score": -3.229489369260818e-08
+        }
+      }
+    }
+  ],
+  "matched_initial_candidate_sets": true,
+  "confidence": {
+    "all_unique_steps": {
+      "count": 652,
+      "minimum": 0.0004305570910219103,
+      "median": 0.999998927116394,
+      "maximum": 1.0,
+      "fraction_ge_099": 0.9095092024539877
+    },
+    "correct_completed": {
+      "count": 30,
+      "minimum": 0.977022647857666,
+      "median": 1.0,
+      "maximum": 1.0,
+      "fraction_ge_099": 0.9666666666666667
+    },
+    "wrong_completed": {
+      "count": 90,
+      "minimum": 0.9626730680465698,
+      "median": 0.9999998807907104,
+      "maximum": 1.0,
+      "fraction_ge_099": 0.9888888888888889
+    }
+  }
+}

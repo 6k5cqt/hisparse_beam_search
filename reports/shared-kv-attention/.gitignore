@@ -1,0 +1,9 @@
+# Local environments and large experimental caches
+.venv*/
+.cache/
+.tmp/
+__pycache__/
+*.pyc
+.DS_Store
+# Full raw runs remain in the experiment workspace
+runs/

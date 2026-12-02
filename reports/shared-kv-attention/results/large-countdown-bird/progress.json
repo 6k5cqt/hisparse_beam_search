@@ -1,0 +1,10 @@
+{
+  "stage": "complete",
+  "completed": true,
+  "completed_at": "2026-12-01T11:47:10.862436+09:00",
+  "full_completed_jobs": 12790,
+  "full_total_jobs": 12790,
+  "timing_measured_runs": 864,
+  "figure_artifacts": 12,
+  "report": "reports/13-large-countdown-bird.md"
+}

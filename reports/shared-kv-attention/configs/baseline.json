@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "model": "Qwen/Qwen3-4B",
+  "vllm_version": "0.34.0",
+  "dtype": "bfloat16",
+  "prefix_tokens": 8192,
+  "beam_width": 5,
+  "decode_steps": 32,
+  "quest_page_tokens": 16,
+  "quest_page_budget_per_query_head": 64,
+  "nominal_hot_pages_per_beam_layer": 128,
+  "nominal_pinned_pool_gib": 8
+}

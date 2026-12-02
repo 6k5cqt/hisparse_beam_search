@@ -1,0 +1,21 @@
+{
+  "benchmarks": [
+    "bird",
+    "repocod"
+  ],
+  "beam_width": 5,
+  "smoke_cases": {
+    "bird": {
+      "index": 1,
+      "steps": 128,
+      "min_promoted_pages": 7
+    },
+    "repocod": {
+      "index": 3,
+      "steps": 155,
+      "min_promoted_pages": 9
+    }
+  },
+  "reference_run": "runs/shared-prefix-ab/cases",
+  "generated_policy": "all_active_common_path_completed_pages_gpu_only"
+}

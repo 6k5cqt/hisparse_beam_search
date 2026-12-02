@@ -1,0 +1,49 @@
+{
+  "baseline": {
+    "seed": 42,
+    "model": "Qwen/Qwen3-4B",
+    "vllm_version": "0.34.0",
+    "dtype": "bfloat16",
+    "prefix_tokens": 8192,
+    "beam_width": 5,
+    "decode_steps": 32,
+    "quest_page_tokens": 16,
+    "quest_page_budget_per_query_head": 64,
+    "nominal_hot_pages_per_beam_layer": 128,
+    "nominal_pinned_pool_gib": 8
+  },
+  "plan": {
+    "seed": 42,
+    "documents": 24,
+    "dataset": "zai-org/LongBench-v2",
+    "dataset_revision": "2b48e494f2c7a2f0af81aae178e05c7e1dde0fe9",
+    "reference_longbench_commit": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+    "input_tokens": 16384,
+    "widths": [
+      1,
+      5,
+      8
+    ],
+    "max_output_tokens": 128,
+    "score": "cumulative_logprob"
+  },
+  "executed_documents": 24,
+  "model": {
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  },
+  "eos_token_ids": [
+    151643,
+    151645
+  ],
+  "upstream_vllm_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+  "vllm": "0.34.0",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA RTX PRO 4000 Blackwell",
+  "stock_cache_requested_bytes": 3221225472,
+  "max_model_len": 16512,
+  "max_num_seqs": 8,
+  "max_num_batched_tokens": 4096,
+  "physical_stock_cache_released_bytes": 3221225472
+}

@@ -1,0 +1,391 @@
+{
+  "plan": {
+    "documents": 4,
+    "indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "seed": 42,
+    "generation_temperature": 1.0,
+    "generation_top_p": 0.9,
+    "original_generation_temperature": 0.7,
+    "beam_width": 5,
+    "initial_candidates": 10,
+    "branches_per_parent": 2,
+    "input_tokens": 16384,
+    "max_output_tokens": 128,
+    "prm_analysis_temperatures": [
+      0.0,
+      0.7
+    ],
+    "prm_top_p": 0.9,
+    "score_temperature": "Raw Yes/No logits retained; no temperature scaling",
+    "note": "Original temperature 0.7 results reused as baseline; no tuning based on this run labels",
+    "parent_generation_source_sha256": "49d1c7988890f025ce809d92627b764396498dc878b2ccaaf5e9b64ec587e775"
+  },
+  "rows": {
+    "gen_0.7_step_logprob": {
+      "predictions": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "total_correct": 0,
+      "oracle": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "total_oracle": 1,
+      "terminal_candidates": [
+        4,
+        5,
+        5,
+        5
+      ],
+      "terminal_distinct_answers": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "A",
+          "D"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "generation_forward_tokens": 2898,
+      "evaluation_forward_tokens": 0,
+      "generation_and_evaluation_seconds": 104.2770805186592
+    },
+    "gen_0.7_self_eval": {
+      "predictions": [
+        "A",
+        "B",
+        "D",
+        "A"
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "total_correct": 1,
+      "oracle": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "total_oracle": 1,
+      "terminal_candidates": [
+        4,
+        5,
+        5,
+        5
+      ],
+      "terminal_distinct_answers": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "D"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "generation_forward_tokens": 2901,
+      "evaluation_forward_tokens": 5760,
+      "generation_and_evaluation_seconds": 316.8793452363461
+    },
+    "gen_1.0_step_logprob": {
+      "predictions": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "total_correct": 0,
+      "oracle": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "total_oracle": 1,
+      "terminal_candidates": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "terminal_distinct_answers": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "A",
+          "D"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "generation_forward_tokens": 2985,
+      "evaluation_forward_tokens": 0,
+      "generation_and_evaluation_seconds": 106.69434028000069
+    },
+    "gen_1.0_self_eval": {
+      "predictions": [
+        "A",
+        "B",
+        "D",
+        "A"
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "total_correct": 1,
+      "oracle": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "total_oracle": 1,
+      "terminal_candidates": [
+        5,
+        5,
+        5,
+        6
+      ],
+      "terminal_distinct_answers": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "A",
+          "D"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "generation_forward_tokens": 3089,
+      "evaluation_forward_tokens": 6192,
+      "generation_and_evaluation_seconds": 337.14577110699975
+    },
+    "gen_0.7_prm_0_step_logprob": {
+      "predictions": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "total_correct": 0,
+      "oracle": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "total_oracle": 1
+    },
+    "gen_0.7_prm_0_self_eval": {
+      "predictions": [
+        "A",
+        "B",
+        "D",
+        "A"
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "total_correct": 1,
+      "oracle": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "total_oracle": 1
+    },
+    "gen_1.0_prm_0_step_logprob": {
+      "predictions": [
+        "A",
+        "B",
+        "D",
+        "A"
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "total_correct": 1,
+      "oracle": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "total_oracle": 1
+    },
+    "gen_1.0_prm_0_self_eval": {
+      "predictions": [
+        "A",
+        "B",
+        "D",
+        "A"
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "total_correct": 1,
+      "oracle": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "total_oracle": 1
+    },
+    "gen_1.0_prm_0.7_step_logprob": {
+      "predictions": [
+        "A",
+        "B",
+        "A",
+        "A"
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "total_correct": 0,
+      "oracle": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "total_oracle": 1
+    },
+    "gen_1.0_prm_0.7_self_eval": {
+      "predictions": [
+        "A",
+        "B",
+        "D",
+        "A"
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "total_correct": 1,
+      "oracle": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "total_oracle": 1
+    },
+    "prm-control_cost": {
+      "unique_steps": 114,
+      "analysis_tokens": 42774,
+      "analysis_truncated": 45,
+      "inference_seconds": 77.48625832499965
+    },
+    "prm-raised_cost": {
+      "unique_steps": 114,
+      "analysis_tokens": 43351,
+      "analysis_truncated": 40,
+      "inference_seconds": 80.05420585499724
+    }
+  },
+  "details": [
+    {
+      "index": 0,
+      "answer": "D",
+      "initial_unique_old": 3,
+      "initial_unique_new": 3,
+      "initial_token_sequences_changed": false,
+      "original_prompt_sha256": "d965103d366580b438492050485d91aa8b57e95c31aeb50cd56e1803cb2a166f"
+    },
+    {
+      "index": 1,
+      "answer": "C",
+      "initial_unique_old": 7,
+      "initial_unique_new": 9,
+      "initial_token_sequences_changed": true,
+      "original_prompt_sha256": "b87bdb0d4f79d4b3a99613c890edc4b7bb2d5357c11f916fbbd2212efdae392c"
+    },
+    {
+      "index": 2,
+      "answer": "D",
+      "initial_unique_old": 4,
+      "initial_unique_new": 8,
+      "initial_token_sequences_changed": true,
+      "original_prompt_sha256": "588d991f85a3db7db5be699852e9535931a17481a6200fe7a66b7353018aa300"
+    },
+    {
+      "index": 3,
+      "answer": "C",
+      "initial_unique_old": 6,
+      "initial_unique_new": 9,
+      "initial_token_sequences_changed": true,
+      "original_prompt_sha256": "3cb167d98ff6649de12dfa86cafae8ae15f2884fc5de9c821e0c6a5fa4a125f4"
+    }
+  ]
+}

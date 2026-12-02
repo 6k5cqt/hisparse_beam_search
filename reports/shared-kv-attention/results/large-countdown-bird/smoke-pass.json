@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "comparisons": [
+    {
+      "benchmark": "countdown",
+      "variant": "a",
+      "same_winner": true,
+      "same_candidates": true,
+      "max_candidate_score_error": 0.0,
+      "same_prefill_logits": true,
+      "first_decode_difference": null
+    },
+    {
+      "benchmark": "countdown",
+      "variant": "b",
+      "same_winner": true,
+      "same_candidates": true,
+      "max_candidate_score_error": 0.0,
+      "same_prefill_logits": true,
+      "first_decode_difference": null
+    },
+    {
+      "benchmark": "countdown",
+      "variant": "c",
+      "same_winner": true,
+      "same_candidates": true,
+      "max_candidate_score_error": 0.0,
+      "same_prefill_logits": true,
+      "first_decode_difference": null
+    },
+    {
+      "benchmark": "bird",
+      "variant": "a",
+      "same_winner": true,
+      "same_candidates": true,
+      "max_candidate_score_error": 0.0,
+      "same_prefill_logits": true,
+      "first_decode_difference": null
+    },
+    {
+      "benchmark": "bird",
+      "variant": "b",
+      "same_winner": true,
+      "same_candidates": true,
+      "max_candidate_score_error": 0.0,
+      "same_prefill_logits": true,
+      "first_decode_difference": null
+    },
+    {
+      "benchmark": "bird",
+      "variant": "c",
+      "same_winner": true,
+      "same_candidates": true,
+      "max_candidate_score_error": 0.0,
+      "same_prefill_logits": true,
+      "first_decode_difference": null
+    }
+  ],
+  "source_sha256": {
+    "src/large_eval.py": "cf15801c4a465d5cdf2b3d4b1c7c70ea90fd702837bd2349d38909424145311a",
+    "src/large_eval_data.py": "78a3c1a67d49535f1940f7193d855ac2ba95a44609943dbe6eb9e077a027d77d",
+    "src/large_eval_worker.py": "2c1b78aaad38eda64fef3278dc34c78f5f1695103a9eaf68edbedbe127e05aea",
+    "src/quest_offload.py": "8dc707b5c1de994b41c4909dd727bf875a07afea6af5950a19b91249cc053f08",
+    "src/beam_candidates.py": "0745666a0c7d49664266af7c4e3f60024be2bd596e0f6264eed6eef6e2c58ba8",
+    "src/check_hisparse_pages.py": "d1115b6ec07e4fb0409392e1b8f6ef6b6e19a3b67e45747d2e4036f00ce1ba3d",
+    "src/quest_scores.py": "221ebaec2e873939e58dadfb39ebf2c3e8b2cea37858a13b1015745f0ff8efd9",
+    "src/background_bird.py": "7ed0fb32ce2b3a0b3c2977003366c6503b837697add8b92e08a5962e6a8cad35",
+    "src/countdown_verifier.py": "cbbc2152ec886237eb1fcab0bd725e2e5a23b8b4cc1f489e6a0c0658b3441116"
+  },
+  "criterion": "Exact candidate tokens/EOS, prefill/attention/logits/page hashes, scores; three reference A repeats; clean latency candidate parity"
+}

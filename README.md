@@ -8,6 +8,14 @@ Qwen3-4B BF16의 Quest + HiSparse 환경에서 beam 폭별 품질, GPU KV 메모
 - [Shared prefix A/B](reports/08-shared-prefix-ab.md) — beam 5에서 출력 일치와 GPU KV·CPU→GPU 전송 비교
 - [BIRD-SQL 집계](runs/background-bird/summary.json) · [REPOCOD 집계](runs/background-repocod/summary.json)
 
+## 전체 A~E 연구 보고서
+
+[Background · Method · Evaluation 통합 보고서](reports/shared-kv-attention/README.md)
+
+Shared buffer와 커널 최적화를 설명하는 Method 그림 6개와 평가 그림을 포함합니다. Countdown 1,024문항·BIRD dev 1,534문항의 전체 A~E 비교, 메모리·전송량·출력 일치, 반복 지연과 95% 신뢰구간을 정리했습니다.
+
+![A~E 저장 구조와 attention 경로](reports/shared-kv-attention/assets/research-report/figures/method-overview.png)
+
 ## 저장소 구성
 
 `src/`에는 실험 실행기·채점기·집계 코드, `configs/`에는 고정 실험 조건, `reports/`에는 해석과 재현 명령이 있습니다. `runs/`에서 집계, 그래프, 선택 문항 ID와 입력 해시, 버전 기록을 볼 수 있습니다. 문항의 원문·정답, 모델 출력·스텝별 trace, 모델 가중치와 DB는 보고서의 절차로 작업 루트에 준비하거나 생성합니다.
