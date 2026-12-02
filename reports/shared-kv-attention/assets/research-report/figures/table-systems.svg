@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="556.968pt" height="355.119275pt" viewBox="0 0 556.968 355.119275" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-02T03:19:47.428613</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.7, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 355.119275 
+L 556.968 355.119275 
+L 556.968 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="LineCollection_1">
+    <path d="M 7.2 31.323765 
+L 549.768 31.323765 
+" clip-path="url(#p0770c7230f)" style="fill: none; stroke: #000000; stroke-width: 1.2"/>
+   </g>
+   <g id="LineCollection_2">
+    <path d="M 7.2 56.252545 
+L 549.768 56.252545 
+" clip-path="url(#p0770c7230f)" style="fill: none; stroke: #000000; stroke-width: 0.7"/>
+   </g>
+   <g id="LineCollection_3">
+    <path d="M 7.2 183.389325 
+L 549.768 183.389325 
+" clip-path="url(#p0770c7230f)" style="fill: none; stroke: #a6a6a6; stroke-width: 0.35"/>
+   </g>
+   <g id="LineCollection_4">
+    <path d="M 7.2 308.033226 
+L 549.768 308.033226 
+" clip-path="url(#p0770c7230f)" style="fill: none; stroke: #000000; stroke-width: 1.2"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'STIXGeneral'; text-anchor: start" x="7.2" y="16.182187" transform="rotate(-0 7.2 16.182187)">KV storage and host-to-device transfer</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'STIXGeneral'; text-anchor: start" x="10.468482" y="45.619267" transform="rotate(-0 10.468482 45.619267)">Dataset</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'STIXGeneral'; text-anchor: start" x="95.449012" y="45.619267" transform="rotate(-0 95.449012 45.619267)">Method</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'STIXGeneral'" transform="translate(160.818651 40.436298)">KV peak</text>
+    <text style="font-size: 10px; font-family: 'STIXGeneral'" transform="translate(160.818651 50.802236)">(GiB)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'STIXGeneral'" transform="translate(232.725253 40.436298)">Effective KV</text>
+    <text style="font-size: 10px; font-family: 'STIXGeneral'" transform="translate(232.725253 50.802236)">peak (GiB)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'STIXGeneral'" transform="translate(337.316675 40.436298)">Total KV H2D</text>
+    <text style="font-size: 10px; font-family: 'STIXGeneral'" transform="translate(337.316675 50.802236)">(GiB)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'STIXGeneral'" transform="translate(441.908096 40.436298)">H2D reduction</text>
+    <text style="font-size: 10px; font-family: 'STIXGeneral'" transform="translate(441.908096 50.802236)">vs A (%)</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="10.468482" y="73.77247" transform="rotate(-0 10.468482 73.77247)">COUNTDOWN</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="95.449012" y="73.77247" transform="rotate(-0 95.449012 73.77247)">A</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="160.818651" y="73.77247" transform="rotate(-0 160.818651 73.77247)">2.7812</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="232.725253" y="73.77247" transform="rotate(-0 232.725253 73.77247)">2.2780</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="337.316675" y="73.77247" transform="rotate(-0 337.316675 73.77247)">2435.915</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="441.908096" y="73.77247" transform="rotate(-0 441.908096 73.77247)">0.00</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="10.468482" y="98.70125" transform="rotate(-0 10.468482 98.70125)">COUNTDOWN</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="95.449012" y="98.70125" transform="rotate(-0 95.449012 98.70125)">B</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="160.818651" y="98.70125" transform="rotate(-0 160.818651 98.70125)">1.1376</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="232.725253" y="98.70125" transform="rotate(-0 232.725253 98.70125)">0.5596</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="337.316675" y="98.70125" transform="rotate(-0 337.316675 98.70125)">557.951</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="441.908096" y="98.70125" transform="rotate(-0 441.908096 98.70125)">77.09</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="10.468482" y="123.63003" transform="rotate(-0 10.468482 123.63003)">COUNTDOWN</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="95.449012" y="123.63003" transform="rotate(-0 95.449012 123.63003)">C</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="160.818651" y="123.63003" transform="rotate(-0 160.818651 123.63003)">1.1376</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="232.725253" y="123.63003" transform="rotate(-0 232.725253 123.63003)">0.5595</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="337.316675" y="123.63003" transform="rotate(-0 337.316675 123.63003)">557.951</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="441.908096" y="123.63003" transform="rotate(-0 441.908096 123.63003)">77.09</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="10.468482" y="148.558811" transform="rotate(-0 10.468482 148.558811)">COUNTDOWN</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="95.449012" y="148.558811" transform="rotate(-0 95.449012 148.558811)">D</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="160.818651" y="148.558811" transform="rotate(-0 160.818651 148.558811)">1.1376</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="232.725253" y="148.558811" transform="rotate(-0 232.725253 148.558811)">0.5602</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="337.316675" y="148.558811" transform="rotate(-0 337.316675 148.558811)">558.407</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="441.908096" y="148.558811" transform="rotate(-0 441.908096 148.558811)">77.08</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="10.468482" y="173.487591" transform="rotate(-0 10.468482 173.487591)">COUNTDOWN</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="95.449012" y="173.487591" transform="rotate(-0 95.449012 173.487591)">E</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="160.818651" y="173.487591" transform="rotate(-0 160.818651 173.487591)">1.1376</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="232.725253" y="173.487591" transform="rotate(-0 232.725253 173.487591)">0.5599</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="337.316675" y="173.487591" transform="rotate(-0 337.316675 173.487591)">558.146</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="441.908096" y="173.487591" transform="rotate(-0 441.908096 173.487591)">77.09</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="10.468482" y="198.416371" transform="rotate(-0 10.468482 198.416371)">BIRD</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="95.449012" y="198.416371" transform="rotate(-0 95.449012 198.416371)">A</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="160.818651" y="198.416371" transform="rotate(-0 160.818651 198.416371)">2.8011</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="232.725253" y="198.416371" transform="rotate(-0 232.725253 198.416371)">2.4736</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="337.316675" y="198.416371" transform="rotate(-0 337.316675 198.416371)">4225.639</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="441.908096" y="198.416371" transform="rotate(-0 441.908096 198.416371)">0.00</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="10.468482" y="223.345151" transform="rotate(-0 10.468482 223.345151)">BIRD</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="95.449012" y="223.345151" transform="rotate(-0 95.449012 223.345151)">B</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="160.818651" y="223.345151" transform="rotate(-0 160.818651 223.345151)">1.1571</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="232.725253" y="223.345151" transform="rotate(-0 232.725253 223.345151)">0.6045</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="337.316675" y="223.345151" transform="rotate(-0 337.316675 223.345151)">881.303</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="441.908096" y="223.345151" transform="rotate(-0 441.908096 223.345151)">79.14</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="10.468482" y="248.273932" transform="rotate(-0 10.468482 248.273932)">BIRD</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="95.449012" y="248.273932" transform="rotate(-0 95.449012 248.273932)">C</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="160.818651" y="248.273932" transform="rotate(-0 160.818651 248.273932)">1.1548</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="232.725253" y="248.273932" transform="rotate(-0 232.725253 248.273932)">0.6011</text>
+   </g>
+   <g id="text_54">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="337.316675" y="248.273932" transform="rotate(-0 337.316675 248.273932)">881.303</text>
+   </g>
+   <g id="text_55">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="441.908096" y="248.273932" transform="rotate(-0 441.908096 248.273932)">79.14</text>
+   </g>
+   <g id="text_56">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="10.468482" y="273.202712" transform="rotate(-0 10.468482 273.202712)">BIRD</text>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="95.449012" y="273.202712" transform="rotate(-0 95.449012 273.202712)">D</text>
+   </g>
+   <g id="text_58">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="160.818651" y="273.202712" transform="rotate(-0 160.818651 273.202712)">1.1548</text>
+   </g>
+   <g id="text_59">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="232.725253" y="273.202712" transform="rotate(-0 232.725253 273.202712)">0.6009</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="337.316675" y="273.202712" transform="rotate(-0 337.316675 273.202712)">880.823</text>
+   </g>
+   <g id="text_61">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="441.908096" y="273.202712" transform="rotate(-0 441.908096 273.202712)">79.16</text>
+   </g>
+   <g id="text_62">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="10.468482" y="298.131492" transform="rotate(-0 10.468482 298.131492)">BIRD</text>
+   </g>
+   <g id="text_63">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="95.449012" y="298.131492" transform="rotate(-0 95.449012 298.131492)">E</text>
+   </g>
+   <g id="text_64">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="160.818651" y="298.131492" transform="rotate(-0 160.818651 298.131492)">1.1543</text>
+   </g>
+   <g id="text_65">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="232.725253" y="298.131492" transform="rotate(-0 232.725253 298.131492)">0.6012</text>
+   </g>
+   <g id="text_66">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="337.316675" y="298.131492" transform="rotate(-0 337.316675 298.131492)">881.453</text>
+   </g>
+   <g id="text_67">
+    <text style="font-size: 11px; font-family: 'STIXGeneral'; text-anchor: start" x="441.908096" y="298.131492" transform="rotate(-0 441.908096 298.131492)">79.14</text>
+   </g>
+   <g id="text_68">
+    <text style="font-size: 9px; font-family: 'STIXGeneral'; text-anchor: start" x="7.2" y="330.383652" transform="rotate(-0 7.2 330.383652)">KV peak is the median buffer-plus-generation peak; H2D is summed over full decode evaluation.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0770c7230f">
+   <rect x="7.2" y="8.887863" width="542.568" height="339.031412"/>
+  </clipPath>
+ </defs>
+</svg>

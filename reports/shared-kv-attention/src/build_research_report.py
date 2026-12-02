@@ -320,7 +320,8 @@ source configs/env.sh
             k=sum(r['correct']=='True' for r in rows)
             sensitivity+=f'| {name.upper()} | {variant.upper()} | {k} / {len(rows)} | {percent(k,len(rows)):.2f}% |\n'
     text=text.replace('### KV 저장과 CPU→GPU 전송',sensitivity+'\n### KV 저장과 CPU→GPU 전송')
-    OUT.write_text(text)
+    from render_evaluation_tables import publish_tables
+    OUT.write_text(publish_tables(text))
     index=Path('reports/README.md');content=index.read_text()
     if OUT.name not in content:
         content=content.replace('\n## 다음 실험','\n| [17. Shared KV·Attention 통합 연구 보고서](17-shared-kv-attention-research.md) | Background → Method → Evaluation | A~E 전체 평가와 shared buffer·커널 구조 그림 6개를 연결한 통합 보고서 | [구조 그림](../runs/research-report/figures/) · [전체 원본](../runs/large-countdown-bird-de/) |\n\n## 다음 실험')
