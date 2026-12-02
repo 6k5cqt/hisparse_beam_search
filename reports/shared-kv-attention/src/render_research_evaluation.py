@@ -52,7 +52,33 @@ def interval(ax, y, value, bounds, color, marker='o'):
                 fmt=marker, color=color, ms=5, capsize=2.5, elinewidth=1)
 
 
+def render_background():
+    import render_large_eval
+    from research_figure_style import apply, COLORS as method_colors, INK
+    original_save = render_large_eval.save
+
+    def save_background(figure, name):
+        if name == 'quality-memory':
+            for axis in figure.axes:
+                axis.set_title(axis.get_title(), fontweight='bold', color=INK)
+                axis.grid(False)
+                if axis.get_legend() is not None:
+                    axis.get_legend().set_frame_on(False)
+            original_save(figure, name)
+        else:
+            plt.close(figure)
+
+    apply()
+    render_large_eval.COLORS = dict(zip('abc', method_colors))
+    render_large_eval.save = save_background
+    try:
+        render_large_eval.main()
+    finally:
+        render_large_eval.save = original_save
+
+
 def main():
+    render_background()
     paper_style()
     s = json.loads((ROOT / 'summary.json').read_text())
     assert s['complete']
