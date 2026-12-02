@@ -3,16 +3,18 @@ from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from research_figure_style import apply, panels
+from matplotlib.colors import to_rgba
 from matplotlib.patches import FancyBboxPatch,FancyArrowPatch,Rectangle
 
 OUT=Path('runs/research-report/figures')
-INK='#17243b';BLUE='#2563eb';GREEN='#059669';ORANGE='#ea580c';PURPLE='#9333ea';GRAY='#64748b'
+INK='#192126';BLUE='#427aa3';GREEN='#27846d';ORANGE='#c4773b';PURPLE='#80629f';GRAY='#657482'
 
 def canvas(width=12,height=6):
     fig,ax=plt.subplots(figsize=(width,height));ax.set(xlim=(0,12),ylim=(0,6));ax.axis('off');return fig,ax
 
 def box(ax,x,y,w,h,text,color=BLUE,size=11,fill=None):
-    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.04,rounding_size=0.10',linewidth=1.3,edgecolor=color,facecolor=fill or '#f8fafc'))
+    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.04,rounding_size=0.10',linewidth=1.6,edgecolor=INK,facecolor=fill or to_rgba(color,.15)))
     ax.text(x+w/2,y+h/2,text,ha='center',va='center',fontsize=size,color=INK,linespacing=1.4)
 
 def arrow(ax,x,y,xx,yy,text=None,color=GRAY):
@@ -23,26 +25,25 @@ def title(ax,text):ax.text(.1,5.8,text,fontsize=17,weight='bold',color=INK)
 def note(ax,text):ax.text(.15,.12,text,fontsize=10,color=GRAY,va='bottom')
 def save(fig,name):
     OUT.mkdir(parents=True,exist_ok=True)
-    fig.tight_layout(pad=.8)
+    panels(fig)
+    fig.tight_layout(pad=1.5)
     for ext in ('png','pdf','svg'):fig.savefig(OUT/f'{name}.{ext}',dpi=240,bbox_inches='tight')
     plt.close(fig)
 
 def overview():
-    from matplotlib import font_manager
-    font_manager.fontManager.addfont('.cache/matplotlib/NotoSansCJK-Regular.ttc')
-    with plt.rc_context({'font.family': 'Noto Sans CJK JP'}):
-        fig, axes = plt.subplots(1, 3, figsize=(16, 7.2))
+    with plt.rc_context({'font.family': 'DejaVu Sans'}):
+        fig, axes = plt.subplots(1, 3, figsize=(18, 7.8))
         for stage, ax in enumerate(axes):
             ax.set(xlim=(-.4, 6), ylim=(-1, 8))
             ax.axis('off')
-            ax.text(-.2, 7.6, ['A  Baseline', 'B  입력 KV 공유', 'C  생성 KV까지 공유'][stage],
+            ax.text(-.2, 7.6, ['A  Baseline', 'B  Shared Input KV', 'C  Shared Generated KV'][stage],
                     fontsize=20, weight='bold', color=INK)
-            ax.text(-.2, 7.1, ['입력과 생성 이력을 beam별 저장',
-                              '입력은 공유 · 생성 이력은 beam별 저장',
-                              '입력과 공통 완성 페이지를 공유'][stage], fontsize=11, color=INK)
-            ax.text(-.2, 6.5, '동일한 생존 경로', fontsize=11, color=GRAY)
+            ax.text(-.2, 7.1, ['Per-beam input and generated KV',
+                              'Shared input KV; per-beam generated KV',
+                              'Share completed pages on the common path'][stage], fontsize=10, color=INK)
+            ax.text(-.2, 6.5, 'Same active beam paths', fontsize=11, color=GRAY)
             # All panels show the same logical history.
-            box(ax, -.1, 5.35, 1.55, .6, '입력 prefix', BLUE, 11, '#d9ebff')
+            box(ax, -.1, 5.35, 1.55, .6, 'Input prefix', BLUE, 11, '#d9ebff')
             ax.plot([1.5, 2.15, 3.25], [5.65, 5.65, 5.65], color=INK, linewidth=2)
             for x in (2.15, 3.25):
                 ax.plot(x,5.65,'o',ms=10,mfc='white',mec=INK)
@@ -52,24 +53,24 @@ def overview():
                 ax.plot([3.25,4.65],[5.65,y],color=INK,linewidth=1.5)
                 ax.plot(4.65,y,'o',ms=10,mfc='white',mec=INK)
                 ax.text(4.9,y,f'beam {lane+1}',va='center',fontsize=10)
-            ax.text(2.7,4.55,'공통 생성 경로',ha='center',fontsize=11,color=GREEN)
-            ax.text(-.2,3.9,'GPU의 실제 KV 페이지 배치',fontsize=12,weight='bold',color=INK)
-            for x,label in ((.7,'입력 페이지'),(2.6,'공통 완성 페이지'),(4.6,'작성 중 페이지')):
-                ax.text(x,3.45,label,ha='center',fontsize=10,color=INK)
+            ax.text(2.7,4.55,'Common generated path',ha='center',fontsize=11,color=GREEN)
+            ax.text(-.2,3.9,'Physical GPU KV Pages',fontsize=12,weight='bold',color=INK)
+            for x,label in ((.7,'Input page'),(2.6,'Common full page'),(4.6,'Tail page')):
+                ax.text(x,3.45,label,ha='center',fontsize=9,color=INK)
             for lane,y in enumerate((2.55,1.65,.75)):
                 py=1.65 if stage>=1 else y
                 gy=1.65 if stage>=2 else y
                 ax.plot([1.42,1.87],[py,gy],color=GRAY,zorder=0)
                 ax.plot([3.33,3.87],[gy,y],color=GRAY,zorder=0)
                 box(ax,3.9,y-.26,1.4,.52,f'beam {lane+1}',ORANGE,10,'#ffe2bd')
-            for x,shared,color,label in ((0,stage>=1,BLUE,'입력'),(1.9,stage>=2,GREEN,'생성 이력')):
+            for x,shared,color,label in ((0,stage>=1,BLUE,'Input KV'),(1.9,stage>=2,GREEN,'Generated KV')):
                 for y in ([1.65] if shared else (2.55,1.65,.75)):
-                    box(ax,x,y-.26,1.4,.52,'공유 저장' if shared else label,color,10,
+                    box(ax,x,y-.26,1.4,.52,'Shared' if shared else label,color,10,
                         '#d9ebff' if x==0 else '#c5efdf')
-            ax.text(-.2,-.1,['입력 3개 + 공통 이력 3개 + 작성 중 3개',
-                             '입력 1개 + 공통 이력 3개 + 작성 중 3개',
-                             '입력 1개 + 공통 이력 1개 + 작성 중 3개'][stage],fontsize=11,color=INK)
-        fig.text(.5,.025,'세 beam 모두 같은 입력 페이지를 선택한 예시 · 생성 페이지는 16토큰이 완성된 경우에 공유',ha='center',fontsize=12,color=GRAY)
+            ax.text(-.2,-.1,['Input: 3   |   Common: 3   |   Tail: 3',
+                             'Input: 1   |   Common: 3   |   Tail: 3',
+                             'Input: 1   |   Common: 1   |   Tail: 3'][stage],fontsize=11,color=INK)
+        fig.text(.5,-.015,'Three beams select the same input page. Only completed 16-token generated pages can be shared.',ha='center',fontsize=12,color=GRAY)
         save(fig,'method-overview')
 
 def shared_buffer():
@@ -89,19 +90,46 @@ def shared_buffer():
     save(fig,'method-shared-buffer')
 
 def generated_sharing():
-    fig, ax = plt.subplots(figsize=(10, 6.8))
-    ax.imshow(plt.imread('assets/shared-buffer-extension.png'))
-    ax.axis('off')
+    fig, axes = plt.subplots(2, 1, figsize=(12, 7))
+    for state, ax in enumerate(axes):
+        ax.set(xlim=(0,12), ylim=(0,4))
+        ax.axis('off')
+        ax.text(.25,3.4, ['First split survives', 'One path survives, then forks again'][state],
+                fontsize=18,weight='bold',color=INK)
+        box(ax,.5,1.1,3.6,1.3,'Input prefix\nShared GPU Buffer',BLUE,15,'#d9ebff')
+        ax.plot([4.15,4.7],[1.75,1.75],color=INK,lw=2)
+        if state==0:
+            paths=[(4.7,1.75,7,2.6),(4.7,1.75,7,.9)]
+            for x,y,xx,yy in paths:
+                ax.plot([x,xx],[y,yy],color=INK,lw=2)
+                ax.plot(xx,yy,'o',ms=13,mfc='white',mec=INK,mew=2)
+                for delta in (-.3,.3):
+                    ax.plot([xx,9.7],[yy,yy+delta],color=INK,lw=2)
+                    ax.plot(9.7,yy+delta,'o',ms=13,mfc='white',mec=INK,mew=2)
+            ax.text(5.2,.15,'Shared region ends at the input prefix.',fontsize=11,color=INK)
+        else:
+            ax.plot([4.7,7.7],[1.75,1.75],lw=24,color='#b8e9d8',solid_capstyle='round',zorder=0)
+            ax.plot([4.7,7.7],[1.75,1.75],lw=2,color=INK)
+            for x in (4.7,5.7,6.7,7.7):
+                ax.plot(x,1.75,'o',ms=13,mfc='white',mec=INK,mew=2)
+            ax.plot([4.7,5.7],[1.75,2.8],'--',color=GRAY,lw=1.5)
+            ax.text(5.7,2.75,'×',fontsize=24,color=GRAY)
+            for y in (.9,1.75,2.6):
+                ax.plot([7.7,10],[1.75,y],color=INK,lw=2)
+                ax.plot(10,y,'o',ms=13,mfc='white',mec=INK,mew=2)
+            ax.text(4.5,.45,'Shared buffer extension',fontsize=13,weight='bold',color=GREEN)
+            ax.text(4.5,.08,'Promote only completed pages; keep tail pages private.',fontsize=10,color=INK)
+        ax.plot(4.7,1.75,'o',ms=13,mfc='white',mec=INK,mew=2)
     save(fig,'method-generated-sharing')
 
 def attention():
-    fig, axes = plt.subplots(1, 3, figsize=(13, 4.1))
-    names = ['C   Gather into SDPA input', 'D   Direct page access', 'E   Grouped query tile']
+    fig, axes = plt.subplots(1, 3, figsize=(17, 5.3))
+    names = ['C — Gathered K/V Input', 'D — Direct Read from\nShared GPU Buffer', 'E — Grouped Attention for\nK/V Tile Reuse']
     labels = [('gather P', 'gather R'), ('read P','read R'), ('P','R')]
     for stage, ax in enumerate(axes):
         ax.set(xlim=(-.9, 2.5), ylim=(-1, 3.45))
         ax.axis('off')
-        ax.text(-.8,3.16,names[stage],fontsize=14,weight='bold',color=INK)
+        ax.text(-.8,3.05,names[stage],fontsize=13,weight='bold',color=INK)
         for col, label in enumerate(labels[stage]):
             ax.text(col+.47,2.62,label,ha='center',fontsize=11,color=INK)
         for row, mask in enumerate([(1,0),(1,1),(1,0)]):
@@ -115,7 +143,8 @@ def attention():
         if stage==2:
             ax.add_patch(Rectangle((-.04,.26),2.02,2.1,fill=False,edgecolor=PURPLE,linewidth=2))
         ax.text(-.8,-.65,['P appears in three query inputs','One program per query / chunk','One program reuses P across rows'][stage],fontsize=10,color=INK)
-    fig.suptitle('Selected prefix pages for three queries on one KV head',fontsize=15)
+    fig.suptitle('Attention over Shared GPU Pages',fontsize=17,weight='bold')
+    fig.text(.5,-.015,'P and R: input KV pages   •   q1–q3: queries sharing one KV head   •   Outline: one GPU program',ha='center',fontsize=11)
     save(fig,'method-attention-kernel')
 
 def softmax():
@@ -145,7 +174,7 @@ def workspace():
     save(fig,'method-workspace')
 
 def main():
-    plt.rcParams.update({'font.family':'DejaVu Sans','pdf.fonttype':42,'svg.fonttype':'none'})
+    apply()
     for draw in (overview,shared_buffer,generated_sharing,attention,softmax,workspace):draw()
 
 if __name__=='__main__':main()

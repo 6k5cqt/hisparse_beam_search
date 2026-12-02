@@ -104,9 +104,9 @@ A는 각 beam의 hot buffer에 같은 입력 KV가 들어갈 수 있다. B에서
 
 공통 경로 안에서도 아직 완성되지 않은 페이지와 현재 생성 중인 tail은 private로 유지한다. 공통 경로 밖의 branch도 beam별 이력으로 유지한다. 현재 구현은 **모든 활성 beam에 공통인 경로**를 대상으로 한다.
 
-![그림 4. PROJECT_OVERVIEW.md의 원래 설계 그림. 위에서는 첫 분기의 여러 갈래가 살아 있어 입력까지만 공유한다. 아래에서는 × 표시한 가지가 탈락해 연두색 구간이 모든 생존 beam의 공통 이력이 된다. C는 이 구간에서 완성된 16토큰 페이지를 공유한다.](assets/research-report/figures/method-generated-sharing.png)
+![그림 4. PROJECT_OVERVIEW.md의 분기 예시를 공통 양식으로 다시 그렸다. 위에서는 첫 분기의 여러 갈래가 살아 있어 입력까지만 공유한다. 아래에서는 × 표시한 가지가 탈락해 연두색 구간이 모든 생존 beam의 공통 이력이 된다. C는 이 구간에서 완성된 16토큰 페이지를 공유한다.](assets/research-report/figures/method-generated-sharing.png)
 
-그림 4. PROJECT_OVERVIEW.md의 원래 설계 그림. 위에서는 첫 분기의 여러 갈래가 살아 있어 입력까지만 공유한다. 아래에서는 × 표시한 가지가 탈락해 연두색 구간이 모든 생존 beam의 공통 이력이 된다. C는 이 구간에서 완성된 16토큰 페이지를 공유한다.
+그림 4. PROJECT_OVERVIEW.md의 분기 예시를 공통 양식으로 다시 그렸다. 위에서는 첫 분기의 여러 갈래가 살아 있어 입력까지만 공유한다. 아래에서는 × 표시한 가지가 탈락해 연두색 구간이 모든 생존 beam의 공통 이력이 된다. C는 이 구간에서 완성된 16토큰 페이지를 공유한다.
 
 Qwen3-4B는 36레이어, KV head 8개, head dimension 128을 사용한다. BF16 K와 V를 합친 16토큰 페이지 하나는 전체 레이어에서 2.25 MiB다. Beam 5에서 동일 페이지의 GPU 사본 수를 5개에서 1개로 줄이면 9 MiB를 절약한다. 공유가 생기는 시점과 전체 실행의 피크 시점은 다를 수 있으므로, 같은 스텝의 절감량과 문항별 피크 절감량을 각각 기록한다.
 
@@ -114,13 +114,13 @@ Qwen3-4B는 36레이어, KV head 8개, head dimension 128을 사용한다. BF16 
 
 C에서는 동일 입력 페이지가 GPU에 공유 저장되어도 attention 입력을 만들 때 세 query가 각각 P를 모은다. D는 이 복사를 없애고, E는 한 프로그램에서 읽은 타일을 여러 query 계산에 쓴다. 그림 5는 같은 페이지 선택을 세 구현에서 추적한다.
 
-#### D — 중간 prefix K/V 텐서를 제거한 직접 페이지 attention
+#### D — Direct Read from Shared GPU Buffer
 
 B/C의 attention 호출은 beam들을 이미 배치로 묶고 있다. 다만 attention 직전에 각 query가 고른 K/V를 모아 `[beam, query head, selected token, head dimension]` 모양의 입력 텐서를 만든다. 같은 물리 페이지를 여러 query가 고르면 이 중간 텐서에 같은 K/V가 반복해서 들어갈 수 있다.
 
 D는 HiSparse가 만든 논리→물리 주소표를 Triton attention 커널에 넘긴다. 커널은 query의 선택 마스크를 보고 공유 hot buffer에서 필요한 prefix K/V 타일을 직접 읽는다. Prefix를 32페이지 단위로 나누고 각 chunk에서 online softmax의 출력과 정규화 정보를 계산한다. 중간 prefix K/V staging 텐서를 제거하고, query별 계산 타일을 유지한다.
 
-#### E — 같은 KV head의 query들을 묶어 타일 읽기 재사용
+#### E — Grouped Attention for K/V Tile Reuse
 
 GQA에서는 여러 query head가 하나의 KV head를 참조한다. E는 여기에 beam 축을 더해 같은 KV head에 속한 `beam × GQA query head`를 한 query 타일로 묶는다. 한 GPU 프로그램이 prefix K/V 타일을 읽고, 여러 query와의 점수 및 가중합 계산에 재사용한다. 점수 계산은 `Q_group × K_tileᵀ` 형태의 행렬 연산을 사용한다.
 
@@ -349,7 +349,7 @@ source configs/env.sh
 
 전체 D/E 원본（`runs/large-countdown-bird-de/full`） · 새 A~E 지연 원본（`runs/large-countdown-bird-de/timing`） · [사전 검증](results/large-countdown-bird-de/smoke-pass.json) · [완료 기록](results/large-countdown-bird-de/pipeline-exit.json)
 
-[Method 그림 생성 코드](src/render_research_method.py) · [보고서 생성 코드](src/build_research_report.py)
+[공통 그림 스타일](src/research_figure_style.py) · [평가 그림 생성 코드](src/render_research_evaluation.py) · [Method 그림 생성 코드](src/render_research_method.py) · [보고서 생성 코드](src/build_research_report.py)
 
 [Method 그림 PNG·PDF·편집 가능한 SVG](assets/research-report/figures) · [평가 그림 PNG·PDF·SVG](assets/large-countdown-bird-de/figures) · [실험 보고서 색인](reports/README.md)
 
