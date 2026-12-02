@@ -1,6 +1,6 @@
 # Beam Search의 공유 KV 버퍼와 Attention 최적화
 
-Qwen3-4B·Quest·HiSparse에서 A~E를 비교한 연구 보고서
+**A가 이 연구의 baseline이다.** A는 Qwen3-4B에서 vLLM·Quest·HiSparse로 beam search를 실행하며, 각 beam이 GPU hot buffer를 따로 갖는다. B·C는 KV를 저장하는 방식을, D·E는 C의 공유 페이지로 attention을 계산하는 방식을 바꾼다.
 
 평가 완료 2026-12-01 19:49 KST
 
@@ -55,7 +55,16 @@ HiSparse는 CPU KV 원본과 GPU hot cache 사이의 residency·miss 처리를 �
 
 ## Method
 
-### A~E가 단계별로 바꾸는 부분
+### 1. Shared buffer 최적화 · A, B, C
+
+#### A · Baseline에서 같은 페이지가 세 벌이 되는 이유
+
+그림 2는 프로젝트 계획도의 아래쪽 사례를 한 시점에서 멈춘 것이다. 살아남은 세 beam은 입력 페이지 P를 모두 선택했고, 첫 분기 뒤 같은 16토큰 생성 페이지 G를 완성한 다음 서로 다른 tail T1~T3로 갈라졌다. A에서는 P와 G가 각각 세 벌이다. B는 P의 사본 두 벌을, C는 추가로 G의 사본 두 벌을 줄인다. 그림의 슬롯 수는 이 예시에 표시한 페이지만 센 값이다.
+
+
+![그림 2. 같은 세 beam의 GPU 페이지 배치. 상자 하나가 물리 슬롯 하나이며, 선을 따라가면 각 tail이 참조하는 입력 P와 생성 이력 G를 읽을 수 있다. 9 → 7 → 5는 이 예시의 물리 슬롯 수다.](../assets/research-report/figures/method-overview.png)
+
+그림 2. 같은 세 beam의 GPU 페이지 배치. 상자 하나가 물리 슬롯 하나이며, 선을 따라가면 각 tail이 참조하는 입력 P와 생성 이력 G를 읽을 수 있다. 9 → 7 → 5는 이 예시의 물리 슬롯 수다.
 
 모든 구성은 Quest로 query head별 과거 페이지를 고르고, HiSparse로 CPU에 저장된 입력 KV의 필요한 행을 GPU에 가져온다. 16토큰을 한 페이지로 묶고, query head마다 과거 63페이지와 현재 tail을 사용한다. 입력 prefix는 모든 beam이 공유하는 원래 입력이며, 생성 KV는 decode 중 쌓이는 경로별 이력이다. Hot buffer는 CPU 원본 중 필요한 KV를 GPU에 보관하는 공간이고, tail은 현재 채우는 중인 마지막 페이지다.
 
@@ -63,7 +72,7 @@ Quest는 각 페이지의 Key min/max와 query 부호를 이용해 `Σ_d [max(q_
 
 | 구성 | Prefix 저장 | 생성 KV 저장 | Attention 계산 |
 |---|---|---|---|
-| A | Beam별 hot buffer | Beam별 이력 | 선택 K/V를 모아 batched SDPA |
+| **A (baseline)** | Beam별 hot buffer | Beam별 이력 | 선택 K/V를 모아 batched SDPA |
 | B | 요청·레이어·KV head별 공유 hot buffer | Beam별 이력 | 선택 K/V를 모아 batched SDPA |
 | C | B와 같은 prefix 공유 | 모든 활성 beam의 공통 완성 페이지 공유 | 선택 K/V를 모아 batched SDPA |
 | D | C와 같은 저장 구조 | C와 같은 공유 조건 | 물리 페이지에서 직접 읽는 query별 attention |
@@ -71,11 +80,7 @@ Quest는 각 페이지의 Key min/max와 query 부호를 이용해 `Σ_d [max(q_
 
 최종 D/E에는 64페이지 단위 점수 계산과 주소표 직접 전달도 함께 적용한다. A→B는 입력 KV의 저장·전송 공유, B→C는 생성 KV 저장 공유, C→D는 prefix K/V staging 제거, D→E는 attention 내부의 K/V 타일 재사용을 비교한다. 최종 D/E의 속도에는 점수·주소 처리 최적화의 효과도 포함된다.
 
-![그림 2. A~E의 저장 구조와 attention 경로. 입력 저장, 생성 이력, 계산 경로를 같은 행에서 따라갈 수 있도록 배치했다.](../assets/research-report/figures/method-overview.png)
-
-그림 2. A~E의 저장 구조와 attention 경로. 입력 저장, 생성 이력, 계산 경로를 같은 행에서 따라갈 수 있도록 배치했다.
-
-### B — 입력 prefix를 공유 hot buffer에 한 벌 유지
+#### B — 입력 prefix를 공유 hot buffer에 한 벌 유지
 
 A는 각 beam의 hot buffer에 같은 입력 KV가 들어갈 수 있다. B에서는 레이어·KV head별로 beam들의 요청을 합친다. 예를 들어 beam 1이 {p1, p3}, beam 2가 {p1, p2}, beam 3이 {p1, p4}를 골랐다면 입력 요청 집합은 {p1, p2, p3, p4}가 된다. p1이 GPU에 없으면 한 번 가져오고, 각 beam은 같은 물리 슬롯을 참조한다. 이미 상주한 페이지는 다시 옮기지 않는다.
 
@@ -85,9 +90,11 @@ A는 각 beam의 hot buffer에 같은 입력 KV가 들어갈 수 있다. B에서
 
 그림 3. 여러 beam의 prefix 요청을 KV head별로 합치고, CPU→GPU miss를 공유 버퍼에 한 번씩 반영하는 흐름. query별 선택 집합과 저장 요청의 합집합을 함께 표시했다.
 
+그림 2의 물리 슬롯 표기는 PagedAttention 논문 그림 9의 beam 분기와 블록 공유 표현을 참고했다. 본 구현에서 생성 페이지를 공유하는 조건은 모든 활성 beam에 공통인 완성 페이지다. [PagedAttention, 그림 9](https://arxiv.org/html/2309.06180)
+
 현재 A는 beam·레이어·KV head당 최대 과거 252페이지를 예약한다. B~E는 입력 prefix의 최대 512페이지를 한 벌 보관한다. 따라서 본 비교에는 중복 제거와 더 넓어진 고유 페이지 상주 범위의 효과가 함께 들어간다. 입력이 8K인 현재 범위에서 공유 prefix 캐시는 전체 입력을 담을 수 있다.
 
-### C — 가지치기 후 공통 생성 페이지 승격
+#### C — 가지치기 후 공통 생성 페이지 승격
 
 생성 경로가 갈라졌다가 일부 후보가 가지치기되면, 살아 있는 모든 beam이 더 긴 공통 조상 경로를 가질 수 있다. C는 매 decode 스텝의 가지치기 이후 모든 활성 경로의 공통 부분을 찾고, 완성된 생성 페이지를 공유 영역으로 승격한다. 살아남은 부모의 기존 KV를 복사해 공유 사본으로 삼는다.
 
@@ -97,29 +104,35 @@ A는 각 beam의 hot buffer에 같은 입력 KV가 들어갈 수 있다. B에서
 
 공통 경로 안에서도 아직 완성되지 않은 페이지와 현재 생성 중인 tail은 private로 유지한다. 공통 경로 밖의 branch도 beam별 이력으로 유지한다. 현재 구현은 **모든 활성 beam에 공통인 경로**를 대상으로 한다.
 
-![그림 4. 공통 생성 페이지 g0·g1을 공유 영역에 올리고 각 beam의 branch·tail을 따로 유지하는 예. 페이지 경계와 활성 경로의 공통성이 모두 충족돼야 승격한다.](../assets/research-report/figures/method-generated-sharing.png)
+![그림 4. PROJECT_OVERVIEW.md의 원래 설계 그림. 위에서는 첫 분기의 여러 갈래가 살아 있어 입력까지만 공유한다. 아래에서는 × 표시한 가지가 탈락해 연두색 구간이 모든 생존 beam의 공통 이력이 된다. C는 이 구간에서 완성된 16토큰 페이지를 공유한다.](../assets/research-report/figures/method-generated-sharing.png)
 
-그림 4. 공통 생성 페이지 g0·g1을 공유 영역에 올리고 각 beam의 branch·tail을 따로 유지하는 예. 페이지 경계와 활성 경로의 공통성이 모두 충족돼야 승격한다.
+그림 4. PROJECT_OVERVIEW.md의 원래 설계 그림. 위에서는 첫 분기의 여러 갈래가 살아 있어 입력까지만 공유한다. 아래에서는 × 표시한 가지가 탈락해 연두색 구간이 모든 생존 beam의 공통 이력이 된다. C는 이 구간에서 완성된 16토큰 페이지를 공유한다.
 
 Qwen3-4B는 36레이어, KV head 8개, head dimension 128을 사용한다. BF16 K와 V를 합친 16토큰 페이지 한 벌은 전체 레이어에서 2.25 MiB다. Beam 5에서 동일 페이지 다섯 벌을 한 벌로 바꾸면 9 MiB를 절약한다. 공유가 생기는 시점과 전체 실행의 피크 시점은 다를 수 있으므로, 같은 스텝의 절감량과 문항별 피크 절감량을 각각 기록한다.
 
-### D — 중간 prefix K/V 텐서를 제거한 직접 페이지 attention
+### 2. 공유 버퍼를 읽는 attention 커널 최적화 · D, E
+
+C에서는 P가 GPU에 한 벌 있어도 attention 입력을 만들 때 세 query가 각각 P를 모은다. D는 이 복사를 없애고, E는 한 프로그램에서 읽은 타일을 여러 query 계산에 쓴다. 그림 5는 같은 페이지 선택을 세 구현에서 추적한다.
+
+#### D — 중간 prefix K/V 텐서를 제거한 직접 페이지 attention
 
 B/C의 attention 호출은 beam들을 이미 배치로 묶고 있다. 다만 attention 직전에 각 query가 고른 K/V를 모아 `[beam, query head, selected token, head dimension]` 모양의 입력 텐서를 만든다. 같은 물리 페이지를 여러 query가 고르면 이 중간 텐서에 같은 K/V가 반복해서 들어갈 수 있다.
 
 D는 HiSparse가 만든 논리→물리 주소표를 Triton attention 커널에 넘긴다. 커널은 query의 선택 마스크를 보고 공유 hot buffer에서 필요한 prefix K/V 타일을 직접 읽는다. Prefix를 32페이지 단위로 나누고 각 chunk에서 online softmax의 출력과 정규화 정보를 계산한다. 중간 prefix K/V staging 텐서를 제거하고, query별 계산 타일을 유지한다.
 
-### E — 같은 KV head의 query들을 묶어 타일 읽기 재사용
+#### E — 같은 KV head의 query들을 묶어 타일 읽기 재사용
 
 GQA에서는 여러 query head가 하나의 KV head를 참조한다. E는 여기에 beam 축을 더해 같은 KV head에 속한 `beam × GQA query head`를 한 query 타일로 묶는다. 한 GPU 프로그램이 prefix K/V 타일을 읽고, 여러 query와의 점수 및 가중합 계산에 재사용한다. 점수 계산은 `Q_group × K_tileᵀ` 형태의 행렬 연산을 사용한다.
 
 Query마다 선택한 페이지가 다르므로 개별 마스크를 유지한다. 같은 K/V를 읽더라도 query별 attention 점수와 softmax 정규화는 각각 계산한다. 공유 캐시를 두는 B/C와, 커널 내부에서도 읽은 타일을 재사용하는 E의 차이가 여기에 있다.
 
-![그림 5. B/C의 query별 prefix K/V staging, D의 직접 페이지 읽기, E의 query 묶음을 통한 타일 재사용. D/E에서도 각 query의 선택 마스크를 유지한다.](../assets/research-report/figures/method-attention-kernel.png)
+![그림 5. q1~q3은 모두 P를 선택하고 q2만 R도 선택한다. C의 색칠한 칸은 모아 둔 K/V를, D·E에서는 각 query의 선택 마스크를 뜻한다. 테두리는 GPU 프로그램 하나의 계산 범위다. E에서도 각 행은 따로 정규화한다.](../assets/research-report/figures/method-attention-kernel.png)
 
-그림 5. B/C의 query별 prefix K/V staging, D의 직접 페이지 읽기, E의 query 묶음을 통한 타일 재사용. D/E에서도 각 query의 선택 마스크를 유지한다.
+그림 5. q1~q3은 모두 P를 선택하고 q2만 R도 선택한다. C의 색칠한 칸은 모아 둔 K/V를, D·E에서는 각 query의 선택 마스크를 뜻한다. 테두리는 GPU 프로그램 하나의 계산 범위다. E에서도 각 행은 따로 정규화한다.
 
-### Prefix와 생성 영역의 attention 결과 결합
+Hydragen 그림 2는 여러 query가 공통 prefix를 행렬 연산으로 처리하는 원리를 보여준다. 여기서는 같은 KV head에 속한 query를 묶고, 각 행에 Quest 선택 마스크를 적용한다. [Hydragen, 그림 2](https://arxiv.org/html/2402.05099v1#S1.F2)
+
+#### Prefix와 생성 영역의 attention 결과 결합
 
 D/E는 prefix chunk들의 출력과 생성 이력의 출력을 각각 계산한 뒤 log-sum-exp로 합친다. 부분 영역 i의 정규화된 출력이 Oᵢ, softmax 분모의 로그가 Lᵢ라면 전체 정규화 정보는 `L = logsumexp(L₁, L₂, …)`이며, 최종 출력은 `Σᵢ exp(Lᵢ − L) Oᵢ`다.
 
@@ -129,7 +142,7 @@ D/E는 prefix chunk들의 출력과 생성 이력의 출력을 각각 계산한 
 
 그림 6. Prefix chunk와 생성 이력에서 얻은 출력·log-normalizer를 결합하는 과정. 부분 출력의 단순 평균 대신 각 영역의 softmax 분모를 반영한다.
 
-### 페이지 선택·주소 처리의 임시 메모리 제한
+#### 페이지 선택·주소 처리의 임시 메모리 제한
 
 첫 D/E 파일럿에서는 staging 텐서를 없애도 attention 호출 전체의 추가 피크가 약 129–130 MiB였다. 페이지 점수 계산에서 min/max 통계를 query head별 전체 페이지·차원으로 펼치는 작업이 피크를 만들었다. 이를 64페이지씩 계산하도록 바꾸고 작은 페이지 점수 배열만 남긴다. 기존 PyTorch reduction 순서와 stable 정렬을 유지한다.
 
@@ -335,5 +348,7 @@ source configs/env.sh
 [전체 A~E 결과표](16-large-countdown-bird-de.md) · [전체 집계 JSON](../results/large-countdown-bird-de/summary.json) · [문항별 품질·시스템·지연 CSV](../results/large-countdown-bird-de/tables) · [고정 설정과 입력·소스 해시](../results/large-countdown-bird-de/setup.json)
 
 전체 D/E 원본（`runs/large-countdown-bird-de/full`） · 새 A~E 지연 원본（`runs/large-countdown-bird-de/timing`） · [사전 검증](../results/large-countdown-bird-de/smoke-pass.json) · [완료 기록](../results/large-countdown-bird-de/pipeline-exit.json)
+
+[Method 그림 생성 코드](../src/render_research_method.py) · [보고서 생성 코드](../src/build_research_report.py)
 
 [Method 그림 PNG·PDF·편집 가능한 SVG](../assets/research-report/figures) · [평가 그림 PNG·PDF·SVG](../assets/large-countdown-bird-de/figures) · [실험 보고서 색인](README.md)
