@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-02T02:08:22.425344</dc:date>
+    <dc:date>2026-12-02T02:15:07.844495</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 25.573333 107.795947 25.573333 114.68608
 L 25.573333 182.209387 
 Q 25.573333 189.09952 32.64 189.09952 
 z
-" clip-path="url(#pe4588bdead)" style="fill: #f8fafc; stroke: #64748b; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#p71e5ddaa08)" style="fill: #f8fafc; stroke: #64748b; stroke-width: 1.3; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 463.706667 189.09952 
@@ -53,17 +53,17 @@ Q 456.64 107.795947 456.64 114.68608
 L 456.64 182.209387 
 Q 456.64 189.09952 463.706667 189.09952 
 z
-" clip-path="url(#pe4588bdead)" style="fill: #f8fafc; stroke: #2563eb; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#p71e5ddaa08)" style="fill: #f8fafc; stroke: #2563eb; stroke-width: 1.3; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 408.4684 148.447733 
 Q 431.199943 148.447733 452.366238 148.447733 
-" clip-path="url(#pe4588bdead)" style="fill: none; stroke: #64748b; stroke-width: 1.4; stroke-linecap: round"/>
+" clip-path="url(#p71e5ddaa08)" style="fill: none; stroke: #64748b; stroke-width: 1.4; stroke-linecap: round"/>
     <path d="M 446.766238 145.647733 
 L 452.366238 148.447733 
 L 446.766238 151.247733 
 z
-" clip-path="url(#pe4588bdead)" style="fill: #64748b; stroke: #64748b; stroke-width: 1.4; stroke-linecap: round"/>
+" clip-path="url(#p71e5ddaa08)" style="fill: #64748b; stroke: #64748b; stroke-width: 1.4; stroke-linecap: round"/>
    </g>
    <g id="patch_5">
     <path d="M 32.64 316.566987 
@@ -76,7 +76,7 @@ Q 25.573333 235.263413 25.573333 242.153547
 L 25.573333 309.676853 
 Q 25.573333 316.566987 32.64 316.566987 
 z
-" clip-path="url(#pe4588bdead)" style="fill: #f8fafc; stroke: #64748b; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#p71e5ddaa08)" style="fill: #f8fafc; stroke: #64748b; stroke-width: 1.3; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 463.706667 316.566987 
@@ -89,17 +89,17 @@ Q 456.64 235.263413 456.64 242.153547
 L 456.64 309.676853 
 Q 456.64 316.566987 463.706667 316.566987 
 z
-" clip-path="url(#pe4588bdead)" style="fill: #f8fafc; stroke: #2563eb; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#p71e5ddaa08)" style="fill: #f8fafc; stroke: #2563eb; stroke-width: 1.3; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 408.4684 275.9152 
 Q 431.199943 275.9152 452.366238 275.9152 
-" clip-path="url(#pe4588bdead)" style="fill: none; stroke: #64748b; stroke-width: 1.4; stroke-linecap: round"/>
+" clip-path="url(#p71e5ddaa08)" style="fill: none; stroke: #64748b; stroke-width: 1.4; stroke-linecap: round"/>
     <path d="M 446.766238 273.1152 
 L 452.366238 275.9152 
 L 446.766238 278.7152 
 z
-" clip-path="url(#pe4588bdead)" style="fill: #64748b; stroke: #64748b; stroke-width: 1.4; stroke-linecap: round"/>
+" clip-path="url(#p71e5ddaa08)" style="fill: #64748b; stroke: #64748b; stroke-width: 1.4; stroke-linecap: round"/>
    </g>
    <g id="patch_8">
     <path d="M 117.44 388.913387 
@@ -112,7 +112,7 @@ Q 110.373333 345.505547 110.373333 352.39568
 L 110.373333 382.023253 
 Q 110.373333 388.913387 117.44 388.913387 
 z
-" clip-path="url(#pe4588bdead)" style="fill: #f8fafc; stroke: #059669; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#p71e5ddaa08)" style="fill: #f8fafc; stroke: #059669; stroke-width: 1.3; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17243b" x="14.266667" y="20.980267" transform="rotate(-0 14.266667 20.980267)">Bound temporary memory in selection and address resolution</text>
@@ -152,7 +152,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pe4588bdead">
+  <clipPath id="p71e5ddaa08">
    <rect x="7.2" y="7.2" width="848" height="413.408"/>
   </clipPath>
  </defs>

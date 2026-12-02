@@ -14,7 +14,7 @@ Qwen3-4B BF16의 Quest + HiSparse 환경에서 beam 폭별 품질, GPU KV 메모
 
 **A는 beam마다 GPU hot buffer를 두는 baseline입니다.** 아래에서 세 beam이 같은 입력과 생성 이력을 참조할 때 A·B·C의 물리 페이지 배치를 비교할 수 있습니다. 보고서 후반부에서는 C의 공유 페이지를 직접 읽는 D와 여러 query가 읽은 타일을 재사용하는 E를 비교합니다. Countdown 1,024문항·BIRD dev 1,534문항의 전체 A~E 비교, 메모리·전송량·출력 일치, 반복 지연과 95% 신뢰구간을 정리했습니다.
 
-![세 beam의 GPU 페이지 배치. 예시에서 A는 9개, B는 7개, C는 5개 슬롯을 사용한다.](reports/shared-kv-attention/assets/research-report/figures/method-overview.png)
+![A·B·C의 동일한 생존 경로와 실제 GPU 페이지 배치 비교](reports/shared-kv-attention/assets/research-report/figures/method-overview.png)
 
 ## 저장소 구성
 

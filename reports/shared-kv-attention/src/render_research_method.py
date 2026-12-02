@@ -28,29 +28,49 @@ def save(fig,name):
     plt.close(fig)
 
 def overview():
-    fig, axes = plt.subplots(1, 3, figsize=(13, 3.8))
-    stages = [('A   Baseline', 'Private prefix and history'),
-              ('B   Shared prefix', 'One copy of the input page'),
-              ('C   Shared history', 'One copy of the completed stem')]
-    for stage, (ax, (name, subtitle)) in enumerate(zip(axes, stages)):
-        ax.set(xlim=(-.6, 3), ylim=(-.9, 3.8))
-        ax.axis('off')
-        ax.text(-.5, 3.55, name, fontsize=17, weight='bold', color=INK)
-        ax.text(-.5, 3.14, subtitle, fontsize=11, color=GRAY)
-        for lane in range(3):
-            prefix = 1 if stage >= 1 else lane
-            stem = 1 if stage == 2 else lane
-            ax.plot([0, 1.15, 2.35], [prefix, stem, lane], color=GRAY, zorder=1)
-        for x, tag, color, shared in [(0,'P','#c9e5fc',stage>=1),
-                                      (1.15,'G','#a7e7cd',stage==2),
-                                      (2.35,'T','#ffe1bb',False)]:
-            for lane in ([1] if shared else range(3)):
-                label = tag if tag != 'T' else f'T{3-lane}'
-                box(ax,x-.27,lane-.2,.54,.4,label,INK,11,color)
-        ax.text(-.5,-.73, ['9 physical slots','7 physical slots','5 physical slots'][stage],
-                color=INK, weight='bold', fontsize=12)
-    fig.suptitle('One snapshot after pruning  •  Three live beams', fontsize=15)
-    save(fig,'method-overview')
+    from matplotlib import font_manager
+    font_manager.fontManager.addfont('.cache/matplotlib/NotoSansCJK-Regular.ttc')
+    with plt.rc_context({'font.family': 'Noto Sans CJK JP'}):
+        fig, axes = plt.subplots(1, 3, figsize=(16, 7.2))
+        for stage, ax in enumerate(axes):
+            ax.set(xlim=(-.4, 6), ylim=(-1, 8))
+            ax.axis('off')
+            ax.text(-.2, 7.6, ['A  Baseline', 'B  입력 KV 공유', 'C  생성 KV까지 공유'][stage],
+                    fontsize=20, weight='bold', color=INK)
+            ax.text(-.2, 7.1, ['입력과 생성 이력을 beam별 저장',
+                              '입력은 공유 · 생성 이력은 beam별 저장',
+                              '입력과 공통 완성 페이지를 공유'][stage], fontsize=11, color=INK)
+            ax.text(-.2, 6.5, '동일한 생존 경로', fontsize=11, color=GRAY)
+            # All panels show the same logical history.
+            box(ax, -.1, 5.35, 1.55, .6, '입력 prefix', BLUE, 11, '#d9ebff')
+            ax.plot([1.5, 2.15, 3.25], [5.65, 5.65, 5.65], color=INK, linewidth=2)
+            for x in (2.15, 3.25):
+                ax.plot(x,5.65,'o',ms=10,mfc='white',mec=INK)
+            ax.plot([2.15, 2.8], [5.65, 6.2], '--', color='#b0b6bf')
+            ax.text(2.85,6.12,'×',fontsize=20,color=GRAY)
+            for lane,y in enumerate((6.25,5.65,5.05)):
+                ax.plot([3.25,4.65],[5.65,y],color=INK,linewidth=1.5)
+                ax.plot(4.65,y,'o',ms=10,mfc='white',mec=INK)
+                ax.text(4.9,y,f'beam {lane+1}',va='center',fontsize=10)
+            ax.text(2.7,4.55,'공통 생성 경로',ha='center',fontsize=11,color=GREEN)
+            ax.text(-.2,3.9,'GPU의 실제 KV 페이지 배치',fontsize=12,weight='bold',color=INK)
+            for x,label in ((.7,'입력 페이지'),(2.6,'공통 완성 페이지'),(4.6,'작성 중 페이지')):
+                ax.text(x,3.45,label,ha='center',fontsize=10,color=INK)
+            for lane,y in enumerate((2.55,1.65,.75)):
+                py=1.65 if stage>=1 else y
+                gy=1.65 if stage>=2 else y
+                ax.plot([1.42,1.87],[py,gy],color=GRAY,zorder=0)
+                ax.plot([3.33,3.87],[gy,y],color=GRAY,zorder=0)
+                box(ax,3.9,y-.26,1.4,.52,f'beam {lane+1}',ORANGE,10,'#ffe2bd')
+            for x,shared,color,label in ((0,stage>=1,BLUE,'입력'),(1.9,stage>=2,GREEN,'생성 이력')):
+                for y in ([1.65] if shared else (2.55,1.65,.75)):
+                    box(ax,x,y-.26,1.4,.52,'공유 저장' if shared else label,color,10,
+                        '#d9ebff' if x==0 else '#c5efdf')
+            ax.text(-.2,-.1,['입력 3개 + 공통 이력 3개 + 작성 중 3개',
+                             '입력 1개 + 공통 이력 3개 + 작성 중 3개',
+                             '입력 1개 + 공통 이력 1개 + 작성 중 3개'][stage],fontsize=11,color=INK)
+        fig.text(.5,.025,'세 beam 모두 같은 입력 페이지를 선택한 예시 · 생성 페이지는 16토큰이 완성된 경우에 공유',ha='center',fontsize=12,color=GRAY)
+        save(fig,'method-overview')
 
 def shared_buffer():
     fig,ax=canvas();title(ax,'B — merge prefix requests before CPU-to-GPU transfer')
