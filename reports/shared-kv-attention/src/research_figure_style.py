@@ -1,6 +1,5 @@
-"""Shared typography, colors and panel treatment for research report figures."""
+"""Shared typography and colors for method figures."""
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch
 
 INK = '#192126'
 COLORS = ['#657482', '#427aa3', '#27846d', '#c4773b', '#80629f']
@@ -16,11 +15,3 @@ def apply():
         'figure.facecolor': 'white', 'savefig.facecolor': 'white',
         'pdf.fonttype': 42, 'svg.fonttype': 'none',
     })
-
-def panels(figure):
-    for axis in figure.axes:
-        axis.add_patch(FancyBboxPatch(
-            (-.02, -.02), 1.04, 1.04, transform=axis.transAxes,
-            boxstyle='round,pad=0.012,rounding_size=0.025',
-            facecolor='white', edgecolor=INK, linewidth=1.5,
-            clip_on=False, zorder=-10))

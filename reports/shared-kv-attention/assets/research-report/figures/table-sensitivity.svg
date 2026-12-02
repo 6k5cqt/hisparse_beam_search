@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-02T03:23:43.109447</dc:date>
+    <dc:date>2026-12-02T03:27:09.192500</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -32,22 +32,22 @@ z
    <g id="LineCollection_1">
     <path d="M 7.2 31.430828 
 L 534 31.430828 
-" clip-path="url(#pd6835ab5a9)" style="fill: none; stroke: #000000; stroke-width: 1.2"/>
+" clip-path="url(#p8b31c51e09)" style="fill: none; stroke: #000000; stroke-width: 1.2"/>
    </g>
    <g id="LineCollection_2">
     <path d="M 7.2 56.569672 
 L 534 56.569672 
-" clip-path="url(#pd6835ab5a9)" style="fill: none; stroke: #000000; stroke-width: 0.7"/>
+" clip-path="url(#p8b31c51e09)" style="fill: none; stroke: #000000; stroke-width: 0.7"/>
    </g>
    <g id="LineCollection_3">
     <path d="M 7.2 134.500087 
 L 534 134.500087 
-" clip-path="url(#pd6835ab5a9)" style="fill: none; stroke: #a6a6a6; stroke-width: 0.35"/>
+" clip-path="url(#p8b31c51e09)" style="fill: none; stroke: #a6a6a6; stroke-width: 0.35"/>
    </g>
    <g id="LineCollection_4">
     <path d="M 7.2 209.916619 
 L 534 209.916619 
-" clip-path="url(#pd6835ab5a9)" style="fill: none; stroke: #000000; stroke-width: 1.2"/>
+" clip-path="url(#p8b31c51e09)" style="fill: none; stroke: #000000; stroke-width: 1.2"/>
    </g>
    <g id="text_1">
     <text style="font-weight: 700; font-size: 13px; font-family: 'STIXGeneral'; text-anchor: start" x="7.2" y="16.196406" transform="rotate(-0 7.2 16.196406)">Sensitivity to kernel-development examples</text>
@@ -142,7 +142,7 @@ L 534 209.916619
   </g>
  </g>
  <defs>
-  <clipPath id="pd6835ab5a9">
+  <clipPath id="p8b31c51e09">
    <rect x="7.2" y="8.805869" width="526.8" height="241.3329"/>
   </clipPath>
  </defs>

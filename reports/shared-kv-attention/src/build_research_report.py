@@ -299,7 +299,7 @@ source configs/env.sh
 
 [전체 D/E 원본](../runs/large-countdown-bird-de/full/) · [새 A~E 지연 원본](../runs/large-countdown-bird-de/timing/) · [사전 검증](../runs/large-countdown-bird-de/smoke-pass.json) · [완료 기록](../runs/large-countdown-bird-de/pipeline-exit.json)
 
-[공통 그림 스타일](../src/research_figure_style.py) · [평가 그림 생성 코드](../src/render_research_evaluation.py) · [Method 그림 생성 코드](../src/render_research_method.py) · [보고서 생성 코드](../src/build_research_report.py)
+[보고서 문체 편집](../src/research_report_prose.py) · [공통 그림 스타일](../src/research_figure_style.py) · [평가 그림 생성 코드](../src/render_research_evaluation.py) · [Method 그림 생성 코드](../src/render_research_method.py) · [보고서 생성 코드](../src/build_research_report.py)
 
 [Method 그림 PNG·PDF·편집 가능한 SVG](../runs/research-report/figures/) · [평가 그림 PNG·PDF·SVG](../runs/large-countdown-bird-de/figures/) · [실험 보고서 색인](README.md)
 '''
@@ -321,7 +321,8 @@ source configs/env.sh
             sensitivity+=f'| {name.upper()} | {variant.upper()} | {k} / {len(rows)} | {percent(k,len(rows)):.2f}% |\n'
     text=text.replace('### KV 저장과 CPU→GPU 전송',sensitivity+'\n### KV 저장과 CPU→GPU 전송')
     from render_evaluation_tables import publish_tables
-    OUT.write_text(publish_tables(text))
+    from research_report_prose import edit_prose
+    OUT.write_text(edit_prose(publish_tables(text)))
     index=Path('reports/README.md');content=index.read_text()
     if OUT.name not in content:
         content=content.replace('\n## 다음 실험','\n| [17. Shared KV·Attention 통합 연구 보고서](17-shared-kv-attention-research.md) | Background → Method → Evaluation | A~E 전체 평가와 shared buffer·커널 구조 그림 6개를 연결한 통합 보고서 | [구조 그림](../runs/research-report/figures/) · [전체 원본](../runs/large-countdown-bird-de/) |\n\n## 다음 실험')

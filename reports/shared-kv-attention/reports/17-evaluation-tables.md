@@ -195,6 +195,6 @@ source configs/env.sh
 
 전체 D/E 원본（`runs/large-countdown-bird-de/full`） · 새 A~E 지연 원본（`runs/large-countdown-bird-de/timing`） · [사전 검증](../results/large-countdown-bird-de/smoke-pass.json) · [완료 기록](../results/large-countdown-bird-de/pipeline-exit.json)
 
-[공통 그림 스타일](../src/research_figure_style.py) · [평가 그림 생성 코드](../src/render_research_evaluation.py) · [Method 그림 생성 코드](../src/render_research_method.py) · [보고서 생성 코드](../src/build_research_report.py)
+[보고서 문체 편집](../src/research_report_prose.py) · [공통 그림 스타일](../src/research_figure_style.py) · [평가 그림 생성 코드](../src/render_research_evaluation.py) · [Method 그림 생성 코드](../src/render_research_method.py) · [보고서 생성 코드](../src/build_research_report.py)
 
 [Method 그림 PNG·PDF·편집 가능한 SVG](../assets/research-report/figures) · [평가 그림 PNG·PDF·SVG](../assets/large-countdown-bird-de/figures) · [실험 보고서 색인](README.md)

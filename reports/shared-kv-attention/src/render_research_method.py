@@ -3,7 +3,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from research_figure_style import apply, panels
+from research_figure_style import apply
 from matplotlib.colors import to_rgba
 from matplotlib.patches import FancyBboxPatch,FancyArrowPatch,Rectangle
 
@@ -25,7 +25,6 @@ def title(ax,text):ax.text(.1,5.8,text,fontsize=17,weight='bold',color=INK)
 def note(ax,text):ax.text(.15,.12,text,fontsize=10,color=GRAY,va='bottom')
 def save(fig,name,layout=True):
     OUT.mkdir(parents=True,exist_ok=True)
-    panels(fig)
     if layout:
         fig.tight_layout(pad=1.5)
     for ext in ('png','pdf','svg'):fig.savefig(OUT/f'{name}.{ext}',dpi=240,bbox_inches='tight')
