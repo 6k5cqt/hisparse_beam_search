@@ -23,55 +23,66 @@ def arrow(ax,x,y,xx,yy,text=None,color=GRAY):
 
 def title(ax,text):ax.text(.1,5.8,text,fontsize=17,weight='bold',color=INK)
 def note(ax,text):ax.text(.15,.12,text,fontsize=10,color=GRAY,va='bottom')
-def save(fig,name):
+def save(fig,name,layout=True):
     OUT.mkdir(parents=True,exist_ok=True)
     panels(fig)
-    fig.tight_layout(pad=1.5)
+    if layout:
+        fig.tight_layout(pad=1.5)
     for ext in ('png','pdf','svg'):fig.savefig(OUT/f'{name}.{ext}',dpi=240,bbox_inches='tight')
     plt.close(fig)
 
 def overview():
-    with plt.rc_context({'font.family': 'DejaVu Sans'}):
-        fig, axes = plt.subplots(1, 3, figsize=(18, 7.8))
-        for stage, ax in enumerate(axes):
-            ax.set(xlim=(-.4, 6), ylim=(-1, 8))
-            ax.axis('off')
-            ax.text(-.2, 7.6, ['A  Baseline', 'B  Shared Input KV', 'C  Shared Generated KV'][stage],
-                    fontsize=20, weight='bold', color=INK)
-            ax.text(-.2, 7.1, ['Per-beam input and generated KV',
-                              'Shared input KV; per-beam generated KV',
-                              'Share completed pages on the common path'][stage], fontsize=10, color=INK)
-            ax.text(-.2, 6.5, 'Same active beam paths', fontsize=11, color=GRAY)
-            # All panels show the same logical history.
-            box(ax, -.1, 5.35, 1.55, .6, 'Input prefix', BLUE, 11, '#d9ebff')
-            ax.plot([1.5, 2.15, 3.25], [5.65, 5.65, 5.65], color=INK, linewidth=2)
-            for x in (2.15, 3.25):
-                ax.plot(x,5.65,'o',ms=10,mfc='white',mec=INK)
-            ax.plot([2.15, 2.8], [5.65, 6.2], '--', color='#b0b6bf')
-            ax.text(2.85,6.12,'×',fontsize=20,color=GRAY)
-            for lane,y in enumerate((6.25,5.65,5.05)):
-                ax.plot([3.25,4.65],[5.65,y],color=INK,linewidth=1.5)
-                ax.plot(4.65,y,'o',ms=10,mfc='white',mec=INK)
-                ax.text(4.9,y,f'beam {lane+1}',va='center',fontsize=10)
-            ax.text(2.7,4.55,'Common generated path',ha='center',fontsize=11,color=GREEN)
-            ax.text(-.2,3.9,'Physical GPU KV Pages',fontsize=12,weight='bold',color=INK)
-            for x,label in ((.7,'Input page'),(2.6,'Common full page'),(4.6,'Tail page')):
-                ax.text(x,3.45,label,ha='center',fontsize=9,color=INK)
-            for lane,y in enumerate((2.55,1.65,.75)):
-                py=1.65 if stage>=1 else y
-                gy=1.65 if stage>=2 else y
-                ax.plot([1.42,1.87],[py,gy],color=GRAY,zorder=0)
-                ax.plot([3.33,3.87],[gy,y],color=GRAY,zorder=0)
-                box(ax,3.9,y-.26,1.4,.52,f'beam {lane+1}',ORANGE,10,'#ffe2bd')
-            for x,shared,color,label in ((0,stage>=1,BLUE,'Input KV'),(1.9,stage>=2,GREEN,'Generated KV')):
-                for y in ([1.65] if shared else (2.55,1.65,.75)):
-                    box(ax,x,y-.26,1.4,.52,'Shared' if shared else label,color,10,
-                        '#d9ebff' if x==0 else '#c5efdf')
-            ax.text(-.2,-.1,['Input: 3   |   Common: 3   |   Tail: 3',
-                             'Input: 1   |   Common: 3   |   Tail: 3',
-                             'Input: 1   |   Common: 1   |   Tail: 3'][stage],fontsize=11,color=INK)
-        fig.text(.5,-.015,'Three beams select the same input page. Only completed 16-token generated pages can be shared.',ha='center',fontsize=12,color=GRAY)
-        save(fig,'method-overview')
+    fig = plt.figure(figsize=(16, 8))
+    grid = fig.add_gridspec(2, 3, height_ratios=(.62, 1), hspace=.24)
+    tree = fig.add_subplot(grid[0, :])
+    tree.set(xlim=(0, 12), ylim=(0, 3.3))
+    tree.axis('off')
+    tree.text(.2, 2.95, 'Common Beam-Search Snapshot', fontsize=18,
+              weight='bold', color=INK)
+    box(tree, 1.15, 1.0, 2.4, .85, 'Input prefix', BLUE, 13, '#d9ebff')
+    tree.plot([3.6, 5, 7], [1.425]*3, color=INK, linewidth=2)
+    tree.plot([5, 7], [1.425]*2, color='#c5efdf', linewidth=16,
+              solid_capstyle='round', zorder=0)
+    for x in (5, 7):
+        tree.plot(x, 1.425, 'o', ms=11, mfc='white', mec=INK, mew=1.5)
+    tree.plot([5, 5.85], [1.425, 2.25], '--', color=GRAY)
+    tree.text(5.9, 2.18, '×', fontsize=22, color=GRAY)
+    tree.text(6, .72, 'Common generated path', ha='center', fontsize=12, color=GREEN)
+    for lane, y in enumerate((2.2, 1.425, .65)):
+        tree.plot([7, 9.15], [1.425, y], color=INK, linewidth=1.6)
+        tree.plot(9.15, y, 'o', ms=11, mfc='white', mec=INK, mew=1.5)
+        tree.text(9.5, y, f'beam {lane+1}', va='center', fontsize=12)
+    for stage in range(3):
+        ax = fig.add_subplot(grid[1, stage])
+        ax.set(xlim=(-.4, 6), ylim=(-.5, 5.4))
+        ax.axis('off')
+        ax.text(-.2, 4.95, ['A  Baseline', 'B  Shared Input KV',
+                           'C  Shared Generated KV'][stage],
+                fontsize=17, weight='bold', color=INK)
+        ax.text(-.2, 4.5, ['Per-beam input and generated KV',
+                          'Shared input; per-beam generated KV',
+                          'Share completed common-path pages'][stage],
+                fontsize=10, color=INK)
+        ax.text(-.2,3.9,'Physical GPU KV Pages',fontsize=12,weight='bold',color=INK)
+        for x,label in ((.7,'Input page'),(2.6,'Common full page'),(4.6,'Tail page')):
+            ax.text(x,3.45,label,ha='center',fontsize=9,color=INK)
+        for lane,y in enumerate((2.55,1.65,.75)):
+            py=1.65 if stage>=1 else y
+            gy=1.65 if stage>=2 else y
+            ax.plot([1.42,1.87],[py,gy],color=GRAY,zorder=0)
+            ax.plot([3.33,3.87],[gy,y],color=GRAY,zorder=0)
+            box(ax,3.9,y-.26,1.4,.52,f'beam {lane+1}',ORANGE,10,'#ffe2bd')
+        for x,shared,color,label in ((0,stage>=1,BLUE,'Input KV'),(1.9,stage>=2,GREEN,'Generated\nKV')):
+            for y in ([1.65] if shared else (2.55,1.65,.75)):
+                box(ax,x,y-.26,1.4,.52,'Shared' if shared else label,color,9,
+                    '#d9ebff' if x==0 else '#c5efdf')
+        ax.text(-.2,-.1,['Input: 3   |   Common: 3   |   Tail: 3',
+                         'Input: 1   |   Common: 3   |   Tail: 3',
+                         'Input: 1   |   Common: 1   |   Tail: 3'][stage],fontsize=11,color=INK)
+    fig.text(.5, -.015,
+             'Same beam paths in A, B and C. Each lower box is one GPU page; only completed generated pages can be shared.',
+             ha='center', fontsize=11, color=GRAY)
+    save(fig, 'method-overview', layout=False)
 
 def shared_buffer():
     fig,ax=canvas();title(ax,'B — merge prefix requests before CPU-to-GPU transfer')
