@@ -1,0 +1,108 @@
+{
+  "seed": 42,
+  "model": "Qwen/Qwen3-4B",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "input_tokens": 8192,
+  "beam_widths": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "abc_width": 4,
+  "variants": {
+    "a": "private prefix and generation",
+    "b": "shared input prefix",
+    "c": "shared input prefix plus common generated completed pages"
+  },
+  "countdown": {
+    "documents": 1024,
+    "operands": [
+      3,
+      4
+    ],
+    "per_operand_count": 512,
+    "max_output_tokens": 40,
+    "dataset": "Jiayi-Pan/Countdown-Tasks-3to4",
+    "revision": "408f70d177020686d34a56bba5952feb45aaaee4",
+    "selection": "exact rational arithmetic verifier, highest model score valid candidate else rank one",
+    "exclude": "All prior evaluation and support operand multisets; preserve original support examples"
+  },
+  "bird": {
+    "documents": "all dev rows whose complete schema fits 8192 tokens",
+    "source_documents": 1534,
+    "max_output_tokens": 192,
+    "revision": "837584317bf7e3d86a3f6d257bd5553b7e03e171",
+    "archive_sha256": "cdd6d19faeb45a23970b98d3ef6c40a87987c95459c2cf12076897a60cf5a630",
+    "selection": "unique SQL execution-result voting, ties model rank; no reference for selection",
+    "query_timeout_seconds": 3,
+    "max_rows": 100000,
+    "scoring": "Internal unordered row-set execution equivalence; report eligible coverage, unscorable gold SQL, and prior-pilot-exposed separately; not official leaderboard EX"
+  },
+  "full_jobs": [
+    "b-w4",
+    "c-w4",
+    "d-w4",
+    "e-w4"
+  ],
+  "timing": {
+    "primary_width": 4,
+    "primary_countdown": 24,
+    "primary_bird_per_difficulty": 8,
+    "warmups": 1,
+    "repeats": 3,
+    "scaling_per_benchmark": 12,
+    "scaling_widths": [
+      1,
+      2,
+      8
+    ],
+    "order": "Balanced cyclic A-E permutations; alternate direction by question; fresh same-session runs"
+  },
+  "smoke": {
+    "prior_bird_index": 1,
+    "countdown_steps": 40,
+    "bird_steps": 128,
+    "baseline_repeats": 3,
+    "tolerance_atol": 0.001,
+    "tolerance_rtol": 0.01,
+    "exact_tokens_and_eos_required": true
+  },
+  "profiling": {
+    "separate_from_latency": true,
+    "metric": "dram__bytes_read.sum",
+    "benchmarks": [
+      "countdown",
+      "bird"
+    ],
+    "cases_per_benchmark": 1,
+    "decode_steps": 32,
+    "permission_failure": "record unavailable without altering driver or system"
+  },
+  "statistics": {
+    "accuracy_ci": "Wilson 95%",
+    "paired_accuracy": "exact McNemar and paired bootstrap 95%",
+    "system_ci": "paired per-question bootstrap, median of three latency repeats",
+    "bootstrap_seed": 20261128,
+    "bootstrap_repeats": 10000
+  },
+  "created_at": "2026-12-04T22:59:08.755969+09:00",
+  "policy": "Original deterministic token beam log-prob generation, no self-evaluation/PRM, no sampling; EOS allowed. Same input, page selections, and output selection rule across ABC. No fabricated DRAM counters or latency claims from instrumented metric runs.",
+  "primary_width": 4,
+  "migration": {
+    "replaces_primary_width": 5,
+    "baseline_source": "runs/background-beam-1248/full",
+    "reuse_primary_a_cases": 2558,
+    "new_full_cases": 10232,
+    "original_inputs": "runs/large-countdown-bird/inputs",
+    "timing_selection": "runs/large-countdown-bird/timing-selection.json",
+    "timing_measured": 1800,
+    "timing_warmups": 600,
+    "scaling_reference_new_cases": 288,
+    "archive_report": "reports/17-shared-kv-attention-research-beam5.md",
+    "current_report": "reports/17-shared-kv-attention-research.md",
+    "reports_policy": "Preserve original beam5 runs and historical reports; replace current integrated report and future experiment plan",
+    "scoring_mask": "Freeze original beam1/8 gold SQL eligibility; fail on formerly scorable gold failure",
+    "fixed_query_replay": "Real queries, first three decode steps of first layer, first example of each benchmark, width 4"
+  }
+}

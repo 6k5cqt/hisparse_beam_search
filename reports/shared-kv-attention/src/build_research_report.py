@@ -329,4 +329,9 @@ source configs/env.sh
         index.write_text(content)
     print(OUT)
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    if Path('configs/beam4-abcde.json').exists():
+        from build_beam4_report import main as current_main
+        current_main()
+    else:
+        main()

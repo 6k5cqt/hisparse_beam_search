@@ -1,0 +1,14 @@
+{
+  "stage": "complete",
+  "updated_at": "2026-12-05T11:32:22.441476+09:00",
+  "completed_measured": 1800,
+  "total_measured": 1800,
+  "warmups": 600,
+  "benchmark": "bird",
+  "index": 1493,
+  "width": 8,
+  "variant": "b",
+  "completed": true,
+  "exit_code": 0,
+  "last_stage": "complete"
+}

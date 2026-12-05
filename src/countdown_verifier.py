@@ -43,3 +43,4 @@ def verify(response, numbers, target):
     except (ValueError, SyntaxError, ZeroDivisionError):
         return False
     return used == Counter(numbers) and value == target
+

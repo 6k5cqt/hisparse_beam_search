@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "benchmark": "countdown",
+      "width": 1,
+      "passed": true,
+      "old_output_exact": true
+    },
+    {
+      "benchmark": "countdown",
+      "width": 2,
+      "passed": true,
+      "old_output_exact": false
+    },
+    {
+      "benchmark": "countdown",
+      "width": 4,
+      "passed": true,
+      "old_output_exact": false
+    },
+    {
+      "benchmark": "countdown",
+      "width": 8,
+      "passed": true,
+      "old_output_exact": true
+    },
+    {
+      "benchmark": "bird",
+      "width": 1,
+      "passed": true,
+      "old_output_exact": true
+    },
+    {
+      "benchmark": "bird",
+      "width": 2,
+      "passed": true,
+      "old_output_exact": false
+    },
+    {
+      "benchmark": "bird",
+      "width": 4,
+      "passed": true,
+      "old_output_exact": false
+    },
+    {
+      "benchmark": "bird",
+      "width": 8,
+      "passed": true,
+      "old_output_exact": true
+    }
+  ],
+  "updated_at": "2026-12-04T13:12:50.637364+09:00"
+}

@@ -22,7 +22,9 @@
 
 | [16. 전체 A–E 평가](16-large-countdown-bird-de.md) | D/E 5,116건, 새 A–E 반복 지연 1,440회 | 전체 품질·KV·전송·출력 일치·지연 및 95% CI | 원본（`runs/large-countdown-bird-de`） |
 
-| [17. Shared KV·Attention 통합 연구 보고서](17-shared-kv-attention-research.md) | Background → Method → Evaluation | A~E 전체 평가와 shared buffer·커널 구조 그림 6개를 연결한 통합 보고서 | [구조 그림](../assets/research-report/figures) · 전체 원본（`runs/large-countdown-bird-de`） |
+| [17. Shared KV·Attention 통합 연구 보고서](17-shared-kv-attention-research.md) | 주 비교 beam 4; Background·지연 1·2·4·8 | Beam 4 A–E 전체 평가 완료; 품질·KV·전송·지연 | 현재 실행（`runs/beam4-abcde`） · [beam 5 보관본](17-shared-kv-attention-research-beam5.md) |
+
+| [19. Beam 4 전체 A–E 평가](19-beam4-abcde.md) | B–E 10,232건, 새 A–E 반복 지연 1,800회 | 전체 품질·KV·전송·출력 일치·지연 및 95% CI | 원본（`runs/beam4-abcde`） |
 
 ## 다음 실험에서 먼저 볼 곳
 
@@ -32,3 +34,5 @@
 새 실험 보고서는 이 폴더에 순번과 실험 이름을 붙여 저장한다. 각 보고서에는 실험 질문, 모델·데이터·설정, 핵심 결과와 해석 범위, 재현 명령, 선행 보고서와 원본 결과 링크를 적는다. 이 색인에는 한 줄 요약을 추가한다. 실험 로그와 원본 측정값은 해당 runs/ 실행 폴더에서 찾을 수 있다.
 
 [프로젝트 목표와 실험 순서](../PROJECT_OVERVIEW.md#3-실험-계획)
+
+| [18. Background beam 1·2·4·8](18-background-beam-1248.md) | Countdown 1,024·BIRD 1,534문항; A baseline | Beam 1·8 재사용, 2·4 추가 완료; 정확도·KV·중복·전송 비교 | [집계](../results/background-beam-1248/summary.json) · 원본（`runs/background-beam-1248`） |

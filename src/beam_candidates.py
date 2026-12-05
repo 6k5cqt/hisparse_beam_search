@@ -20,3 +20,5 @@ def expand_beams(paths, scores, logits, width, eos, finished):
             if len(active) == width:
                 break
     return active
+
+

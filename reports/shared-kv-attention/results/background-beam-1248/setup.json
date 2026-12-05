@@ -1,0 +1,146 @@
+{
+  "plan": {
+    "seed": 42,
+    "model": "Qwen/Qwen3-4B",
+    "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "input_tokens": 8192,
+    "beam_widths": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "abc_width": 5,
+    "variants": {
+      "a": "private prefix and generation",
+      "b": "shared input prefix",
+      "c": "shared input prefix plus common generated completed pages"
+    },
+    "countdown": {
+      "documents": 1024,
+      "operands": [
+        3,
+        4
+      ],
+      "per_operand_count": 512,
+      "max_output_tokens": 40,
+      "dataset": "Jiayi-Pan/Countdown-Tasks-3to4",
+      "revision": "408f70d177020686d34a56bba5952feb45aaaee4",
+      "selection": "exact rational arithmetic verifier, highest model score valid candidate else rank one",
+      "exclude": "All prior evaluation and support operand multisets; preserve original support examples"
+    },
+    "bird": {
+      "documents": "all dev rows whose complete schema fits 8192 tokens",
+      "source_documents": 1534,
+      "max_output_tokens": 192,
+      "revision": "837584317bf7e3d86a3f6d257bd5553b7e03e171",
+      "archive_sha256": "cdd6d19faeb45a23970b98d3ef6c40a87987c95459c2cf12076897a60cf5a630",
+      "selection": "unique SQL execution-result voting, ties model rank; no reference for selection",
+      "query_timeout_seconds": 3,
+      "max_rows": 100000,
+      "scoring": "Internal unordered row-set execution equivalence; report eligible coverage, unscorable gold SQL, and prior-pilot-exposed separately; not official leaderboard EX"
+    },
+    "full_jobs": [
+      "a-w2",
+      "a-w4"
+    ],
+    "timing": {
+      "primary_width": 5,
+      "primary_countdown": 24,
+      "primary_bird_per_difficulty": 8,
+      "warmups": 1,
+      "repeats": 3,
+      "scaling_per_benchmark": 12,
+      "scaling_widths": [
+        1,
+        8
+      ],
+      "order": "balanced permutations across tasks/repeats; measured forwards exclude selection/memory/audit instrumentation",
+      "gpu_event_and_synchronized_wall_steps": true
+    },
+    "smoke": {
+      "prior_bird_index": 1,
+      "countdown_steps": 40,
+      "bird_steps": 128,
+      "baseline_repeats": 3,
+      "tolerance_atol": 0.001,
+      "tolerance_rtol": 0.01,
+      "exact_tokens_and_eos_required": true
+    },
+    "profiling": {
+      "separate_from_latency": true,
+      "metric": "dram__bytes_read.sum",
+      "benchmarks": [
+        "countdown",
+        "bird"
+      ],
+      "cases_per_benchmark": 1,
+      "decode_steps": 32,
+      "permission_failure": "record unavailable without altering driver or system"
+    },
+    "statistics": {
+      "accuracy_ci": "Wilson 95%",
+      "paired_accuracy": "exact McNemar and paired bootstrap 95%",
+      "system_ci": "paired per-question bootstrap, median of three latency repeats",
+      "bootstrap_seed": 20261128,
+      "bootstrap_repeats": 10000
+    },
+    "created_at": "2026-12-04",
+    "policy": "Original deterministic token beam log-prob generation, no self-evaluation/PRM, no sampling; EOS allowed. Same input, page selections, and output selection rule across ABC. No fabricated DRAM counters or latency claims from instrumented metric runs.",
+    "extension_policy": {
+      "prior": "runs/large-countdown-bird",
+      "reuse_widths": [
+        1,
+        8
+      ],
+      "new_widths": [
+        2,
+        4
+      ],
+      "baseline": "a",
+      "scope": "Quality, KV memory, selection overlap and H2D; no new clean latency comparison",
+      "eligibility": "Freeze BIRD scorable mask from prior A widths 1 and 8; fail if previously scorable gold cannot execute",
+      "smoke": "First question of both benchmarks, widths 1/2/4/8; exact old candidates/EOS/scores/page hashes for 1/8",
+      "sampling": "None; original cumulative log-prob token beam search"
+    },
+    "_eos": [
+      151643,
+      151645
+    ]
+  },
+  "model": {
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  },
+  "vllm": "0.34.0",
+  "vllm_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA RTX PRO 4000 Blackwell",
+  "source_sha256": {
+    "src/large_eval.py": "b3a4e27a694c06aa932f9b9cb254e5b074328a88d3e7f3d6cab07247c7d6bcbd",
+    "src/large_eval_data.py": "78a3c1a67d49535f1940f7193d855ac2ba95a44609943dbe6eb9e077a027d77d",
+    "src/large_eval_worker.py": "c6e4892abef37a7897dbe2a92753ca5d07b0353b794108dabf0fc1dffa5608d8",
+    "src/quest_offload.py": "8dc707b5c1de994b41c4909dd727bf875a07afea6af5950a19b91249cc053f08",
+    "src/beam_candidates.py": "0745666a0c7d49664266af7c4e3f60024be2bd596e0f6264eed6eef6e2c58ba8",
+    "src/check_hisparse_pages.py": "d1115b6ec07e4fb0409392e1b8f6ef6b6e19a3b67e45747d2e4036f00ce1ba3d",
+    "src/quest_scores.py": "221ebaec2e873939e58dadfb39ebf2c3e8b2cea37858a13b1015745f0ff8efd9",
+    "src/background_bird.py": "7ed0fb32ce2b3a0b3c2977003366c6503b837697add8b92e08a5962e6a8cad35",
+    "src/countdown_verifier.py": "cbbc2152ec886237eb1fcab0bd725e2e5a23b8b4cc1f489e6a0c0658b3441116",
+    "src/beam_power2_eval.py": "8c7413a121de9c124cb01d3b0408137331587c97be5a918818af4dd2782b868c",
+    "src/summarize_beam_power2.py": "1bc2b4f3452cd9cecec18adfec085c710bc644a017f16f549d8155650b45cc8c",
+    "src/render_beam_power2.py": "5d446997f583f99c2575dec236e463251c8ea509dcc3249e22725d3f669802e3",
+    "src/run_beam_power2.sh": "3df0bc93a6cbebd0b07e75e2e40ee97acbcdc1d2515c6b3d8b8b8f022533747e",
+    "configs/background-beam-1248.json": "70254d38c784161aae2ead64ba179a78a94a1a9f9032586538885c7bfefca03e"
+  },
+  "input_sha256": {
+    "countdown": {
+      "tasks": "020f0928dd090979ffa1de7cdc27ab23248258b875be65ed482367821e588078",
+      "prompts": "1bc5c01e7363dffa488eef8c355552d624608086cc35783fd35069cec5096801"
+    },
+    "bird": {
+      "tasks": "efbc9f037734e0a2b791369d4bfb6a4eda45a589616e5ad61f966030957722df",
+      "prompts": "f78ac377908364a42a488a26ae5f2ecf8e471757e8c58b7370681aff97ace5c9"
+    }
+  }
+}

@@ -1,43 +1,42 @@
 # HiSparse beam search
 
-Qwen3-4B BF16의 Quest + HiSparse 환경에서 beam 폭별 품질, GPU KV 메모리, 선택 페이지 중복을 측정한 연구 코드와 실험 결과입니다.
+Qwen3-4B BF16의 vLLM·Quest·HiSparse 환경에서 beam search의 KV 저장·전송과 attention 계산을 최적화하는 연구 코드와 실험 결과입니다.
 
-- [프로젝트 개요](PROJECT_OVERVIEW.md) — 연구 질문, 베이스라인, 평가 계획
-- [보고서 색인](reports/README.md) — 파일럿부터 BIRD-SQL·REPOCOD까지 여덟 건
-- [BIRD-SQL](reports/06-background-bird.md) · [REPOCOD](reports/07-background-repocod.md) — beam 1·5·8 품질, GPU KV 피크, top-K 선택 및 동시 miss 중복
-- [Shared prefix A/B](reports/08-shared-prefix-ab.md) — beam 5에서 출력 일치와 GPU KV·CPU→GPU 전송 비교
-- [BIRD-SQL 집계](runs/background-bird/summary.json) · [REPOCOD 집계](runs/background-repocod/summary.json)
+## 전체 A–E 연구 보고서
 
-## 전체 A~E 연구 보고서
+**현재 주 비교 폭은 beam 4입니다.** [Background · Method · Evaluation 통합 보고서](reports/shared-kv-attention/README.md)에 최신 결과를 정리했습니다.
 
-[Background · Method · Evaluation 통합 보고서](reports/shared-kv-attention/README.md)
+- Background: Countdown·BIRD의 beam **1·2·4·8** 정확도, KV 메모리, 페이지 중복과 전송량
+- Beam 4: A–E 전체 **12,790건**, A의 2,558건 재사용 및 B–E 10,232건 추가 평가
+- 지연: beam **1·2·4·8**, A–E 측정 **1,800회**와 워밍업 **600회**
+- 검증: A 반복 재현, B/C 후보·EOS·페이지 경로 일치, D/E 실제 query 수치 오차와 출력 차이
 
-**A는 beam마다 GPU hot buffer를 두는 baseline입니다.** 아래에서 세 beam이 같은 입력과 생성 이력을 참조할 때 A·B·C의 물리 페이지 배치를 비교할 수 있습니다. 보고서 후반부에서는 C의 공유 페이지를 직접 읽는 D와 여러 query가 읽은 타일을 재사용하는 E를 비교합니다. Countdown 1,024문항·BIRD dev 1,534문항의 전체 A~E 비교, 메모리·전송량·출력 일치, 반복 지연과 95% 신뢰구간을 정리했습니다.
+실험과 최종 검증은 **2026-12-05 11:32 KST**에 완료됐습니다. 기존 beam 5 결과는 [보관본](reports/shared-kv-attention/reports/17-shared-kv-attention-research-beam5.md)에 유지합니다.
 
-![A·B·C의 동일한 생존 경로와 실제 GPU 페이지 배치 비교](reports/shared-kv-attention/assets/research-report/figures/method-overview.png)
+![A·B·C의 KV 저장 공유 구조](reports/shared-kv-attention/assets/research-report/figures/method-overview.png)
 
-## 저장소 구성
+| 구성 | 바꾸는 부분 |
+| --- | --- |
+| A | Beam별 hot buffer와 생성 KV를 갖는 baseline |
+| B | 입력 prefix KV 공유 |
+| C | B + 모든 생존 beam의 공통 완성 생성 페이지 공유 |
+| D | C + 공유 hot buffer에서 prefix KV 직접 읽기 |
+| E | C + 같은 KV head의 query를 묶어 읽은 KV 타일 재사용 |
 
-`src/`에는 실험 실행기·채점기·집계 코드, `configs/`에는 고정 실험 조건, `reports/`에는 해석과 재현 명령이 있습니다. `runs/`에서 집계, 그래프, 선택 문항 ID와 입력 해시, 버전 기록을 볼 수 있습니다. 문항의 원문·정답, 모델 출력·스텝별 trace, 모델 가중치와 DB는 보고서의 절차로 작업 루트에 준비하거나 생성합니다.
+## 결과와 재현
 
-## 재현
+- [Background 1·2·4·8](reports/shared-kv-attention/reports/18-background-beam-1248.md)
+- [Beam 4 전체 A–E 평가](reports/shared-kv-attention/reports/19-beam4-abcde.md)
+- [보고서 색인](reports/shared-kv-attention/reports/README.md)
+- [프로젝트 개요](PROJECT_OVERVIEW.md) · [고정 설정](configs/beam4-abcde.json)
+- [품질·시스템 집계](reports/shared-kv-attention/results/beam4-abcde/summary.json)
+- [문항별 CSV](reports/shared-kv-attention/results/beam4-abcde/tables/)
 
-실험은 Linux 컨테이너의 `/workspace/Develop/aisys_team`에서 Python 3.12, RTX PRO 4000 Blackwell 24GB, CUDA 13.0으로 수행했습니다. 다른 위치에서 실행할 때는 `configs/env.sh`의 `AISYS_ROOT`를 체크아웃 경로에 맞춥니다. CUDA/Python/vLLM 기준은 [베이스라인 보고서](reports/02-vllm-baseline.md)와 [패키지 기록](runs/baseline/requirements-vllm.lock)을 참고하세요.
+실험은 `default` 컨테이너의 `/workspace/Develop/aisys_team`에서 실행했습니다. 모델·데이터·캐시·대규모 원본은 저장소에 포함하지 않으며, 고정 revision·입력 해시·환경과 원본 준비 절차는 전체 보고서를 따릅니다.
 
 ```bash
 source configs/env.sh
-bash src/setup_env.sh
-python3.12 -m venv .venv-quest
-bash src/setup_vllm_baseline.sh
-.venv-quest/bin/python src/fetch_model_ranges.py --run-dir runs/baseline
+bash src/run_beam4.sh
 ```
 
-데이터와 저장소 스냅샷은 [BIRD-SQL](reports/06-background-bird.md#설정과-재현)과 [REPOCOD](reports/07-background-repocod.md#설정과-재현)의 고정 버전을 사용합니다. 해당 환경을 준비한 뒤 예를 들어 BIRD-SQL을 실행합니다.
-
-```bash
-bash src/run_background_benchmarks.sh bird prepare
-bash src/run_background_benchmarks.sh bird smoke
-bash src/run_background_benchmarks.sh bird full
-bash src/run_background_benchmarks.sh bird score
-.venv/bin/python src/summarize_background_benchmarks.py bird
-```
+기존 파일럿 보고서와 당시 설정은 재현을 위한 기록으로 보존합니다.

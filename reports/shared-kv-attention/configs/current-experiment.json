@@ -1,0 +1,13 @@
+{
+  "primary_width": 4,
+  "beam_widths": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "plan": "configs/beam4-abcde.json",
+  "run": "bash src/run_beam4.sh",
+  "report": "reports/17-shared-kv-attention-research.md",
+  "progress": "runs/beam4-abcde/progress.json"
+}

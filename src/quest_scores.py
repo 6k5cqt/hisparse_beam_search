@@ -14,3 +14,4 @@ def estimate(query, low, high, kv_head):
         torch.maximum(q, torch.zeros_like(q)).unsqueeze(-2) * high[:, kv_head].float()
         + torch.minimum(q, torch.zeros_like(q)).unsqueeze(-2) * low[:, kv_head].float()
     ).sum(dim=-1).to(query.dtype)
+
